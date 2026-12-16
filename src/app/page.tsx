@@ -8,7 +8,7 @@ import { seoMeta } from "@/lib/seo/meta";
 export const generateMetadata = () =>
   seoMeta("/", {
     title: "Découpe laser sur mesure et gravure laser en ligne | Milimatiere",
-    description: "Découpe laser et gravure laser sur mesure : importez votre DXF, choisissez bois, inox, aluminium ou plexiglas et obtenez votre devis instantané en ligne.",
+    description: "Découpe laser et gravure laser sur mesure : importez votre DXF : prix instantané sur les bois massifs, devis rapide pour l'inox, l'aluminium et le plexiglas.",
   });
 
 const FAMILIES = [

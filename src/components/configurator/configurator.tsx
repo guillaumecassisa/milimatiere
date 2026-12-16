@@ -10,7 +10,7 @@ import { eur, kg, num } from "@/lib/format";
 
 type CatalogMaterial = {
   id: string; name: string; family: string; subfamily: string; grade: string | null; color: string | null; finish: string | null;
-  description: string; operations: string[]; grainDirection: boolean; protectiveFilm: boolean; isDemo: boolean;
+  description: string; operations: string[]; grainDirection: boolean; protectiveFilm: boolean; isDemo: boolean; instantQuote?: boolean;
   thicknesses: { id: string; thickness: number; tolerance: number; inStock: boolean }[];
 };
 type Catalog = { source: string; families: Record<string, string>; materials: CatalogMaterial[] };
@@ -232,7 +232,7 @@ export function Configurator() {
         
         <div className="grid h-14 w-14 place-items-center rounded-2xl bg-kaki text-cream"><Upload /></div>
         <p className="font-display text-xl font-bold">{lines.length ? "Ajouter d'autres fichiers" : "Glissez vos fichiers ici"}</p>
-        <p className="text-sm text-black/60">DXF et SVG : prix instantané · DWG, PDF, AI : devis manuel · PNG, JPG : gravure · 25 Mo max par fichier</p>
+        <p className="text-sm text-black/60">Bois massifs en DXF ou SVG : prix instantané · métaux, plexiglas, DWG, PDF, AI : sur devis · PNG, JPG : gravure · 25 Mo max</p>
       </div>
       )}
 
@@ -403,7 +403,7 @@ function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line:
       <div>
         <label className="label">Matière et nuance</label>
         <select className="select" value={line.materialId} onChange={(e) => pickMaterial(e.target.value)}>
-          {mats.filter((m) => m.family === fam).map((m) => <option key={m.id} value={m.id}>{m.name}{m.grade ? ` — ${m.grade}` : ""}</option>)}
+          {mats.filter((m) => m.family === fam).map((m) => <option key={m.id} value={m.id}>{m.name}{m.grade ? ` — ${m.grade}` : ""}{m.instantQuote === false ? " (sur devis)" : ""}</option>)}
         </select>
         {mat && <p className="mt-1.5 text-xs text-black/55">{mat.description}{mat.color ? ` · Couleur : ${mat.color}` : ""}{mat.finish ? ` · Finition : ${mat.finish}` : ""}</p>}
       </div>
@@ -473,9 +473,9 @@ function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line:
           </>
         ) : (
           <div className="text-sm">
-            <p className="font-bold text-orange">Devis manuel nécessaire</p>
+            <p className="font-bold text-orange">Sur devis</p>
             <p className="mt-1 text-cream/75">{q.manualReason}</p>
-            <Link href="/contact?sujet=devis" className="btn btn-orange mt-3 !py-2 text-sm">Demander un devis manuel</Link>
+            <Link href={`/contact?sujet=devis${mat ? `&matiere=${encodeURIComponent(`${mat.name}${th ? ` ${num(th.thickness)} mm` : ""} – ${line.quantity} pièce${line.quantity > 1 ? "s" : ""}`)}` : ""}`} className="btn btn-orange mt-3 !py-2 text-sm">Demander un devis</Link>
           </div>
         )}
       </div>
@@ -530,7 +530,7 @@ function Summary(props: {
           {props.pdfBusy ? <Loader2 size={16} className="animate-spin" /> : <FileDown size={16} />}Télécharger le devis PDF
         </button>
         <Link href="/panier" className={`btn btn-orange ${!q || q.manual ? "pointer-events-none opacity-50" : ""}`}>Commander</Link>
-        {q?.manual && <p className="text-xs text-orange-dark">Une ou plusieurs pièces nécessitent une validation de l&apos;atelier avant paiement.</p>}
+        {q?.manual && <p className="text-xs text-orange-dark">Une ou plusieurs pièces sont chiffrées sur devis : envoyez votre demande, l&apos;atelier vous répond avec un prix ferme.</p>}
       </div>
     </div>
   );

@@ -15,6 +15,7 @@ export async function GET() {
       .map((m) => ({
         id: m.id, name: m.name, family: m.family, subfamily: m.subfamily, grade: m.grade, color: m.color, finish: m.finish,
         description: m.description, operations: m.operations, grainDirection: m.grainDirection, protectiveFilm: m.protectiveFilm, isDemo: m.isDemo,
+        instantQuote: m.sourcing !== "sous-traitance",
         thicknesses: m.thicknesses.filter((t) => t.active).map((t) => ({ id: t.id, thickness: t.thickness, tolerance: t.tolerance, inStock: t.stockSheets > 0 })),
       })),
   });

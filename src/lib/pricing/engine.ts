@@ -74,7 +74,9 @@ export function quoteLine(input: QuoteLineInput): QuoteLineResult {
       bedH: Math.min(bed?.bedH ?? t.sheetH, t.sheetH),
     }),
   );
-  if (!machine) return { ok: false, manual: true, reason: "Aucune machine de l'atelier n'est compatible avec cette pièce.", issues };
+  if (mat.sourcing === "sous-traitance")
+    return { ok: false, manual: true, reason: "Cette matière est chiffrée sur devis : envoyez votre demande, l'atelier vous répond avec un prix ferme.", issues };
+  if (!machine) return { ok: false, manual: true, reason: "Cette pièce dépasse le format ou l'épaisseur traités en prix instantané : elle est chiffrée sur devis.", issues };
   if (!a.autoQuotable || issues.some((i) => i.severity === "error"))
     return { ok: false, manual: true, reason: "Le fichier doit être corrigé ou contrôlé par l'atelier avant chiffrage.", issues };
 
