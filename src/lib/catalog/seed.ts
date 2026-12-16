@@ -88,119 +88,62 @@ type Def = {
   priceFactor?: number;
   speedFactor?: number;
   active?: boolean; // activée dans l'environnement de démonstration uniquement
+  sourcing?: string[]; // sous-traitants ; absent = fabriqué à l'atelier
   desc: string;
 };
 
+// Sourcing (déc. 2026) : l'atelier découpe lui-même le tilleul (1 à 4 mm) et les bois massifs classiques ;
+// tout le reste est sous-traité, et le catalogue se limite à ce que les sous-traitants identifiés proposent
+// (tableau « Sous-traitants découpe laser Milimatière »).
+const WOOD = [1, 1.5, 2, 3, 4];
+const METAL_SUPPLIERS = ["Provence Découpe", "Jimenez Motor Laser", "GL Oxy Sud-Est", "Laserhub", "John Steel JSBiz", "Xometry"];
+const CU_SUPPLIERS = ["Provence Découpe", "Xometry"];
+const PMMA_SUPPLIERS = ["Plexi Cindar", "3DEXPERIENCE Make"];
+
 const DEFS: Record<MaterialFamily, Def[]> = {
   "bois-massif": [
-    { name: "Tilleul", sub: "Feuillus tendres", density: 530, desc: "Bois tendre au grain très fin, idéal pour les détails et la gravure." },
-    { name: "Peuplier", sub: "Feuillus tendres", density: 450, desc: "Bois clair et léger, découpe nette et rapide." },
-    { name: "Bouleau", sub: "Feuillus", density: 650, desc: "Bois clair homogène, bonne tenue mécanique." },
-    { name: "Hêtre", sub: "Feuillus durs", density: 710, desc: "Bois dense et régulier, teinte rosée.", speedFactor: 0.8 },
-    { name: "Chêne", sub: "Feuillus durs", density: 750, desc: "Bois noble au veinage marqué.", speedFactor: 0.75, priceFactor: 1.4 },
-    { name: "Noyer", sub: "Feuillus durs", density: 650, desc: "Bois sombre et chaleureux, rendu premium.", priceFactor: 1.8 },
-    { name: "Frêne", sub: "Feuillus durs", density: 690, desc: "Bois clair et nerveux au veinage prononcé.", speedFactor: 0.8 },
-    { name: "Érable", sub: "Feuillus durs", density: 650, desc: "Bois très clair, gravure contrastée.", priceFactor: 1.3 },
-    { name: "Pin", sub: "Résineux", density: 520, desc: "Résineux économique ; la résine peut marquer les chants." },
-    { name: "Sapin", sub: "Résineux", density: 450, desc: "Résineux léger et économique." },
-    { name: "Mélèze", sub: "Résineux", density: 600, desc: "Résineux durable, adapté à l'extérieur." },
-    { name: "Acacia", sub: "Feuillus durs", density: 750, desc: "Bois dense et contrasté.", speedFactor: 0.75 },
-    { name: "Cerisier", sub: "Feuillus", density: 600, desc: "Bois rougeâtre au grain fin.", priceFactor: 1.6 },
-    { name: "Bambou", sub: "Graminées", density: 700, desc: "Panneau de bambou lamellé, rendu naturel." },
+    { name: "Tilleul", sub: "Feuillus tendres", density: 530, thicknesses: WOOD, active: true, desc: "Bois tendre au grain très fin, idéal pour les détails et la gravure." },
+    { name: "Peuplier", sub: "Feuillus tendres", density: 450, thicknesses: WOOD, desc: "Bois clair et léger, découpe nette et rapide." },
+    { name: "Bouleau", sub: "Feuillus", density: 650, thicknesses: WOOD, desc: "Bois clair homogène, bonne tenue mécanique." },
+    { name: "Hêtre", sub: "Feuillus durs", density: 710, thicknesses: WOOD, desc: "Bois dense et régulier, teinte rosée.", speedFactor: 0.8 },
+    { name: "Chêne", sub: "Feuillus durs", density: 750, thicknesses: WOOD, active: true, desc: "Bois noble au veinage marqué.", speedFactor: 0.75, priceFactor: 1.4 },
+    { name: "Noyer", sub: "Feuillus durs", density: 650, thicknesses: WOOD, active: true, desc: "Bois sombre et chaleureux, rendu premium.", priceFactor: 1.8 },
+    { name: "Frêne", sub: "Feuillus durs", density: 690, thicknesses: WOOD, desc: "Bois clair et nerveux au veinage prononcé.", speedFactor: 0.8 },
+    { name: "Érable", sub: "Feuillus durs", density: 650, thicknesses: WOOD, desc: "Bois très clair, gravure contrastée.", priceFactor: 1.3 },
+    { name: "Merisier", sub: "Feuillus", density: 600, thicknesses: WOOD, desc: "Bois rougeâtre au grain fin.", priceFactor: 1.6 },
+    { name: "Pin", sub: "Résineux", density: 520, thicknesses: WOOD, desc: "Résineux économique ; la résine peut marquer les chants." },
   ],
-  contreplaque: [
-    { name: "Contreplaqué peuplier", sub: "Standard", density: 450, desc: "Le plus courant en découpe laser : léger, économique, chants nets.", active: true, thicknesses: [3, 5, 8, 10] },
-    { name: "Contreplaqué bouleau", sub: "Standard", density: 680, desc: "Plis fins et réguliers, excellente stabilité.", active: true, priceFactor: 1.5, thicknesses: [3, 4, 6, 9, 12] },
-    { name: "Contreplaqué okoumé", sub: "Standard", density: 450, desc: "Teinte rosée, léger et facile à travailler." },
-    { name: "Contreplaqué pin", sub: "Standard", density: 520, desc: "Contreplaqué résineux économique." },
-    { name: "Contreplaqué hêtre", sub: "Standard", density: 720, desc: "Contreplaqué dense et robuste.", priceFactor: 1.4 },
-    { name: "Contreplaqué marine", sub: "Usage humide", density: 550, desc: "Collage résistant à l'humidité.", priceFactor: 1.8 },
-    { name: "Contreplaqué extérieur", sub: "Usage humide", density: 550, desc: "Collage pour usage extérieur abrité.", priceFactor: 1.5 },
-    { name: "Contreplaqué plaqué chêne", sub: "Plaqués", density: 600, desc: "Parement chêne véritable.", priceFactor: 2 },
-    { name: "Contreplaqué plaqué noyer", sub: "Plaqués", density: 600, desc: "Parement noyer véritable.", priceFactor: 2.4 },
-    { name: "Contreplaqué spécial laser", sub: "Spécial laser", density: 480, desc: "Colle compatible laser, découpe régulière sans brûlure excessive.", priceFactor: 1.3 },
-  ],
-  panneaux: [
-    { name: "MDF standard", sub: "MDF", density: 750, desc: "Panneau homogène sans fil, finition peinture idéale.", active: true, thicknesses: [3, 6, 10] },
-    { name: "MDF noir", sub: "MDF", density: 750, color: "Noir", desc: "Teinté dans la masse : chants noirs.", priceFactor: 1.8 },
-    { name: "MDF teinté", sub: "MDF", density: 750, color: "Couleurs", desc: "Teinté dans la masse, plusieurs coloris.", priceFactor: 2 },
-    { name: "MDF plaqué", sub: "MDF", density: 760, desc: "Parement bois véritable sur âme MDF.", priceFactor: 2.2 },
-    { name: "MDF mélaminé compatible laser", sub: "MDF", density: 760, desc: "Mélaminé validé pour le laser.", priceFactor: 1.6 },
-    { name: "HDF", sub: "Fibres haute densité", density: 900, thicknesses: [2, 3, 4], desc: "Fibre haute densité, fine et rigide." },
-    { name: "Panneau de fibres compatible", sub: "Fibres", density: 800, desc: "Panneau de fibres validé laser." },
-    { name: "Placage naturel", sub: "Placages", density: 650, thicknesses: [0.6, 1], ops: ["cut", "engrave"], desc: "Feuille de bois véritable pour marqueterie.", priceFactor: 1.5 },
-    { name: "Liège aggloméré", sub: "Liège", density: 240, thicknesses: [2, 3, 5, 10], desc: "Léger, isolant et souple." },
-  ],
+  contreplaque: [],
+  panneaux: [],
   acier: [
-    { name: "Acier S235", sub: "Acier de construction", grade: "S235JR", density: 7850, desc: "Acier de construction courant, soudable.", active: true, thicknesses: [1, 2, 3, 5, 8] },
-    { name: "Acier S275", sub: "Acier de construction", grade: "S275JR", density: 7850, desc: "Limite élastique supérieure au S235." },
-    { name: "Acier S355", sub: "Acier de construction", grade: "S355J2", density: 7850, desc: "Acier haute résistance.", priceFactor: 1.1 },
-    { name: "Acier laminé à chaud", sub: "Laminage", grade: "DD11", density: 7850, desc: "Tôle noire laminée à chaud." },
-    { name: "Acier laminé à froid", sub: "Laminage", grade: "DC01", density: 7850, thicknesses: [0.5, 0.8, 1, 1.5, 2, 3], desc: "Tôle lisse laminée à froid." },
-    { name: "Acier galvanisé", sub: "Revêtus", grade: "DX51D Z275", density: 7850, thicknesses: [0.8, 1, 1.5, 2, 3], desc: "Protection zinc, les chants restent bruts.", priceFactor: 1.2 },
-    { name: "Acier Corten", sub: "Autopatinables", grade: "S355J2WP", density: 7850, desc: "Patine rouille protectrice, prisé en décoration extérieure.", priceFactor: 1.8 },
-    { name: "Acier décapé", sub: "Laminage", grade: "DD11 décapé huilé", density: 7850, desc: "Laminé à chaud décapé, surface propre." },
+    { name: "Acier S235", sub: "Acier de construction", grade: "S235JR", density: 7850, desc: "Acier de construction courant, soudable.", active: true, thicknesses: [1, 1.5, 2, 3, 4, 5, 6, 8, 10], sourcing: METAL_SUPPLIERS },
+    { name: "Acier S355", sub: "Acier de construction", grade: "S355J2", density: 7850, desc: "Acier haute résistance.", priceFactor: 1.1, thicknesses: [2, 3, 4, 5, 6, 8, 10, 12, 15, 20], sourcing: METAL_SUPPLIERS },
+    { name: "Acier laminé à froid", sub: "Laminage", grade: "DC01", density: 7850, thicknesses: [0.5, 0.8, 1, 1.5, 2, 3], desc: "Tôle lisse laminée à froid.", sourcing: METAL_SUPPLIERS },
+    { name: "Acier galvanisé", sub: "Revêtus", grade: "DX51D Z275", density: 7850, thicknesses: [0.8, 1, 1.5, 2, 3], desc: "Protection zinc, les chants restent bruts.", priceFactor: 1.2, sourcing: METAL_SUPPLIERS },
   ],
   inox: [
-    { name: "Inox 304", sub: "Austénitiques", grade: "1.4301", density: 7930, finish: "2B", desc: "Inox polyvalent.", active: true, thicknesses: [1, 1.5, 2, 3, 4] },
-    { name: "Inox 304L", sub: "Austénitiques", grade: "1.4307", density: 7930, desc: "Bas carbone, meilleure soudabilité." },
-    { name: "Inox 316", sub: "Austénitiques", grade: "1.4401", density: 8000, desc: "Résistance accrue à la corrosion.", priceFactor: 1.35 },
-    { name: "Inox 316L", sub: "Austénitiques", grade: "1.4404", density: 8000, desc: "Milieux marins et alimentaires.", priceFactor: 1.4 },
-    { name: "Inox 430", sub: "Ferritiques", grade: "1.4016", density: 7700, desc: "Inox ferritique magnétique, économique.", priceFactor: 0.8 },
-    { name: "Inox brut", sub: "Finitions", density: 7930, finish: "Brut 2B", desc: "Finition laminée standard." },
-    { name: "Inox brossé", sub: "Finitions", density: 7930, finish: "Brossé grain 240", desc: "Finition satinée, sens de brossage à préciser.", active: true, priceFactor: 1.2, thicknesses: [1, 1.5, 2, 3] },
-    { name: "Inox poli", sub: "Finitions", density: 7930, finish: "Poli", desc: "Finition brillante.", priceFactor: 1.4 },
-    { name: "Inox miroir", sub: "Finitions", density: 7930, finish: "Miroir BA", desc: "Selon compatibilité : à valider par l'atelier.", priceFactor: 1.7 },
+    { name: "Inox 304", sub: "Austénitiques", grade: "1.4301", density: 7930, finish: "2B", desc: "Inox polyvalent.", active: true, thicknesses: [0.5, 0.8, 1, 1.5, 2, 3, 4, 5, 6, 8, 10], sourcing: METAL_SUPPLIERS },
+    { name: "Inox 316L", sub: "Austénitiques", grade: "1.4404", density: 8000, desc: "Milieux marins et alimentaires.", priceFactor: 1.4, thicknesses: [1, 1.5, 2, 3, 4, 5, 6, 8], sourcing: METAL_SUPPLIERS },
+    { name: "Inox brossé", sub: "Finitions", grade: "1.4301", density: 7930, finish: "Brossé grain 240", desc: "Finition satinée, sens de brossage à préciser.", active: true, priceFactor: 1.2, thicknesses: [0.8, 1, 1.5, 2, 3], sourcing: METAL_SUPPLIERS },
   ],
   aluminium: [
-    { name: "Aluminium 1050", sub: "Série 1000", grade: "1050A H24", density: 2705, desc: "Aluminium pur, très ductile." },
-    { name: "Aluminium 3003", sub: "Série 3000", grade: "3003 H14", density: 2730, desc: "Bonne formabilité." },
-    { name: "Aluminium 5005", sub: "Série 5000", grade: "5005 H14", density: 2700, desc: "Qualité anodisation." },
-    { name: "Aluminium 5052", sub: "Série 5000", grade: "5052 H32", density: 2680, desc: "Bonne résistance à la corrosion." },
-    { name: "Aluminium 5083", sub: "Série 5000", grade: "5083 H111", density: 2660, desc: "Haute résistance, milieu marin.", priceFactor: 1.2 },
-    { name: "Aluminium 5754", sub: "Série 5000", grade: "5754 H111", density: 2670, desc: "Polyvalent, pliable et soudable.", active: true, thicknesses: [1, 2, 3, 4, 5] },
-    { name: "Aluminium 6061", sub: "Série 6000", grade: "6061 T6", density: 2700, desc: "Alliage mécanique traité.", priceFactor: 1.3 },
-    { name: "Aluminium 6082", sub: "Série 6000", grade: "6082 T6", density: 2700, desc: "Alliage de structure.", priceFactor: 1.25 },
-    { name: "Aluminium anodisé", sub: "Revêtus", density: 2700, finish: "Anodisé", desc: "Gravure blanche contrastée sur anodisation.", tech: ["fiber", "co2"], priceFactor: 1.6 },
-    { name: "Aluminium laqué compatible", sub: "Revêtus", density: 2700, finish: "Laqué", desc: "Laquage compatible laser.", priceFactor: 1.5 },
+    { name: "Aluminium 1050", sub: "Série 1000", grade: "1050A H24", density: 2705, desc: "Aluminium pur, très ductile.", thicknesses: [0.5, 1, 1.5, 2, 3], sourcing: METAL_SUPPLIERS },
+    { name: "Aluminium 5754", sub: "Série 5000", grade: "5754 H111", density: 2670, desc: "Polyvalent, pliable et soudable.", active: true, thicknesses: [1, 1.5, 2, 3, 4, 5, 6, 8], sourcing: METAL_SUPPLIERS },
+    { name: "Aluminium 5083", sub: "Série 5000", grade: "5083 H111", density: 2660, desc: "Haute résistance, milieu marin.", priceFactor: 1.2, thicknesses: [3, 4, 5, 6, 8, 10], sourcing: METAL_SUPPLIERS },
+    { name: "Aluminium 6082", sub: "Série 6000", grade: "6082 T6", density: 2700, desc: "Alliage de structure.", priceFactor: 1.25, thicknesses: [3, 4, 5, 6, 8, 10], sourcing: METAL_SUPPLIERS },
   ],
   "autres-metaux": [
-    { name: "Cuivre", sub: "Cuivreux", grade: "Cu-ETP", density: 8960, desc: "Métal réfléchissant : faisabilité contrôlée par l'atelier.", priceFactor: 1.2, speedFactor: 0.6 },
-    { name: "Laiton", sub: "Cuivreux", grade: "CuZn37", density: 8500, desc: "Aspect doré, décoration et plaques.", speedFactor: 0.7 },
-    { name: "Bronze", sub: "Cuivreux", grade: "CuSn8", density: 8800, desc: "Alliage cuivre-étain.", priceFactor: 1.4, speedFactor: 0.6 },
-    { name: "Titane", sub: "Titane", grade: "Grade 2", density: 4510, desc: "Léger et très résistant.", priceFactor: 3.5, speedFactor: 0.9 },
+    { name: "Laiton", sub: "Cuivreux", grade: "CuZn37", density: 8500, desc: "Aspect doré, décoration et plaques.", speedFactor: 0.7, sourcing: CU_SUPPLIERS },
+    { name: "Cuivre", sub: "Cuivreux", grade: "Cu-ETP", density: 8960, desc: "Aspect cuivré chaud ; faisabilité vérifiée à la commande.", priceFactor: 1.2, speedFactor: 0.6, sourcing: CU_SUPPLIERS },
   ],
   plastiques: [
-    { name: "PMMA coulé transparent", sub: "PMMA coulé", color: "Transparent", density: 1190, desc: "Chants polis-flamme par le laser, gravure blanche.", active: true, thicknesses: [2, 3, 4, 5, 6, 8, 10] },
-    { name: "PMMA extrudé", sub: "PMMA extrudé", color: "Transparent", density: 1190, desc: "Plus économique ; gravure moins contrastée.", priceFactor: 0.8 },
-    { name: "Plexiglas transparent", sub: "PMMA coulé", color: "Transparent", density: 1190, desc: "PMMA coulé de marque." , priceFactor: 1.15 },
-    { name: "Acrylique blanc", sub: "Acryliques opaques", color: "Blanc", density: 1190, desc: "Blanc opaque.", active: true, thicknesses: [3, 5] },
-    { name: "Acrylique noir", sub: "Acryliques opaques", color: "Noir", density: 1190, desc: "Noir brillant.", active: true, thicknesses: [3, 5] },
-    { name: "Acrylique opaque", sub: "Acryliques opaques", color: "Couleurs", density: 1190, desc: "Large choix de teintes." },
-    { name: "Acrylique translucide", sub: "Acryliques teintés", color: "Couleurs", density: 1190, desc: "Teinté translucide." },
-    { name: "Acrylique fluorescent", sub: "Acryliques à effet", color: "Fluo", density: 1190, desc: "Chants lumineux.", priceFactor: 1.3 },
-    { name: "Acrylique pastel", sub: "Acryliques opaques", color: "Pastel", density: 1190, desc: "Teintes douces." },
-    { name: "Acrylique miroir compatible", sub: "Acryliques à effet", finish: "Miroir", density: 1190, thicknesses: [2, 3], desc: "Miroir acrylique compatible laser.", priceFactor: 1.5 },
-    { name: "Acrylique pailleté compatible", sub: "Acryliques à effet", finish: "Pailleté", density: 1190, thicknesses: [3], desc: "Paillettes dans la masse.", priceFactor: 1.6 },
-    { name: "Acrylique texturé", sub: "Acryliques à effet", finish: "Texturé", density: 1190, thicknesses: [3], desc: "Surface texturée.", priceFactor: 1.4 },
-    { name: "Plastique bicouche spécial gravure", sub: "Bicouches", density: 1100, thicknesses: [0.8, 1.6, 3.2], desc: "Gravure qui révèle la sous-couche : plaques et signalétique.", priceFactor: 1.3 },
-    { name: "PET compatible laser", sub: "Polyesters", density: 1380, thicknesses: [0.5, 1, 2], desc: "Feuille transparente fine.", priceFactor: 0.9 },
-    { name: "PETG compatible laser", sub: "Polyesters", density: 1270, thicknesses: [1, 2, 3], desc: "Résistant aux chocs.", priceFactor: 1.1 },
-    { name: "Polyester compatible laser", sub: "Polyesters", density: 1390, thicknesses: [0.25, 0.5], desc: "Film technique (pochoirs, masques).", priceFactor: 0.8 },
+    { name: "PMMA coulé transparent", sub: "PMMA coulé", color: "Transparent", density: 1190, desc: "Chants polis-flamme par le laser, gravure blanche.", active: true, thicknesses: [2, 3, 4, 5, 6, 8, 10], sourcing: PMMA_SUPPLIERS },
+    { name: "PMMA extrudé transparent", sub: "PMMA extrudé", color: "Transparent", density: 1190, desc: "Plus économique ; gravure moins contrastée.", priceFactor: 0.8, thicknesses: [2, 3, 4, 5, 6, 8], sourcing: PMMA_SUPPLIERS },
+    { name: "PMMA blanc opaque", sub: "PMMA coulé", color: "Blanc", density: 1190, desc: "Blanc opaque.", active: true, thicknesses: [3, 5], sourcing: PMMA_SUPPLIERS },
+    { name: "PMMA noir", sub: "PMMA coulé", color: "Noir", density: 1190, desc: "Noir brillant.", active: true, thicknesses: [3, 5], sourcing: PMMA_SUPPLIERS },
+    { name: "PMMA couleurs", sub: "PMMA coulé", color: "Couleurs", density: 1190, desc: "Teintes opaques et translucides, selon disponibilité.", thicknesses: [3, 5], sourcing: PMMA_SUPPLIERS },
   ],
-  autres: [
-    { name: "Carton gris", sub: "Cartons", density: 700, thicknesses: [1, 2, 3], desc: "Carton compact pour maquettes et prototypes.", priceFactor: 0.4 },
-    { name: "Carton kraft", sub: "Cartons", density: 600, thicknesses: [0.5, 1, 2], desc: "Aspect naturel brun.", priceFactor: 0.4 },
-    { name: "Papier", sub: "Papiers", density: 800, thicknesses: [0.2, 0.3], desc: "Papiers de création, faire-part.", priceFactor: 0.6 },
-    { name: "Liège en feuille", sub: "Liège", density: 240, thicknesses: [1, 2, 3], desc: "Liège naturel en feuille." },
-    { name: "Feutrine compatible", sub: "Textiles", density: 300, thicknesses: [1, 2, 3], desc: "Feutre polyester ou laine validé.", priceFactor: 1.2 },
-    { name: "Cuir adapté au laser", sub: "Cuirs", density: 860, thicknesses: [1, 2, 3], desc: "Cuir à tannage végétal uniquement.", priceFactor: 4 },
-    { name: "Caoutchouc spécial gravure", sub: "Caoutchoucs", density: 1200, thicknesses: [2.3], desc: "Caoutchouc sans chlore pour tampons.", priceFactor: 3 },
-    { name: "Ardoise", sub: "Minéraux", density: 2800, thicknesses: [5], ops: ["engrave"], desc: "Gravure uniquement.", priceFactor: 3 },
-    { name: "Verre", sub: "Minéraux", density: 2500, thicknesses: [4], ops: ["engrave"], desc: "Gravure (dépolissage) uniquement.", priceFactor: 2 },
-    { name: "Céramique", sub: "Minéraux", density: 2400, thicknesses: [6], ops: ["engrave"], desc: "Marquage uniquement.", priceFactor: 3 },
-    { name: "Pierre compatible marquage", sub: "Minéraux", density: 2600, thicknesses: [10], ops: ["engrave"], desc: "Marquage uniquement.", priceFactor: 4 },
-  ],
+  autres: [],
 };
 
 /** Matières interdites : jamais activables (dégagements chlorés ou toxiques). */
@@ -266,6 +209,8 @@ export function buildSeedCatalog(): Material[] {
         protectiveFilm: F.film,
         active: !!d.active,
         isDemo: true,
+        sourcing: d.sourcing ? "sous-traitance" : "interne",
+        suppliers: d.sourcing ?? [],
         thicknesses,
       });
     });
@@ -273,18 +218,26 @@ export function buildSeedCatalog(): Material[] {
   return out;
 }
 
+// Machine de l'atelier (bois uniquement) et capacités des partenaires de sous-traitance.
+// Pour la sous-traitance, « coût horaire » = coût d'achat équivalent : à recaler sur les devis reçus.
 export const SEED_MACHINES: Machine[] = [
   {
-    id: "co2-demo", name: "Laser CO2 (démonstration)", technology: "co2", powerW: 150, bedW: 1300, bedH: 900,
+    id: "co2-atelier", name: "Laser CO2 de l'atelier (démonstration)", technology: "co2", powerW: 150, bedW: 1300, bedH: 900,
     hourlyRate: 45, gasCostH: 0, consumablesH: 3, setupMin: 5,
-    maxThickness: { "bois-massif": 10, contreplaque: 15, panneaux: 12, plastiques: 10, autres: 10 },
-    available: true, isDemo: true,
+    maxThickness: { "bois-massif": 4 },
+    available: true, isDemo: true, subcontracted: false,
   },
   {
-    id: "fibre-demo", name: "Laser fibre (démonstration)", technology: "fiber", powerW: 3000, bedW: 3000, bedH: 1500,
-    hourlyRate: 85, gasCostH: 12, consumablesH: 5, setupMin: 10,
-    maxThickness: { acier: 20, inox: 12, aluminium: 10, "autres-metaux": 3 },
-    available: true, isDemo: true,
+    id: "st-metal", name: "Sous-traitance métal – laser fibre (démonstration)", technology: "fiber", powerW: 6000, bedW: 3000, bedH: 1500,
+    hourlyRate: 110, gasCostH: 12, consumablesH: 5, setupMin: 10,
+    maxThickness: { acier: 20, inox: 10, aluminium: 10, "autres-metaux": 3 },
+    available: true, isDemo: true, subcontracted: true,
+  },
+  {
+    id: "st-plastique", name: "Sous-traitance plexiglas – laser CO2 (démonstration)", technology: "co2", powerW: 150, bedW: 2000, bedH: 1000,
+    hourlyRate: 70, gasCostH: 0, consumablesH: 3, setupMin: 10,
+    maxThickness: { plastiques: 10 },
+    available: true, isDemo: true, subcontracted: true,
   },
 ];
 
@@ -304,6 +257,7 @@ export const SEED_SETTINGS: PricingSettings = {
   filmPerM2: 4,
   baseLeadDays: 3,
   productionLoadDays: 2,
+  subcontractLeadDays: 5,
   qtyTiers: [1, 5, 10, 25, 50, 100, 250, 500, 1000],
   quoteValidityDays: 30,
   isDemo: true,

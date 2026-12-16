@@ -10,6 +10,8 @@ const round2 = (v: number) => Math.round(v * 100) / 100;
 export function pickMachine(machines: Machine[], material: Material, t: ThicknessSpec, a: Analysis): Machine | null {
   const ok = machines.filter((m) => {
     if (!m.available || !material.technologies.includes(m.technology)) return false;
+    // une matière de l'atelier va sur une machine de l'atelier, une matière sous-traitée chez un partenaire
+    if ((material.sourcing === "sous-traitance") !== !!m.subcontracted) return false;
     const max = m.maxThickness[material.family];
     if (max !== undefined && t.thickness > max) return false;
     const fits = (a.width <= m.bedW && a.height <= m.bedH) || (a.width <= m.bedH && a.height <= m.bedW);
@@ -111,7 +113,8 @@ export function quoteLine(input: QuoteLineInput): QuoteLineResult {
     const unitWeightKg = unitAreaM2 * (t.thickness / 1000) * mat.density;
     const sheetsNeeded = nr.sheets.length;
     const stockOk = t.stockSheets - sheetsNeeded >= 0;
-    const leadDays = s.baseLeadDays + s.productionLoadDays + (stockOk ? 0 : t.leadDays) + (o.deburr ? 1 : 0);
+    const subcontracted = !!machine.subcontracted;
+    const leadDays = s.baseLeadDays + (subcontracted ? s.subcontractLeadDays ?? 5 : s.productionLoadDays + (stockOk ? 0 : t.leadDays)) + (o.deburr ? 1 : 0);
 
     return {
       quantity: q,
@@ -135,6 +138,7 @@ export function quoteLine(input: QuoteLineInput): QuoteLineResult {
       leadDays,
       stockOk,
       machineId: machine.id,
+      subcontracted,
       pricingVersion: s.version,
     };
   };

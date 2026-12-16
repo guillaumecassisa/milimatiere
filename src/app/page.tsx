@@ -12,10 +12,10 @@ export const generateMetadata = () =>
   });
 
 const FAMILIES = [
-  { kind: "bois" as const, title: "Bois et dérivés", text: "Bois massifs, contreplaqués, MDF, placages, liège.", href: "/matieres#bois-massif" },
-  { kind: "metal" as const, title: "Métaux", text: "Aciers, inox, aluminiums, laiton, cuivre, titane.", href: "/matieres#acier" },
-  { kind: "plastique" as const, title: "Plastiques", text: "PMMA coulé et extrudé, acryliques à effets, PETG.", href: "/matieres#plastiques" },
-  { kind: "autres" as const, title: "Autres matières", text: "Carton, cuir, feutrine, ardoise, verre (gravure).", href: "/matieres#autres" },
+  { kind: "bois" as const, title: "Bois massifs", text: "Tilleul, chêne, noyer, hêtre, érable, merisier… de 1 à 4 mm.", href: "/matieres#bois-massif" },
+  { kind: "metal" as const, title: "Aciers et inox", text: "Acier S235, S355, galvanisé, inox 304, 316L et brossé.", href: "/matieres#acier" },
+  { kind: "plastique" as const, title: "Plexiglas", text: "PMMA coulé et extrudé, transparent, blanc, noir et couleurs.", href: "/matieres#plastiques" },
+  { kind: "metal" as const, title: "Aluminium, laiton, cuivre", text: "Aluminiums 1050, 5754, 5083, 6082, laiton et cuivre.", href: "/matieres#aluminium" },
 ];
 
 export default function Home() {
@@ -47,9 +47,9 @@ export default function Home() {
         <h2 className="mt-3 max-w-2xl text-4xl font-bold sm:text-5xl">Deux lasers, un seul objectif : la pièce juste.</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {[
-            { icon: Zap, t: "Laser fibre", d: "Découpe des métaux : aciers, inox, aluminiums, laiton et cuivre selon faisabilité. Bords nets, tolérances serrées." },
-            { icon: Sparkles, t: "Laser CO2", d: "Bois, contreplaqués, MDF, PMMA, carton, cuir : découpe précise et gravure fine, chants polis-flamme sur l'acrylique." },
-            { icon: PenTool, t: "Gravure et marquage", d: "Textes, logos, numérotation, photos : gravure vectorielle ou raster, marquage sur métal, verre, ardoise et pierre." },
+            { icon: Zap, t: "Laser fibre", d: "Découpe des métaux : aciers, inox, aluminiums, laiton et cuivre. Bords nets, tolérances serrées." },
+            { icon: Sparkles, t: "Laser CO2", d: "Bois massifs et plexiglas : découpe précise et gravure fine, chants polis-flamme sur le PMMA." },
+            { icon: PenTool, t: "Gravure et marquage", d: "Textes, logos, numérotation, photos : gravure vectorielle ou raster, sur bois, plexiglas et métal." },
           ].map(({ icon: Icon, t, d }) => (
             <div key={t} className="card p-7 transition hover:-translate-y-1 hover:shadow-xl">
               <div className="grid h-12 w-12 place-items-center rounded-xl bg-kaki text-cream"><Icon size={22} /></div>

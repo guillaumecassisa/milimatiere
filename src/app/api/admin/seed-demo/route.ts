@@ -26,6 +26,7 @@ export async function GET(req: Request) {
     id: x.id, sku: x.sku, supplier_ref: x.supplierRef, name: x.name, family: x.family, subfamily: x.subfamily, grade: x.grade, color: x.color,
     finish: x.finish, density: x.density, description: x.description, technologies: x.technologies, operations: x.operations,
     grain_direction: x.grainDirection, protective_film: x.protectiveFilm, active: x.active, origin: "demo",
+    sourcing: x.sourcing, suppliers: x.suppliers,
   })));
   if (m.error) return NextResponse.json({ error: m.error.message }, { status: 500 });
   const rows = cat.flatMap((x) => x.thicknesses.map((t) => ({
@@ -40,7 +41,7 @@ export async function GET(req: Request) {
   }
   await sb.from("machines").upsert(SEED_MACHINES.map((x) => ({
     id: x.id, name: x.name, technology: x.technology, power_w: x.powerW, bed_w: x.bedW, bed_h: x.bedH, hourly_rate: x.hourlyRate,
-    gas_cost_h: x.gasCostH, consumables_h: x.consumablesH, setup_min: x.setupMin, max_thickness: x.maxThickness, available: true, origin: "demo",
+    gas_cost_h: x.gasCostH, consumables_h: x.consumablesH, setup_min: x.setupMin, max_thickness: x.maxThickness, available: true, origin: "demo", subcontracted: x.subcontracted,
   })));
   await sb.from("pricing_settings").upsert({ version: SEED_SETTINGS.version, settings: SEED_SETTINGS, active: true });
   return NextResponse.json({ ok: true, materials: cat.length, thicknesses: rows.length, machines: SEED_MACHINES.length });

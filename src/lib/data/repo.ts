@@ -43,6 +43,7 @@ export async function getCatalog(): Promise<{ materials: Material[]; source: Dat
       grainDirection: m.grain_direction, protectiveFilm: m.protective_film, // en production, une matière doit être validée ; en test, les matières de démonstration actives suffisent
       active: m.active && (!!m.validated_at || (appEnv() === "test" && m.origin === "demo")),
       isDemo: m.origin === "demo",
+      sourcing: m.sourcing ?? "interne", suppliers: m.suppliers ?? [],
       thicknesses: (m.material_thicknesses ?? []).map(mapThickness).sort((a: ThicknessSpec, b: ThicknessSpec) => a.thickness - b.thickness),
     })),
   };
@@ -55,7 +56,7 @@ export async function getMachines(): Promise<Machine[]> {
   return (data ?? []).map((m: any) => ({
     id: m.id, name: m.name, technology: m.technology, powerW: m.power_w, bedW: +m.bed_w, bedH: +m.bed_h,
     hourlyRate: +m.hourly_rate, gasCostH: +m.gas_cost_h, consumablesH: +m.consumables_h, setupMin: +m.setup_min,
-    maxThickness: m.max_thickness ?? {}, available: m.available, isDemo: m.origin === "demo",
+    maxThickness: m.max_thickness ?? {}, available: m.available, isDemo: m.origin === "demo", subcontracted: !!m.subcontracted,
   }));
 }
 

@@ -1,7 +1,8 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, CheckCircle2, FileDown, Info, Loader2, Plus, Trash2, Upload, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileDown, Info, Loader2, Plus, Shapes, Trash2, Upload, XCircle } from "lucide-react";
+import { DEFAULT_SHAPES, ShapeDims, ShapePicker, shapeIsComplete, type ShapeSpec } from "./shape-form";
 import { Viewer } from "./viewer";
 import { useQuote, quotePayload, type QuoteLineResult } from "./use-quote";
 import { cart, useCart, type CartLine, type LineOptions } from "@/lib/client/cart";
@@ -40,6 +41,11 @@ export function Configurator() {
   const [country, setCountry] = useState("FR");
   const [shippingId, setShippingId] = useState<string | undefined>();
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [mode, setMode] = useState<"fichier" | "forme">("fichier");
+  const [draftShape, setDraftShape] = useState<ShapeSpec>(DEFAULT_SHAPES.rectangle);
+  const [shapeBusy, setShapeBusy] = useState(false);
+  const [shapeErr, setShapeErr] = useState<string | null>(null);
+  const reshapeTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -101,6 +107,44 @@ export function Configurator() {
     }
   };
 
+  const genShape = async (spec: ShapeSpec) => {
+    const r = await fetch("/api/shape", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(spec) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error ?? "Forme invalide");
+    return j as { token: string; analysis: CartLine["analysis"]; geometry: CartLine["geometry"] };
+  };
+
+  const addShape = async () => {
+    setShapeBusy(true);
+    setShapeErr(null);
+    try {
+      const j = await genShape(draftShape);
+      const key = uid();
+      cart.set([...cart.get(), { key, fileName: j.analysis.fileName, token: j.token, analysis: j.analysis, geometry: j.geometry, shape: draftShape, ...defaultMaterial("svg"), quantity: 1, options: { operation: "cut", deburr: false, film: false, grain: "libre" } }]);
+      setSelected(key);
+    } catch (e) {
+      setShapeErr((e as Error).message);
+    } finally {
+      setShapeBusy(false);
+    }
+  };
+
+  /** Modifie les dimensions d'une forme déjà ajoutée (recalcul différé pendant la saisie). */
+  const reshape = (key: string, spec: ShapeSpec) => {
+    update(key, { shape: spec });
+    const timers = reshapeTimers.current;
+    clearTimeout(timers.get(key));
+    if (!shapeIsComplete(spec)) return;
+    timers.set(key, setTimeout(async () => {
+      try {
+        const j = await genShape(spec);
+        update(key, { token: j.token, analysis: j.analysis, geometry: j.geometry, fileName: j.analysis.fileName, shapeError: undefined });
+      } catch (e) {
+        update(key, { shapeError: (e as Error).message });
+      }
+    }, 350));
+  };
+
   const update = (key: string, patch: Partial<CartLine>) => cart.set(cart.get().map((l) => (l.key === key ? { ...l, ...patch } : l)));
   const remove = (key: string) => {
     cart.set(cart.get().filter((l) => l.key !== key));
@@ -148,7 +192,30 @@ export function Configurator() {
         )}
       </div>
 
-      {/* dépôt de fichiers */}
+      {/* deux façons de créer une pièce */}
+      <div className="mt-6 inline-flex rounded-xl bg-white p-1 text-sm font-semibold shadow-sm ring-1 ring-black/5">
+        <button onClick={() => setMode("fichier")} className={`flex items-center gap-2 rounded-lg px-4 py-2 ${mode === "fichier" ? "bg-kaki text-cream" : "text-black/60"}`}><Upload size={16} />Importer un fichier</button>
+        <button onClick={() => setMode("forme")} className={`flex items-center gap-2 rounded-lg px-4 py-2 ${mode === "forme" ? "bg-kaki text-cream" : "text-black/60"}`}><Shapes size={16} />Dessiner une forme</button>
+      </div>
+
+      {mode === "forme" ? (
+        <div className="mt-3 grid gap-5 rounded-3xl border-2 border-kaki/20 bg-white p-5 sm:p-6 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
+          <div>
+            <p className="label">1. Choisissez une forme</p>
+            <ShapePicker value={draftShape.shape} onPick={(k) => { setDraftShape(DEFAULT_SHAPES[k]); setShapeErr(null); }} />
+          </div>
+          <div>
+            <p className="label">2. Indiquez les dimensions</p>
+            <ShapeDims spec={draftShape} onChange={(s2) => { setDraftShape(s2); setShapeErr(null); }} />
+          </div>
+          <div className="flex flex-col gap-2">
+            <button className="btn btn-orange" disabled={shapeBusy || !shapeIsComplete(draftShape)} onClick={addShape}>
+              {shapeBusy ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}Ajouter cette pièce
+            </button>
+            {shapeErr && <p className="max-w-xs text-sm text-red-700">{shapeErr}</p>}
+          </div>
+        </div>
+      ) : (
       <div
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
@@ -156,12 +223,14 @@ export function Configurator() {
         onClick={() => input.current?.click()}
         className={`mt-6 flex cursor-pointer flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed px-6 py-10 text-center transition ${over ? "border-orange bg-orange/5" : "border-kaki/30 bg-white hover:border-orange"} ${lines.length ? "py-6" : "py-16"}`}
       >
-        <input ref={input} type="file" multiple accept={ACCEPT} className="hidden" onChange={(e) => e.target.files && addFiles(e.target.files)} />
+        
         <div className="grid h-14 w-14 place-items-center rounded-2xl bg-kaki text-cream"><Upload /></div>
         <p className="font-display text-xl font-bold">{lines.length ? "Ajouter d'autres fichiers" : "Glissez vos fichiers ici"}</p>
         <p className="text-sm text-black/60">DXF et SVG : prix instantané · DWG, PDF, AI : devis manuel · PNG, JPG : gravure · 25 Mo max par fichier</p>
       </div>
+      )}
 
+      <input ref={input} type="file" multiple accept={ACCEPT} className="hidden" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
       {drafts.map((d) => (
         <div key={d.key} className={`mt-3 flex items-center gap-3 rounded-xl px-4 py-3 text-sm ${d.status === "error" ? "bg-red-50 text-red-700" : "bg-white"}`}>
           {d.status === "uploading" ? <Loader2 className="animate-spin text-orange" size={18} /> : <XCircle size={18} />}
@@ -205,7 +274,7 @@ export function Configurator() {
           {/* configuration + prix */}
           {sel && catalog ? (
             <aside className="space-y-4">
-              <LineConfig line={sel} catalog={catalog} q={selQ} onChange={(p) => update(sel.key, p)} onRemove={() => remove(sel.key)} />
+              <LineConfig line={sel} catalog={catalog} q={selQ} onChange={(p) => update(sel.key, p)} onRemove={() => remove(sel.key)} onReshape={(sp) => reshape(sel.key, sp)} />
               <Summary
                 quote={quote} loading={loading} error={error} postal={postal} setPostal={setPostal} country={country} setCountry={setCountry}
                 shippingId={shippingId} setShippingId={setShippingId} onPdf={downloadPdf} pdfBusy={pdfBusy}
@@ -246,8 +315,8 @@ function AnalysisPanel({ line, q, onUnit }: { line: CartLine; q?: QuoteLineResul
   return (
     <div className="card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold">Analyse du fichier</h2>
-        {a.format !== "raster" && a.format !== "other" && (
+        <h2 className="text-lg font-bold">{line.shape ? "Analyse de la pièce" : "Analyse du fichier"}</h2>
+        {!line.shape && a.format !== "raster" && a.format !== "other" && (
           <label className="flex items-center gap-2 text-sm">
             Unité du fichier
             <select className="select !w-auto !py-1.5" value={a.appliedUnit} onChange={(e) => onUnit(e.target.value)}>
@@ -278,7 +347,7 @@ function AnalysisPanel({ line, q, onUnit }: { line: CartLine; q?: QuoteLineResul
   );
 }
 
-function LineConfig({ line, catalog, q, onChange, onRemove }: { line: CartLine; catalog: Catalog; q?: QuoteLineResult; onChange: (p: Partial<CartLine>) => void; onRemove: () => void }) {
+function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line: CartLine; catalog: Catalog; q?: QuoteLineResult; onChange: (p: Partial<CartLine>) => void; onRemove: () => void; onReshape: (s: ShapeSpec) => void }) {
   const isRaster = line.analysis.format === "raster";
   const mats = catalog.materials.filter((m) => (line.options.operation === "engrave" ? m.operations.includes("engrave") : m.operations.includes("cut")));
   const mat = catalog.materials.find((m) => m.id === line.materialId);
@@ -296,6 +365,13 @@ function LineConfig({ line, catalog, q, onChange, onRemove }: { line: CartLine; 
         <h2 className="truncate text-lg font-bold">{line.fileName}</h2>
         <button onClick={onRemove} className="text-black/40 hover:text-red-600" aria-label="Supprimer"><Trash2 size={18} /></button>
       </div>
+      {line.shape && (
+        <div className="rounded-xl bg-sand/60 p-3">
+          <p className="label">Dimensions de la forme</p>
+          <ShapeDims spec={line.shape as ShapeSpec} onChange={onReshape} />
+          {line.shapeError && <p className="mt-2 text-sm text-red-700">{line.shapeError}</p>}
+        </div>
+      )}
       <div>
         <label className="label">Type de prestation</label>
         <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-sand p-1 text-sm">

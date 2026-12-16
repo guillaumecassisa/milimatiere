@@ -9,7 +9,7 @@ const FIELDS: [keyof PricingSettings, string, string][] = [
   ["packagingBase", "Emballage fixe", "€"], ["packagingPerKg", "Emballage variable", "€/kg"], ["marginPct", "Marge commerciale", "ratio (0,35 = 35 %)"],
   ["minOrderHT", "Minimum de facturation", "€ HT"], ["vatRate", "TVA", "ratio"], ["partSpacing", "Espacement nesting", "mm"], ["sheetMargin", "Marge de plaque", "mm"],
   ["deburrPerMeter", "Ébavurage", "€/m"], ["filmPerM2", "Film de protection", "€/m²"], ["baseLeadDays", "Délai de base", "jours"],
-  ["productionLoadDays", "Charge atelier actuelle", "jours"], ["quoteValidityDays", "Validité des devis", "jours"],
+  ["productionLoadDays", "Charge atelier actuelle", "jours"], ["subcontractLeadDays", "Délai ajouté en sous-traitance", "jours"], ["quoteValidityDays", "Validité des devis", "jours"],
 ];
 
 async function saveSettings(fd: FormData) {

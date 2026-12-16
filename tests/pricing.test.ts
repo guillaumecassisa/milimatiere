@@ -17,7 +17,7 @@ if (!r1.ok || !r100.ok) { console.log(r1, r100); process.exit(1); }
 console.log("1 pièce:", r1.price);
 console.log("100 pièces: unitaire", r100.price.unitHT, "tôles", r100.price.sheetsUsed, "utilisation", r100.price.sheetUtilization, "temps", r100.price.cutTimeMin, "min");
 ok("dégressif", r100.price.unitHT < r1.price.unitHT);
-ok("machine fibre", r1.price.machineId === "fibre-demo");
+ok("acier → partenaire métal", r1.price.machineId === "st-metal" && r1.price.subcontracted);
 const w = (a.netArea / 1e6) * 0.003 * 7850;
 ok("poids unitaire", Math.abs(r1.price.unitWeightKg - w) < 0.001, `${r1.price.unitWeightKg} kg`);
 ok("paliers", r1.tiers.length >= 9);
@@ -31,13 +31,18 @@ ok("matière inactive → manuel", !ri.ok);
 // fichier défectueux → manuel
 const bad = analyzeFile(new Uint8Array(readFileSync("tests/fixtures/defauts.dxf")), "defauts.dxf");
 ok("fichier défectueux → manuel", !quoteLine({ ...base, analysis: bad, quantity: 1 }).ok);
-// gravure seule sur matière découpe-seule ? verre en découpe → manuel
-const verre = cat.find(m => m.id === "verre")!;
-ok("verre découpe refusée", !quoteLine({ ...base, material: verre, thickness: verre.thicknesses[0], quantity: 1 }).ok);
-// pièce trop grande pour CO2
-const ctp = cat.find(m => m.id === "contreplaque-peuplier")!;
+// tilleul : fabriqué à l'atelier, sur la machine interne
+const tilleul = cat.find(m => m.id === "tilleul")!;
+const rt = quoteLine({ ...base, material: tilleul, thickness: tilleul.thicknesses.find(t => t.thickness === 3)!, quantity: 1 });
+ok("tilleul → atelier", rt.ok && rt.price.machineId === "co2-atelier" && !rt.price.subcontracted);
+ok("tilleul 1 à 4 mm", tilleul.thicknesses.map(t => t.thickness).join() === "1,1.5,2,3,4");
+ok("sous-traitance plus longue", rt.ok && r1.ok && r1.price.leadDays > rt.price.leadDays);
+// catalogue limité
+ok("plus de contreplaqué ni MDF ni verre", !cat.some(m => ["contreplaque", "panneaux", "autres"].includes(m.family)));
+ok("PMMA chez partenaire", cat.filter(m => m.family === "plastiques").every(m => m.sourcing === "sous-traitance"));
+// pièce trop grande pour la machine de l'atelier
 const big = analyzeFile(new Uint8Array(readFileSync("tests/fixtures/complexe.dxf")), "c.dxf", "in");
-ok("trop grand CO2 → manuel", !quoteLine({ ...base, analysis: big, material: ctp, thickness: ctp.thicknesses[0], quantity: 1 }).ok);
+ok("trop grand atelier → manuel", !quoteLine({ ...base, analysis: big, material: tilleul, thickness: tilleul.thicknesses[0], quantity: 1 }).ok);
 // nesting
 const n = nest([{ key: "a", w: 100, h: 50, qty: 200, rotate: true }], 1200, 800, 5, 10);
 ok("nesting 200 pièces", n.unplaced === 0, `${n.sheets.length} plaque(s), utilisation ${(n.utilization * 100).toFixed(1)} %`);

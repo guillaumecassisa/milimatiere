@@ -24,11 +24,11 @@ export default async function DecoupePage() {
         <div className="grid gap-5 md:grid-cols-2">
           <div className="card p-7">
             <h3 className="text-2xl font-bold">Laser fibre — métaux</h3>
-            <p className="mt-3 text-black/65">Aciers de construction, inox, aluminiums et alliages cuivreux selon faisabilité. Découpe sous gaz d&apos;assistance pour des chants propres et des tolérances serrées.</p>
+            <p className="mt-3 text-black/65">Aciers de construction, inox, aluminiums, laiton et cuivre. Découpe sous gaz d&apos;assistance pour des chants propres et des tolérances serrées.</p>
           </div>
           <div className="card p-7">
-            <h3 className="text-2xl font-bold">Laser CO2 — bois, plastiques, matières souples</h3>
-            <p className="mt-3 text-black/65">Contreplaqués, MDF, bois massifs, PMMA, carton, cuir et feutrine. Chants polis-flamme sur l&apos;acrylique coulé.</p>
+            <h3 className="text-2xl font-bold">Laser CO2 — bois massifs et plexiglas</h3>
+            <p className="mt-3 text-black/65">Bois massifs de 1 à 4 mm (tilleul, chêne, noyer, hêtre…) et plexiglas. Chants polis-flamme sur le PMMA coulé.</p>
           </div>
         </div>
       </Section>

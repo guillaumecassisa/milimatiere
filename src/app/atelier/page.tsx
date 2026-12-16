@@ -6,7 +6,7 @@ import { getMachines } from "@/lib/data/repo";
 export const metadata: Metadata = { title: { absolute: "L'atelier de découpe laser CO2 et fibre | Milimatiere" }, description: "L'atelier Milimatiere : lasers CO2 et fibre, contrôle technique des fichiers, nesting, finitions et contrôle qualité pour vos pièces découpées sur mesure.", alternates: { canonical: "/atelier" } };
 
 export default async function AtelierPage() {
-  const machines = await getMachines();
+  const machines = (await getMachines()).filter((m) => !m.subcontracted);
   return (
     <>
       <PageHero eyebrow="L'atelier" title="Là où vos fichiers deviennent matière." text="Préparation, découpe, gravure, finitions, contrôle qualité et emballage : chaque étape est réalisée et tracée à l'atelier." cta={false} />

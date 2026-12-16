@@ -47,6 +47,9 @@ export type CartLine = {
   thicknessId: string;
   quantity: number;
   options: LineOptions;
+  /** Pièce dessinée à partir d'une forme simple (pas de fichier). */
+  shape?: { shape: "rond" | "rectangle" | "triangle" | "hexagone"; [k: string]: number | string | undefined };
+  shapeError?: string;
 };
 
 const KEY = "milimatiere.cart.v1";

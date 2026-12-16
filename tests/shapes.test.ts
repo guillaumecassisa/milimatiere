@@ -1,0 +1,18 @@
+import { analyzeShape } from "../src/lib/geometry/shapes";
+let fail = 0;
+const near = (l: string, g: number, e: number, t = 0.5) => { const ok = Math.abs(g - e) <= t; if (!ok) fail++; console.log(`${ok ? "OK " : "KO "} ${l}: ${g.toFixed(2)} (attendu ${e.toFixed(2)})`); };
+const A = (s: Parameters<typeof analyzeShape>[0]) => { const a = analyzeShape(s); if ("error" in a) throw new Error(a.error); return a; };
+let a = A({ shape: "rond", diameter: 100 });
+near("rond surface", a.netArea, Math.PI * 2500, 1); near("rond périmètre", a.cutLength, Math.PI * 100, 0.2); near("rond largeur", a.width, 100, 0.01);
+a = A({ shape: "rond", diameter: 100, hole: 20 });
+near("rond troué surface", a.netArea, Math.PI * 2500 - Math.PI * 100, 1); near("amorçages", a.pierces, 2, 0);
+a = A({ shape: "rectangle", width: 200, height: 100, radius: 10 });
+near("rect arrondi surface", a.netArea, 20000 - (400 - Math.PI * 100), 1); near("rect hauteur", a.height, 100, 0.01);
+a = A({ shape: "triangle", base: 150, height: 130 });
+near("triangle surface", a.netArea, 150 * 130 / 2, 0.01); near("triangle périmètre", a.cutLength, 150 + 2 * Math.hypot(75, 130), 0.01);
+a = A({ shape: "hexagone", acrossFlats: 100 });
+near("hexagone surface", a.netArea, (Math.sqrt(3) / 2) * 100 * 100, 0.5); near("hexagone hauteur entre plats", a.height, 100, 0.01);
+const bad = analyzeShape({ shape: "triangle", base: 50, height: 40, hole: 40 });
+if (!("error" in bad)) { fail++; console.log("KO trou trop grand non refusé"); } else console.log("OK trou trop grand refusé :", bad.error);
+console.log(fail ? `\n${fail} ÉCHEC(S)` : "\nTous les tests de formes passent");
+process.exit(fail ? 1 : 0);

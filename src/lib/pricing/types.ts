@@ -56,6 +56,8 @@ export type Material = {
   protectiveFilm: boolean;
   active: boolean; // activé à la commande
   isDemo: boolean; // paramètres de démonstration, à valider
+  sourcing: "interne" | "sous-traitance"; // fabriqué à l'atelier ou chez un partenaire
+  suppliers: string[]; // partenaires capables de fournir cette matière
   thicknesses: ThicknessSpec[];
 };
 
@@ -73,6 +75,7 @@ export type Machine = {
   maxThickness: Partial<Record<MaterialFamily, number>>;
   available: boolean;
   isDemo: boolean;
+  subcontracted: boolean; // capacité d'un partenaire, pas une machine de l'atelier
 };
 
 export type PricingSettings = {
@@ -91,6 +94,7 @@ export type PricingSettings = {
   filmPerM2: number;
   baseLeadDays: number;
   productionLoadDays: number;
+  subcontractLeadDays: number; // délai ajouté quand la pièce est fabriquée par un partenaire
   qtyTiers: number[];
   quoteValidityDays: number;
   isDemo: boolean;
@@ -127,5 +131,6 @@ export type PriceBreakdown = {
   leadDays: number;
   stockOk: boolean;
   machineId: string;
+  subcontracted: boolean;
   pricingVersion: string;
 };

@@ -2,12 +2,12 @@ import { seoMeta } from "@/lib/seo/meta";
 import { JsonLd, serviceJsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { PageHero, Section } from "@/components/page-hero";
 
-export const generateMetadata = () => seoMeta("/gravure-laser", { title: "Gravure laser personnalisée sur bois et métal | Milimatiere", description: "Gravure laser personnalisée de textes, logos et images sur bois, acrylique, aluminium anodisé, inox, verre et ardoise. Devis en ligne." });
+export const generateMetadata = () => seoMeta("/gravure-laser", { title: "Gravure laser personnalisée sur bois et métal | Milimatiere", description: "Gravure laser personnalisée de textes, logos et images sur bois massif, plexiglas, inox, acier, aluminium et laiton. Devis en ligne instantané." });
 
 export default function GravurePage() {
   return (
     <>
-      <JsonLd data={[serviceJsonLd("Gravure laser personnalisée", "Gravure laser de textes, logos et images sur bois, acrylique, métal, verre et ardoise.", "/gravure-laser"), breadcrumbJsonLd([["Accueil", "/"], ["Gravure laser personnalisée", "/gravure-laser"]])]} />
+      <JsonLd data={[serviceJsonLd("Gravure laser personnalisée", "Gravure laser de textes, logos et images sur bois massif, plexiglas et métal.", "/gravure-laser"), breadcrumbJsonLd([["Accueil", "/"], ["Gravure laser personnalisée", "/gravure-laser"]])]} />
       <PageHero eyebrow="Gravure laser" title="Marquez la matière, durablement." text="Logos, textes, numérotation, photographies : la gravure laser personnalise vos pièces sans encre ni étiquette." />
       <Section eyebrow="Deux modes" title="Vectoriel ou raster">
         <div className="grid gap-5 md:grid-cols-2">
@@ -24,12 +24,12 @@ export default function GravurePage() {
       <Section eyebrow="Supports" title="Ce qui se grave bien">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            ["Bois et contreplaqués", "Gravure brune contrastée, profondeur réglable."],
-            ["Acrylique", "Gravure blanche givrée, idéale en rétro-éclairage."],
-            ["Aluminium anodisé", "Révélation du métal blanc sous l'anodisation."],
-            ["Inox et acier", "Marquage au laser fibre, sombre et indélébile."],
-            ["Plastique bicouche", "Plaques et signalétique : la gravure révèle la sous-couche."],
-            ["Verre, ardoise, pierre", "Dépolissage ou marquage, en gravure uniquement."],
+            ["Bois massifs", "Gravure brune contrastée sur tilleul, chêne, noyer, érable…"],
+            ["Plexiglas", "Gravure blanche givrée, idéale en rétro-éclairage."],
+            ["Inox et acier", "Marquage sombre et indélébile."],
+            ["Aluminium", "Marquage net sur aluminium brut."],
+            ["Laiton", "Plaques gravées à l'aspect doré."],
+            ["Plaques personnalisées", "Signalétique et plaques professionnelles dans toutes ces matières."],
           ].map(([t, d]) => <div key={t} className="card p-6"><h3 className="text-lg font-bold">{t}</h3><p className="mt-2 text-sm text-black/65">{d}</p></div>)}
         </div>
       </Section>
