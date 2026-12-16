@@ -223,33 +223,33 @@ export function buildSeedCatalog(): Material[] {
 export const SEED_MACHINES: Machine[] = [
   {
     id: "co2-atelier", name: "Laser CO2 de l'atelier (démonstration)", technology: "co2", powerW: 150, bedW: 1300, bedH: 900,
-    hourlyRate: 45, gasCostH: 0, consumablesH: 3, setupMin: 5,
+    hourlyRate: 35, gasCostH: 0, consumablesH: 3, setupMin: 1,
     maxThickness: { "bois-massif": 4 },
     available: true, isDemo: true, subcontracted: false,
   },
   {
     id: "st-metal", name: "Sous-traitance métal – laser fibre (démonstration)", technology: "fiber", powerW: 6000, bedW: 3000, bedH: 1500,
-    hourlyRate: 110, gasCostH: 12, consumablesH: 5, setupMin: 10,
+    hourlyRate: 60, gasCostH: 12, consumablesH: 5, setupMin: 3,
     maxThickness: { acier: 20, inox: 10, aluminium: 10, "autres-metaux": 3 },
     available: true, isDemo: true, subcontracted: true,
   },
   {
     id: "st-plastique", name: "Sous-traitance plexiglas – laser CO2 (démonstration)", technology: "co2", powerW: 150, bedW: 2000, bedH: 1000,
-    hourlyRate: 70, gasCostH: 0, consumablesH: 3, setupMin: 10,
+    hourlyRate: 40, gasCostH: 0, consumablesH: 3, setupMin: 3,
     maxThickness: { plastiques: 10 },
     available: true, isDemo: true, subcontracted: true,
   },
 ];
 
 export const SEED_SETTINGS: PricingSettings = {
-  version: "demo-2026-12",
+  version: "demo-2026-12-benchmark",
   labourRateH: 45,
-  setupMinPerLine: 10,
-  handlingSecPerPart: 20,
+  setupMinPerLine: 2,
+  handlingSecPerPart: 8,
   packagingBase: 3,
   packagingPerKg: 0.4,
-  marginPct: 0.35,
-  minOrderHT: 25,
+  marginPct: 0.30,
+  minOrderHT: 15,
   vatRate: 0.2,
   partSpacing: 5,
   sheetMargin: 10,

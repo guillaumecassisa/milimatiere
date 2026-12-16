@@ -47,7 +47,7 @@ ok("trop grand atelier → manuel", !quoteLine({ ...base, analysis: big, materia
 const n = nest([{ key: "a", w: 100, h: 50, qty: 200, rotate: true }], 1200, 800, 5, 10);
 ok("nesting 200 pièces", n.unplaced === 0, `${n.sheets.length} plaque(s), utilisation ${(n.utilization * 100).toFixed(1)} %`);
 const ord = orderTotals([10], 0, SEED_SETTINGS);
-ok("minimum de facturation", ord.partsHT + ord.minimumSurcharge === 25 && ord.totalTTC === 30, JSON.stringify(ord));
+ok("minimum de facturation", ord.partsHT + ord.minimumSurcharge === SEED_SETTINGS.minOrderHT && ord.totalTTC === SEED_SETTINGS.minOrderHT * 1.2, JSON.stringify(ord));
 console.log("colis:", estimateParcel([{ w: 100, h: 50, thickness: 3, qty: 100, weightKg: r100.price.totalWeightKg }], SEED_SETTINGS));
 console.log(fail ? `\n${fail} ÉCHEC(S)` : "\nTous les tests tarifaires passent");
 process.exit(fail ? 1 : 0);

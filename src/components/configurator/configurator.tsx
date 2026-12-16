@@ -421,10 +421,10 @@ function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line:
           ))}
         </div>
       )}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="label">Quantité</label>
-          <input type="number" min={1} max={100000} className="input" value={line.quantity} onChange={(e) => onChange({ quantity: Math.max(1, Math.floor(+e.target.value || 1)) })} />
+          <QtyInput value={line.quantity} onCommit={(q) => onChange({ quantity: q })} />
         </div>
         <div>
           <label className="label">Tolérance proposée</label>
@@ -441,15 +441,6 @@ function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line:
           </select>
         </div>
       )}
-      <div className="space-y-2 text-sm">
-        {line.options.operation !== "engrave" && (
-          <label className="flex items-center gap-2"><input type="checkbox" checked={line.options.deburr} onChange={(e) => setOpt({ deburr: e.target.checked })} className="accent-orange" />Ébavurage</label>
-        )}
-        {mat?.protectiveFilm && (
-          <label className="flex items-center gap-2"><input type="checkbox" checked={line.options.film} onChange={(e) => setOpt({ film: e.target.checked })} className="accent-orange" />Film de protection</label>
-        )}
-      </div>
-
       {/* prix de la ligne */}
       <div className="rounded-2xl bg-kaki-dark p-4 text-cream">
         {!q ? (
@@ -548,3 +539,35 @@ function Summary(props: {
 const Row = ({ k, v, strong }: { k: string; v: string; strong?: boolean }) => (
   <div className={`flex justify-between ${strong ? "border-t border-black/10 pt-1.5 font-display text-base font-bold" : ""}`}><dt>{k}</dt><dd>{v}</dd></div>
 );
+
+
+function QtyInput({ value, onCommit }: { value: number; onCommit: (q: number) => void }) {
+  const [txt, setTxt] = useState(String(value));
+  useEffect(() => { setTxt(String(value)); }, [value]);
+  const clamp = (n: number) => Math.min(100000, Math.max(1, Math.floor(n)));
+  const commit = (raw: string) => {
+    const n = parseInt(raw, 10);
+    const q = Number.isFinite(n) && n > 0 ? clamp(n) : value;
+    setTxt(String(q));
+    if (q !== value) onCommit(q);
+  };
+  const step = (d: number) => onCommit(clamp(value + d));
+  return (
+    <div className="flex items-stretch gap-1">
+      <button type="button" aria-label="Diminuer la quantité" className="btn btn-ghost px-3" onClick={() => step(-1)} disabled={value <= 1}>−</button>
+      <input
+        type="text" inputMode="numeric" pattern="[0-9]*" aria-label="Quantité"
+        className="input text-center min-w-0" value={txt}
+        onChange={(e) => {
+          const v = e.target.value.replace(/[^0-9]/g, "");
+          setTxt(v);
+          const n = parseInt(v, 10);
+          if (n > 0) onCommit(clamp(n));
+        }}
+        onBlur={(e) => commit(e.target.value)}
+        onFocus={(e) => e.target.select()}
+      />
+      <button type="button" aria-label="Augmenter la quantité" className="btn btn-ghost px-3" onClick={() => step(1)}>+</button>
+    </div>
+  );
+}
