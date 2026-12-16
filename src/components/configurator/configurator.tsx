@@ -16,7 +16,8 @@ type CatalogMaterial = {
 type Catalog = { source: string; families: Record<string, string>; materials: CatalogMaterial[] };
 type Draft = { key: string; fileName: string; status: "uploading" | "error"; error?: string };
 
-const ACCEPT = ".dxf,.svg,.dwg,.pdf,.ai,.png,.jpg,.jpeg";
+// Pas de filtre « accept » sur le champ : iOS ne reconnaît pas .dxf/.dwg et les griserait.
+const ACCEPTED = ["dxf", "svg", "dwg", "pdf", "ai", "png", "jpg", "jpeg"];
 const files = new Map<string, File>(); // fichiers d'origine en mémoire (pour corriger les unités)
 const previews = new Map<string, string>();
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -76,6 +77,11 @@ export function Configurator() {
   const addFiles = async (list: FileList | File[]) => {
     for (const f of Array.from(list)) {
       const key = uid();
+      const ext = f.name.split(".").pop()?.toLowerCase() ?? "";
+      if (!ACCEPTED.includes(ext)) {
+        setDrafts((d) => [...d, { key, fileName: f.name, status: "error", error: "Format non accepté : DXF, DWG, SVG, PDF, AI, PNG ou JPG." }]);
+        continue;
+      }
       files.set(key, f);
       if (/\.(png|jpe?g)$/i.test(f.name)) previews.set(key, URL.createObjectURL(f));
       setDrafts((d) => [...d, { key, fileName: f.name, status: "uploading" }]);
@@ -230,7 +236,7 @@ export function Configurator() {
       </div>
       )}
 
-      <input ref={input} type="file" multiple accept={ACCEPT} className="hidden" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
+      <input ref={input} type="file" multiple className="hidden" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
       {drafts.map((d) => (
         <div key={d.key} className={`mt-3 flex items-center gap-3 rounded-xl px-4 py-3 text-sm ${d.status === "error" ? "bg-red-50 text-red-700" : "bg-white"}`}>
           {d.status === "uploading" ? <Loader2 className="animate-spin text-orange" size={18} /> : <XCircle size={18} />}
