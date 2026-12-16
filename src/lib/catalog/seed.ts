@@ -222,7 +222,7 @@ export function buildSeedCatalog(): Material[] {
 // Pour la sous-traitance, « coût horaire » = coût d'achat équivalent : à recaler sur les devis reçus.
 export const SEED_MACHINES: Machine[] = [
   {
-    id: "co2-atelier", name: "Laser CO2 de l'atelier (démonstration)", technology: "co2", powerW: 150, bedW: 1300, bedH: 900,
+    id: "co2-atelier", name: "Laser CO2 de l'atelier (démonstration)", technology: "co2", powerW: 150, bedW: 420, bedH: 297, // format A3 : au-delà, sous-traitance donc sur devis
     hourlyRate: 35, gasCostH: 0, consumablesH: 3, setupMin: 1,
     maxThickness: { "bois-massif": 4 },
     available: true, isDemo: true, subcontracted: false,

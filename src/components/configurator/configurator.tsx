@@ -232,7 +232,7 @@ export function Configurator() {
         
         <div className="grid h-14 w-14 place-items-center rounded-2xl bg-kaki text-cream"><Upload /></div>
         <p className="font-display text-xl font-bold">{lines.length ? "Ajouter d'autres fichiers" : "Glissez vos fichiers ici"}</p>
-        <p className="text-sm text-black/60">Bois massifs en DXF ou SVG : prix instantané · métaux, plexiglas, DWG, PDF, AI : sur devis · PNG, JPG : gravure · 25 Mo max</p>
+        <p className="text-sm text-black/60">Bois massifs jusqu’au format A3 (420 × 297 mm) en DXF ou SVG : prix instantané · plus grand, métaux, plexiglas, DWG, PDF, AI : sur devis · PNG, JPG : gravure · 25 Mo max</p>
       </div>
       )}
 

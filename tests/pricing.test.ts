@@ -1,3 +1,4 @@
+import { analyzeShape } from "../src/lib/geometry/shapes";
 import { readFileSync } from "node:fs";
 import { analyzeFile } from "../src/lib/geometry";
 import { buildSeedCatalog, SEED_MACHINES, SEED_SETTINGS } from "../src/lib/catalog/seed";
@@ -50,5 +51,13 @@ ok("nesting 200 pièces", n.unplaced === 0, `${n.sheets.length} plaque(s), utili
 const ord = orderTotals([10], 0, SEED_SETTINGS);
 ok("minimum de facturation", ord.partsHT + ord.minimumSurcharge === SEED_SETTINGS.minOrderHT && ord.totalTTC === SEED_SETTINGS.minOrderHT * 1.2, JSON.stringify(ord));
 console.log("colis:", estimateParcel([{ w: 100, h: 50, thickness: 3, qty: 100, weightKg: r100.price.totalWeightKg }], SEED_SETTINGS));
+
+// format A3 : prix instantané en dessous, sur devis au-dessus
+const inA3 = analyzeShape({ shape: "rectangle", width: 420, height: 297 }) as any;
+const overA3 = analyzeShape({ shape: "rectangle", width: 430, height: 297 }) as any;
+const rIn = quoteLine({ ...base, analysis: inA3, quantity: 1 });
+const rOut = quoteLine({ ...base, analysis: overA3, quantity: 1 });
+ok("A3 → prix instantané", rIn.ok);
+ok("plus grand que A3 → sur devis", !rOut.ok && /sur devis/.test(rOut.reason));
 console.log(fail ? `\n${fail} ÉCHEC(S)` : "\nTous les tests tarifaires passent");
 process.exit(fail ? 1 : 0);
