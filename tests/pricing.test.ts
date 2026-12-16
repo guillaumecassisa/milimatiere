@@ -29,7 +29,7 @@ const rd = quoteLine({ ...base, quantity: 10, discountPct: 0.1 });
 const r10 = quoteLine({ ...base, quantity: 10 });
 ok("remise 10 %", rd.ok && r10.ok && Math.abs(rd.price.totalHT - r10.price.totalHT * 0.9) < 0.02);
 // matière inactive → devis manuel
-const inactive = cat.find(m => !m.active && m.family === "bois-massif")!;
+const inactive = cat.find(m => !m.active)!;
 const ri = quoteLine({ ...base, material: inactive, thickness: inactive.thicknesses[0], quantity: 1 });
 ok("matière inactive → manuel", !ri.ok);
 // fichier défectueux → manuel
