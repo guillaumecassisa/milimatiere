@@ -7,8 +7,8 @@ import { seoMeta } from "@/lib/seo/meta";
 
 export const generateMetadata = () =>
   seoMeta("/", {
-    title: "Découpe laser sur mesure et gravure laser en ligne | Milimatiere",
-    description: "Découpe laser et gravure laser sur mesure : importez votre DXF : prix instantané sur les bois massifs, devis rapide pour l'inox, l'aluminium et le plexiglas.",
+    title: "Découpe laser bois sur mesure et gravure laser en ligne | Milimatiere",
+    description: "Découpe et gravure laser sur mesure pour créateurs, architectes, maquettistes et industriels : prix immédiat sur le bois, devis pour l'inox, l'acier, l'alu et le plexiglas.",
   });
 
 const FAMILIES = [
@@ -27,7 +27,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-2 lg:pt-20">
           <div className="rise">
             <h1 className="text-5xl font-bold leading-[0.95] sm:text-6xl lg:text-7xl">Donnez matière à vos idées.</h1>
-            <p className="mt-6 max-w-xl text-lg text-cream/75">Importez votre fichier, choisissez votre matière et commandez vos pièces sur mesure.</p>
+            <p className="mt-6 max-w-xl text-lg text-cream/75">Découpe et gravure laser sur mesure, du bois à l&apos;inox. Importez votre fichier, choisissez votre matière et commandez vos pièces.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/devis" className="btn btn-orange text-base">Obtenir mon devis <ArrowRight size={18} /></Link>
               <Link href="/matieres" className="btn btn-ghost text-base text-cream">Découvrir nos matières</Link>
@@ -37,6 +37,27 @@ export default function Home() {
           <div className="rise [animation-delay:.15s]">
             <LaserHeroArt />
           </div>
+        </div>
+      </section>
+
+      {/* POUR QUI */}
+      <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
+        <h2 className="max-w-3xl text-4xl font-bold sm:text-5xl">Des pièces découpées pour chaque métier.</h2>
+        <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Créateurs d'objets en bois", "Décorations, plaques gravées, prénoms et lettres en bois, de la pièce unique à la série.", [["/objets-bois-personnalises", "Objets en bois personnalisés"], ["/lettres-et-prenoms-en-bois", "Lettres et prénoms en bois"], ["/gravure-laser-bois", "Gravure laser bois"]]],
+            ["Architectes et maquettistes", "Façades, planchers et courbes de niveau en tilleul, découpés au dixième pour vos maquettes.", [["/maquette-architecture", "Maquette d'architecture"], ["/decoupe-laser-bois", "Découpe laser bois"]]],
+            ["Industrie et bureaux d'études", "Platines, équerres, brides et prototypes en acier, inox ou aluminium, sur devis.", [["/decoupe-laser-acier", "Découpe laser acier"], ["/decoupe-laser-inox", "Découpe laser inox"], ["/decoupe-laser-aluminium", "Découpe laser aluminium"]]],
+            ["Décoration et agencement", "Panneaux ajourés, signalétique, lettres découpées et pièces sur mesure pour vos projets.", [["/decoupe-laser-bois", "Découpe bois sur mesure"], ["/gravure-laser", "Gravure laser"]]],
+          ].map(([t, d, links]) => (
+            <div key={t as string} className="border-t-2 border-anthracite pt-5">
+              <h3 className="text-xl font-bold">{t as string}</h3>
+              <p className="mt-2 text-black/65">{d as string}</p>
+              <ul className="mt-3 space-y-1">
+                {(links as string[][]).map(([href, label]) => <li key={href}><Link href={href} className="font-semibold text-orange underline-offset-4 hover:underline">{label}</Link></li>)}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
