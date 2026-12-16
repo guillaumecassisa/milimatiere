@@ -3,7 +3,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { buildSeedCatalog, SEED_MACHINES, SEED_SETTINGS } from "../catalog/seed";
 import type { Machine, Material, PricingSettings, ThicknessSpec } from "../pricing/types";
 import type { CarrierRate } from "../shipping";
-import { hasDatabase } from "./mode";
+import { appEnv, hasDatabase } from "./mode";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -40,7 +40,8 @@ export async function getCatalog(): Promise<{ materials: Material[]; source: Dat
       id: m.id, sku: m.sku, supplierRef: m.supplier_ref, name: m.name, family: m.family, subfamily: m.subfamily ?? "",
       grade: m.grade, color: m.color, finish: m.finish, density: +m.density, description: m.description ?? "",
       photoUrl: m.photo_path, datasheetUrl: m.datasheet_path, technologies: m.technologies, operations: m.operations,
-      grainDirection: m.grain_direction, protectiveFilm: m.protective_film, active: m.active && !!m.validated_at,
+      grainDirection: m.grain_direction, protectiveFilm: m.protective_film, // en production, une matière doit être validée ; en test, les matières de démonstration actives suffisent
+      active: m.active && (!!m.validated_at || (appEnv() === "test" && m.origin === "demo")),
       isDemo: m.origin === "demo",
       thicknesses: (m.material_thicknesses ?? []).map(mapThickness).sort((a: ThicknessSpec, b: ThicknessSpec) => a.thickness - b.thickness),
     })),
