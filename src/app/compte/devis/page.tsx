@@ -18,7 +18,7 @@ export default async function DevisListPage() {
             return <tr key={q.id} className="border-t border-black/5"><td className="p-3 font-semibold">{q.number}</td><td className="p-3">v{q.version}</td><td className="p-3">{q.valid_until ? new Date(q.valid_until).toLocaleDateString("fr-FR") : "—"}</td><td className="p-3">{expired ? <span className="text-orange">Expiré — à recalculer</span> : q.status}</td><td className="p-3 text-right">{eur(+q.total_ht)}</td></tr>;
           })}</tbody>
         </table>
-        {!data?.length && <p className="p-6 text-sm text-black/50">Aucun devis enregistré.</p>}
+        {!data?.length && <p className="p-6 text-sm text-black/65">Aucun devis enregistré.</p>}
       </div>
     </div>
   );

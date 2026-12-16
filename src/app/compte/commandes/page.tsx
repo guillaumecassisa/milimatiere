@@ -18,7 +18,7 @@ export default async function CommandesPage() {
             <tr key={o.id} className="border-t border-black/5"><td className="p-3"><Link href={`/compte/commandes/${o.id}`} className="font-semibold text-orange">{o.number}</Link></td><td className="p-3">{new Date(o.created_at).toLocaleDateString("fr-FR")}</td><td className="p-3">{ORDER_STATUS_LABEL[o.status]}</td><td className="p-3 text-right">{eur(+o.total_ttc)}</td></tr>
           ))}</tbody>
         </table>
-        {!data?.length && <p className="p-6 text-sm text-black/50">Aucune commande pour le moment.</p>}
+        {!data?.length && <p className="p-6 text-sm text-black/65">Aucune commande pour le moment.</p>}
       </div>
     </div>
   );

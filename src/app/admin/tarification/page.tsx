@@ -34,10 +34,10 @@ export default async function TarificationAdmin() {
   return (
     <div className="space-y-5">
       <h1 className="text-3xl font-bold">Tarification</h1>
-      <p className="text-sm text-black/60">Version active : <b>{s.version}</b>{s.isDemo && " (démonstration)"}. Chaque enregistrement crée une nouvelle version ; les prix matière, vitesses et coûts d&apos;amorçage se règlent dans Matières, les coûts horaires dans Machines.</p>
+      <p className="text-sm text-black/65">Version active : <b>{s.version}</b>{s.isDemo && " (démonstration)"}. Chaque enregistrement crée une nouvelle version ; les prix matière, vitesses et coûts d&apos;amorçage se règlent dans Matières, les coûts horaires dans Machines.</p>
       <form action={saveSettings} className="card grid gap-4 p-6 sm:grid-cols-2 lg:grid-cols-3">
         {FIELDS.map(([k, l, u]) => (
-          <label key={k} className="text-sm"><span className="label">{l} <span className="font-normal text-black/45">({u})</span></span><input name={k} defaultValue={String(s[k])} disabled={!live} className="input" /></label>
+          <label key={k} className="text-sm"><span className="label">{l} <span className="font-normal text-black/65">({u})</span></span><input name={k} defaultValue={String(s[k])} disabled={!live} className="input" /></label>
         ))}
         <label className="text-sm sm:col-span-2 lg:col-span-3"><span className="label">Paliers de quantités affichés</span><input name="qtyTiers" defaultValue={s.qtyTiers.join(" ")} disabled={!live} className="input" /></label>
         <button className="btn btn-orange w-fit" disabled={!live}>Publier une nouvelle version</button>

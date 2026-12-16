@@ -48,7 +48,7 @@ export default async function DecoupePage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-xs text-black/50">Seules les références validées par l&apos;atelier sont commandables en ligne ; les autres sont disponibles sur demande.</p>
+        <p className="mt-3 text-xs text-black/65">Seules les références validées par l&apos;atelier sont commandables en ligne ; les autres sont disponibles sur demande.</p>
       </Section>
       <Section eyebrow="Préparer son fichier" title="Les règles d'un DXF fabricable">
         <ul className="grid gap-4 md:grid-cols-2">

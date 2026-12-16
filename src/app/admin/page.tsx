@@ -37,12 +37,12 @@ export default async function AdminHome() {
       <h1 className="text-3xl font-bold">Tableau de bord</h1>
       {ctx.mode === "demo" && <p className="rounded-xl bg-orange/10 px-4 py-3 text-sm text-orange-dark">Aucune base reliée : les indicateurs commerciaux s&apos;afficheront à partir des vraies commandes. Aucun chiffre n&apos;est inventé.</p>}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {tiles.map(([l, v]) => <div key={l} className="card p-5"><p className="text-xs text-black/50">{l}</p><p className="mt-2 font-display text-3xl font-bold">{v}</p></div>)}
+        {tiles.map(([l, v]) => <div key={l} className="card p-5"><p className="text-xs text-black/65">{l}</p><p className="mt-2 font-display text-3xl font-bold">{v}</p></div>)}
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="card p-5"><h2 className="font-bold">Stocks faibles</h2><ul className="mt-3 space-y-1 text-sm">{low.slice(0, 12).map((x) => <li key={x} className="text-orange-dark">{x}</li>)}{!low.length && <li className="text-black/50">Aucune alerte.</li>}</ul></div>
-        <div className="card p-5"><h2 className="font-bold">Catalogue</h2><p className="mt-3 text-sm">{materials.length} références · {materials.filter((m) => m.active).length} actives · {materials.reduce((s, m) => s + m.thicknesses.length, 0)} épaisseurs</p><p className="mt-1 text-xs text-black/50">{materials.filter((m) => m.isDemo).length} références avec paramètres de démonstration à valider.</p></div>
-        <div className="card p-5"><h2 className="font-bold">Charge de production</h2><p className="mt-3 text-sm text-black/60">{k ? `${k.inProgress} commande(s) en fabrication ou en attente.` : "—"}</p></div>
+        <div className="card p-5"><h2 className="font-bold">Stocks faibles</h2><ul className="mt-3 space-y-1 text-sm">{low.slice(0, 12).map((x) => <li key={x} className="text-orange-dark">{x}</li>)}{!low.length && <li className="text-black/65">Aucune alerte.</li>}</ul></div>
+        <div className="card p-5"><h2 className="font-bold">Catalogue</h2><p className="mt-3 text-sm">{materials.length} références · {materials.filter((m) => m.active).length} actives · {materials.reduce((s, m) => s + m.thicknesses.length, 0)} épaisseurs</p><p className="mt-1 text-xs text-black/65">{materials.filter((m) => m.isDemo).length} références avec paramètres de démonstration à valider.</p></div>
+        <div className="card p-5"><h2 className="font-bold">Charge de production</h2><p className="mt-3 text-sm text-black/65">{k ? `${k.inProgress} commande(s) en fabrication ou en attente.` : "—"}</p></div>
       </div>
     </div>
   );

@@ -99,7 +99,7 @@ export function Viewer({ geometry, issues, width, height, raster }: { geometry: 
         g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
       }
       g.fillStyle = "rgba(36,36,36,0.45)";
-      g.font = "11px 'Space Grotesk Variable', sans-serif";
+      g.font = "11px 'Archivo Variable', sans-serif";
       g.fillText(`grille ${step} mm`, 10, H - 10);
     }
 
@@ -150,7 +150,7 @@ export function Viewer({ geometry, issues, width, height, raster }: { geometry: 
       g.strokeStyle = "#F47C32";
       g.fillStyle = "#F47C32";
       g.lineWidth = 1;
-      g.font = "600 12px 'Space Grotesk Variable', sans-serif";
+      g.font = "600 12px 'Archivo Variable', sans-serif";
       const arrow = (x1: number, y1: number, x2: number, y2: number) => {
         g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
         for (const [px, py, qx, qy] of [[x1, y1, x2, y2], [x2, y2, x1, y1]]) {

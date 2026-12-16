@@ -23,7 +23,7 @@ export default async function SeoAdmin() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold">Agent SEO</h1>
-          <p className="text-sm text-black/55">Audit, mots-clés et rédaction assistée par IA. Rien n&apos;est publié sans votre validation.</p>
+          <p className="text-sm text-black/65">Audit, mots-clés et rédaction assistée par IA. Rien n&apos;est publié sans votre validation.</p>
         </div>
         <span className={`rounded-full px-3 py-1 text-xs font-bold ${seoAgentEnabled() ? "bg-kaki/15 text-kaki-dark" : "bg-orange/15 text-orange-dark"}`}>{seoAgentEnabled() ? "IA connectée" : "IA non configurée (ANTHROPIC_API_KEY)"}</span>
       </div>

@@ -19,7 +19,7 @@ export default async function RealisationsPage() {
         {items.length === 0 ? (
           <div className="card mx-auto max-w-xl p-10 text-center">
             <p className="font-display text-2xl font-bold">La galerie arrive bientôt.</p>
-            <p className="mt-3 text-black/60">Les premières réalisations seront publiées ici depuis l&apos;administration (Contenus du site).</p>
+            <p className="mt-3 text-black/65">Les premières réalisations seront publiées ici depuis l&apos;administration (Contenus du site).</p>
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -27,7 +27,7 @@ export default async function RealisationsPage() {
               <figure key={r.title} className="card overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {r.image && <img src={r.image} alt={r.title} className="aspect-[4/3] w-full object-cover" />}
-                <figcaption className="p-5"><p className="font-display text-lg font-bold">{r.title}</p><p className="mt-1 text-sm text-black/60">{r.text}</p></figcaption>
+                <figcaption className="p-5"><p className="font-display text-lg font-bold">{r.title}</p><p className="mt-1 text-sm text-black/65">{r.text}</p></figcaption>
               </figure>
             ))}
           </div>

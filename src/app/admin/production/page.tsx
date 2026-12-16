@@ -25,7 +25,7 @@ async function advance(fd: FormData) {
 
 export default async function ProductionAdmin() {
   const ctx = await adminContext();
-  if (ctx.mode === "demo") return <div><h1 className="text-3xl font-bold">Production</h1><p className="card mt-5 p-6 text-sm text-black/60">Le tableau Kanban affiche les commandes réelles par étape (attribution machine, regroupement par matière et épaisseur, priorités, contrôle qualité). Aucune commande fictive n&apos;est affichée.</p></div>;
+  if (ctx.mode === "demo") return <div><h1 className="text-3xl font-bold">Production</h1><p className="card mt-5 p-6 text-sm text-black/65">Le tableau Kanban affiche les commandes réelles par étape (attribution machine, regroupement par matière et épaisseur, priorités, contrôle qualité). Aucune commande fictive n&apos;est affichée.</p></div>;
   const { data } = await db().from("orders").select("id, number, status, priority, created_at, quote_id, quotes(quote_lines(quantity, material_id, thickness_id))").in("status", COLS).order("priority", { ascending: false }).order("created_at");
   return (
     <div>
@@ -35,7 +35,7 @@ export default async function ProductionAdmin() {
           const items = (data ?? []).filter((o) => o.status === c);
           return (
             <div key={c} className="w-72 shrink-0 rounded-2xl bg-white/60 p-3">
-              <p className="px-1 pb-2 text-sm font-bold">{ORDER_STATUS_LABEL[c]} <span className="text-black/40">({items.length})</span></p>
+              <p className="px-1 pb-2 text-sm font-bold">{ORDER_STATUS_LABEL[c]} <span className="text-black/65">({items.length})</span></p>
               <div className="space-y-2">
                 {items.map((o) => {
                   const lines = ((o.quotes as unknown as { quote_lines: { quantity: number; material_id: string; thickness_id: string }[] })?.quote_lines ?? []);
@@ -43,7 +43,7 @@ export default async function ProductionAdmin() {
                     <form key={o.id} action={advance} className="card p-3 text-sm">
                       <input type="hidden" name="id" value={o.id} /><input type="hidden" name="to" value={NEXT[c]} />
                       <div className="flex justify-between"><Link href={`/compte/commandes/${o.id}`} className="font-semibold text-orange">{o.number}</Link>{o.priority > 0 && <span className="text-xs font-bold text-red-600">PRIORITÉ</span>}</div>
-                      <ul className="mt-1 text-xs text-black/60">{lines.map((l, i) => <li key={i}>{l.quantity} × {l.thickness_id}</li>)}</ul>
+                      <ul className="mt-1 text-xs text-black/65">{lines.map((l, i) => <li key={i}>{l.quantity} × {l.thickness_id}</li>)}</ul>
                       <button className="mt-2 w-full rounded-lg bg-kaki px-2 py-1.5 text-xs font-bold text-cream">→ {ORDER_STATUS_LABEL[NEXT[c]]}</button>
                     </form>
                   );

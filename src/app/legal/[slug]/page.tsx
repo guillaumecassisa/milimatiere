@@ -30,7 +30,6 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
   }
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-      <p className="eyebrow text-kaki">Informations</p>
       <h1 className="mt-3 text-4xl font-bold">{PAGES[slug]}</h1>
       {body ? (
         <article className="mt-8 whitespace-pre-line leading-relaxed text-black/80">{body}</article>

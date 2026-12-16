@@ -34,13 +34,13 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   return (
     <div className="space-y-4">
       <h1 className="text-3xl font-bold">{s.title}</h1>
-      {ctx.mode === "demo" && <p className="text-sm text-black/55">Aucune base reliée : aucune donnée fictive n&apos;est affichée.</p>}
+      {ctx.mode === "demo" && <p className="text-sm text-black/65">Aucune base reliée : aucune donnée fictive n&apos;est affichée.</p>}
       <div className="card overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-sand text-left text-xs uppercase tracking-wide text-black/55"><tr>{s.cols.map((c) => <th key={c} className="p-3">{c.replace(/_/g, " ")}</th>)}</tr></thead>
+          <thead className="bg-sand text-left text-xs uppercase tracking-wide text-black/65"><tr>{s.cols.map((c) => <th key={c} className="p-3">{c.replace(/_/g, " ")}</th>)}</tr></thead>
           <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-black/5">{s.cols.map((c) => <td key={c} className="p-3">{r[c] == null ? "—" : String(r[c])}</td>)}</tr>)}</tbody>
         </table>
-        {!rows.length && <p className="p-6 text-sm text-black/45">Aucune ligne.</p>}
+        {!rows.length && <p className="p-6 text-sm text-black/65">Aucune ligne.</p>}
       </div>
     </div>
   );

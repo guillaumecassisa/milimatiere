@@ -40,7 +40,7 @@ export function Checkout({ enabled, loggedIn }: { enabled: boolean; loggedIn: bo
         </section>
         <section className="card p-6">
           <h2 className="text-lg font-bold">Mode de livraison</h2>
-          {!q?.shipping.length ? <p className="mt-3 text-sm text-black/55">Saisissez votre code postal.</p> : (
+          {!q?.shipping.length ? <p className="mt-3 text-sm text-black/65">Saisissez votre code postal.</p> : (
             <div className="mt-3 space-y-2">
               {q.shipping.map((s) => (
                 <label key={s.id} className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm ${shippingId === s.id ? "border-orange bg-orange/5" : "border-black/10"}`}>
@@ -62,14 +62,14 @@ export function Checkout({ enabled, loggedIn }: { enabled: boolean; loggedIn: bo
             <div className="flex justify-between"><dt>Total HT</dt><dd>{eur(q.totals.totalHT)}</dd></div>
             <div className="flex justify-between"><dt>TVA</dt><dd>{eur(q.totals.vat)}</dd></div>
             <div className="flex justify-between border-t border-black/10 pt-2 font-display text-lg font-bold"><dt>Total TTC</dt><dd>{eur(q.totals.totalTTC)}</dd></div>
-            {q.parcel && <p className="pt-1 text-xs text-black/50">Colis estimé {kg(q.parcel.totalKg)}</p>}
+            {q.parcel && <p className="pt-1 text-xs text-black/65">Colis estimé {kg(q.parcel.totalKg)}</p>}
           </dl>
         )}
         {err && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{err}</p>}
         <button className="btn btn-orange mt-6 w-full" onClick={pay} disabled={!enabled || !loggedIn || busy || !q || q.manual || !shippingId || !addr.name || !addr.line1 || !addr.city}>
           {busy ? <Loader2 size={16} className="animate-spin" /> : <Lock size={16} />}Payer {q ? eur(q.totals.totalTTC) : ""}
         </button>
-        <p className="mt-3 text-xs text-black/50">Paiement sécurisé par Stripe (carte bancaire, Apple Pay, Google Pay selon disponibilité). Virement et paiement sur facture réservés aux comptes professionnels autorisés.</p>
+        <p className="mt-3 text-xs text-black/65">Paiement sécurisé par Stripe (carte bancaire, Apple Pay, Google Pay selon disponibilité). Virement et paiement sur facture réservés aux comptes professionnels autorisés.</p>
       </aside>
     </div>
   );

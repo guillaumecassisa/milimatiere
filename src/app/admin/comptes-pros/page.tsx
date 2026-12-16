@@ -21,7 +21,7 @@ async function decide(fd: FormData) {
 
 export default async function ProsAdmin() {
   const ctx = await adminContext();
-  if (ctx.mode === "demo") return <div><h1 className="text-3xl font-bold">Comptes professionnels</h1><p className="card mt-5 p-6 text-sm text-black/60">Les demandes d&apos;ouverture apparaîtront ici avec leurs justificatifs, pour acceptation, refus, demande d&apos;informations ou suspension.</p></div>;
+  if (ctx.mode === "demo") return <div><h1 className="text-3xl font-bold">Comptes professionnels</h1><p className="card mt-5 p-6 text-sm text-black/65">Les demandes d&apos;ouverture apparaîtront ici avec leurs justificatifs, pour acceptation, refus, demande d&apos;informations ou suspension.</p></div>;
   const { data } = await db().from("companies").select("*, pro_applications(contact_name, contact_email, contact_phone, documents, created_at)").order("created_at", { ascending: false });
   return (
     <div className="space-y-4">
@@ -33,8 +33,8 @@ export default async function ProsAdmin() {
             <input type="hidden" name="id" value={c.id} />
             <div>
               <p className="font-display text-lg font-bold">{c.legal_name} <span className="ml-2 rounded-full bg-sand px-2 py-0.5 text-xs">{STATUS[c.status]}</span></p>
-              <p className="text-black/60">SIRET {c.siret} · TVA {c.vat_number ?? "—"} · {c.sector} · {c.monthly_volume ?? ""}</p>
-              {a && <p className="text-black/60">{a.contact_name} — {a.contact_email} — {a.contact_phone} · {a.documents?.length ?? 0} justificatif(s)</p>}
+              <p className="text-black/65">SIRET {c.siret} · TVA {c.vat_number ?? "—"} · {c.sector} · {c.monthly_volume ?? ""}</p>
+              {a && <p className="text-black/65">{a.contact_name} — {a.contact_email} — {a.contact_phone} · {a.documents?.length ?? 0} justificatif(s)</p>}
               <input name="note" placeholder="Message au client (facultatif)" className="input mt-2" />
             </div>
             <div className="flex flex-wrap items-end gap-2">
@@ -46,7 +46,7 @@ export default async function ProsAdmin() {
           </form>
         );
       })}
-      {!data?.length && <p className="card p-6 text-sm text-black/50">Aucune demande.</p>}
+      {!data?.length && <p className="card p-6 text-sm text-black/65">Aucune demande.</p>}
     </div>
   );
 }

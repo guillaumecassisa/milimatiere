@@ -32,7 +32,7 @@ export default async function AtelierPage() {
       <Section eyebrow="En images" title="L'atelier en photos">
         <div className="grid gap-4 sm:grid-cols-3">
           {["Machines", "Matières", "Pièces finies"].map((t) => (
-            <div key={t} className="tex-grid grid aspect-[4/3] place-items-center rounded-2xl border border-dashed border-kaki/30 bg-white text-sm text-black/45">Photo « {t} » — à ajouter depuis l&apos;administration</div>
+            <div key={t} className="grid aspect-[4/3] place-items-center rounded-2xl border border-dashed border-kaki/30 bg-white text-sm text-black/65">Photo « {t} » — à ajouter depuis l&apos;administration</div>
           ))}
         </div>
       </Section>

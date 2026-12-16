@@ -7,7 +7,7 @@ import { cart, type CartLine } from "@/lib/client/cart";
 import { eur, kg } from "@/lib/format";
 
 type Cat = { materials: { id: string; name: string; family: string; operations: string[]; thicknesses: { id: string; thickness: number }[] }[] };
-const FONTS = [["Space Grotesk Variable", "Moderne"], ["Georgia", "Classique"], ["Courier New", "Machine"]];
+const FONTS = [["Archivo Variable", "Moderne"], ["Georgia", "Classique"], ["Courier New", "Machine"]];
 
 export function Personalizer() {
   const router = useRouter();
@@ -39,7 +39,7 @@ export function Personalizer() {
   const S = 1.6;
   return (
     <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
-      <div className="tex-grid grid min-h-[360px] place-items-center rounded-3xl border border-black/10 bg-white p-6">
+      <div className="grid min-h-[360px] place-items-center rounded-3xl border border-black/10 bg-white p-6">
         <svg viewBox={`-10 -10 ${cfg.w + 20} ${cfg.h + 20}`} style={{ width: "100%", maxWidth: cfg.w * S, maxHeight: 420 }}>
           <rect x="0" y="0" width={cfg.w} height={cfg.h} rx={cfg.radius} fill={mat?.family === "plastiques" ? "#e6eef0" : mat?.family?.match(/acier|inox|alu|metaux/) ? "#9aa0a0" : "#cfae7f"} stroke="#30392A" strokeWidth="0.8" />
           {cfg.holes && [Math.max(8, cfg.radius + 2), cfg.w - Math.max(8, cfg.radius + 2)].map((x) => <circle key={x} cx={x} cy={cfg.h / 2} r="2.25" fill="#FAF9F5" stroke="#30392A" strokeWidth="0.6" />)}
@@ -47,7 +47,6 @@ export function Personalizer() {
         </svg>
       </div>
       <div className="card space-y-4 p-6">
-        <p className="eyebrow text-kaki">Exemple de produit personnalisable</p>
         <h2 className="text-2xl font-bold">Plaque gravée personnalisée</h2>
         <div><label className="label">Texte gravé</label><input className="input" maxLength={60} value={cfg.text} onChange={(e) => set({ text: e.target.value })} /></div>
         <div className="grid grid-cols-2 gap-3">
@@ -62,7 +61,7 @@ export function Personalizer() {
         </div>
         <div className="flex items-end justify-between rounded-2xl bg-kaki-dark p-4 text-cream">
           {loading || !q ? <Loader2 className="animate-spin" /> : q.ok && q.price ? (
-            <><div><p className="text-xs text-cream/60">Prix unitaire HT</p><p className="font-display text-3xl font-bold">{eur(q.price.unitHT)}</p></div><p className="text-sm text-cream/70">{kg(q.price.unitWeightKg)} · {q.price.leadDays} j</p></>
+            <><div><p className="text-xs text-cream/75">Prix unitaire HT</p><p className="font-display text-3xl font-bold">{eur(q.price.unitHT)}</p></div><p className="text-sm text-cream/70">{kg(q.price.unitWeightKg)} · {q.price.leadDays} j</p></>
           ) : <p className="text-sm text-orange">{q.manualReason}</p>}
         </div>
         <button className="btn btn-orange w-full" disabled={!q?.ok || !current} onClick={() => { if (current) { cart.set([...cart.get(), { ...current, key: "shop-" + Math.random().toString(36).slice(2) }]); router.push("/panier"); } }}>Ajouter au panier</button>

@@ -18,7 +18,6 @@ export default async function CommandePage({ params, searchParams }: { params: P
   const idx = FLOW.indexOf(o.status);
   return (
     <div>
-      <p className="eyebrow text-kaki">Commande</p>
       <h1 className="mt-2 text-4xl font-bold">{o.number}</h1>
       {sp.retour === "paiement" && o.status === "attente_paiement" && (
         <p className="mt-4 rounded-xl bg-sand px-4 py-3 text-sm">Nous attendons la confirmation de votre paiement par notre prestataire. Cette page se mettra à jour dès sa réception.</p>
@@ -33,18 +32,18 @@ export default async function CommandePage({ params, searchParams }: { params: P
                   {done ? <CheckCircle2 className="text-kaki" size={22} /> : <Circle className="text-black/20" size={22} />}
                   {i < FLOW.length - 1 && <span className={`mt-1 w-0.5 flex-1 ${i < idx ? "bg-kaki" : "bg-black/10"}`} />}
                 </div>
-                <div className={done ? "" : "text-black/40"}>
+                <div className={done ? "" : "text-black/65"}>
                   <p className={`font-semibold ${i === idx ? "text-orange" : ""}`}>{ORDER_STATUS_LABEL[s]}</p>
-                  {events.get(s) && <p className="text-xs text-black/50">{new Date(events.get(s)!).toLocaleString("fr-FR")}</p>}
+                  {events.get(s) && <p className="text-xs text-black/65">{new Date(events.get(s)!).toLocaleString("fr-FR")}</p>}
                 </div>
               </li>
             );
           })}
         </ol>
         <aside className="card h-fit space-y-3 p-6 text-sm">
-          <p><span className="text-black/50">Total TTC</span><br /><b className="text-lg">{eur(+o.total_ttc)}</b></p>
-          <p><span className="text-black/50">Expédition estimée</span><br /><b>{o.estimated_ship_date ? new Date(o.estimated_ship_date).toLocaleDateString("fr-FR") : "après contrôle technique"}</b></p>
-          {o.tracking_number && <p><span className="text-black/50">Suivi {o.carrier}</span><br /><b>{o.tracking_number}</b></p>}
+          <p><span className="text-black/65">Total TTC</span><br /><b className="text-lg">{eur(+o.total_ttc)}</b></p>
+          <p><span className="text-black/65">Expédition estimée</span><br /><b>{o.estimated_ship_date ? new Date(o.estimated_ship_date).toLocaleDateString("fr-FR") : "après contrôle technique"}</b></p>
+          {o.tracking_number && <p><span className="text-black/65">Suivi {o.carrier}</span><br /><b>{o.tracking_number}</b></p>}
         </aside>
       </div>
     </div>

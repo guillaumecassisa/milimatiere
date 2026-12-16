@@ -15,7 +15,7 @@ export function ContactForm({ defaultCategory, material }: { defaultCategory: st
     if (r.ok) setState("done");
     else { setState("error"); setMsg(j.error ?? "Envoi impossible."); }
   };
-  if (state === "done") return <div className="card mt-8 p-8 text-center"><CheckCircle2 className="mx-auto text-kaki" size={40} /><p className="mt-3 font-display text-2xl font-bold">Message envoyé</p><p className="mt-2 text-black/60">Votre demande a été enregistrée.</p></div>;
+  if (state === "done") return <div className="card mt-8 p-8 text-center"><CheckCircle2 className="mx-auto text-kaki" size={40} /><p className="mt-3 font-display text-2xl font-bold">Message envoyé</p><p className="mt-2 text-black/65">Votre demande a été enregistrée.</p></div>;
   return (
     <form onSubmit={submit} className="mt-8 grid gap-4 sm:grid-cols-2">
       <div><label className="label">Nom *</label><input name="name" required className="input" /></div>

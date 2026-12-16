@@ -51,7 +51,7 @@ export function LaserHeroArt() {
       <rect x="297" y="140" width="6" height="186" fill="url(#beam)" />
       <circle cx="300" cy="328" r="22" fill="url(#spark)" />
       {/* cotes techniques */}
-      <g stroke="#FAF9F5" strokeOpacity=".45" fill="#FAF9F5" fillOpacity=".7" fontFamily="Space Grotesk Variable" fontSize="12">
+      <g stroke="#FAF9F5" strokeOpacity=".45" fill="#FAF9F5" fillOpacity=".7" fontFamily="Archivo Variable" fontSize="12">
         <path d="M40 440 h300" />
         <path d="M40 434 v12 M340 434 v12" />
         <text x="160" y="432" stroke="none">300,0 mm</text>

@@ -16,7 +16,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       </div>
       <aside className="card h-fit space-y-3 p-6 text-sm">
         <p className="font-display text-lg font-bold">MILIMATIERE</p>
-        {c.address ? <p>{c.address}</p> : <p className="text-black/45">Adresse de l&apos;atelier : à renseigner.</p>}
+        {c.address ? <p>{c.address}</p> : <p className="text-black/65">Adresse de l&apos;atelier : à renseigner.</p>}
         {c.email && <p>{c.email}</p>}
         {c.phone && <p>{c.phone}</p>}
       </aside>

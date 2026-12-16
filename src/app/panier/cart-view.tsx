@@ -14,7 +14,7 @@ export function CartView() {
     return (
       <div className="mx-auto max-w-xl px-4 py-24 text-center">
         <h1 className="text-4xl font-bold">Votre panier est vide</h1>
-        <p className="mt-3 text-black/60">Importez un fichier pour obtenir un prix instantané.</p>
+        <p className="mt-3 text-black/65">Importez un fichier pour obtenir un prix instantané.</p>
         <Link href="/devis" className="btn btn-orange mt-8">Obtenir mon devis</Link>
       </div>
     );
@@ -29,7 +29,7 @@ export function CartView() {
               <li key={l.key} className="card flex flex-wrap items-center gap-4 p-4">
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">{l.fileName}</p>
-                  <p className="text-sm text-black/55">{r?.materialLabel ?? "…"} · {r ? `${num(r.thickness, 2)} mm` : ""} · {num(l.analysis.width)} × {num(l.analysis.height)} mm{r?.price ? ` · ${kg(r.price.unitWeightKg)}/pièce` : ""}</p>
+                  <p className="text-sm text-black/65">{r?.materialLabel ?? "…"} · {r ? `${num(r.thickness, 2)} mm` : ""} · {num(l.analysis.width)} × {num(l.analysis.height)} mm{r?.price ? ` · ${kg(r.price.unitWeightKg)}/pièce` : ""}</p>
                   {r && !r.ok && <p className="mt-1 text-sm text-orange-dark">{r.manualReason}</p>}
                 </div>
                 <div className="flex items-center gap-1 rounded-full border border-black/10">
@@ -38,7 +38,7 @@ export function CartView() {
                   <button className="p-2" onClick={() => setQty(l.key, l.quantity + 1)} aria-label="Plus"><Plus size={14} /></button>
                 </div>
                 <p className="w-24 text-right font-display font-bold">{r?.price ? eur(r.price.totalHT) : "—"}</p>
-                <button onClick={() => cart.set(cart.get().filter((x) => x.key !== l.key))} className="text-black/40 hover:text-red-600" aria-label="Supprimer"><Trash2 size={18} /></button>
+                <button onClick={() => cart.set(cart.get().filter((x) => x.key !== l.key))} className="text-black/65 hover:text-red-600" aria-label="Supprimer"><Trash2 size={18} /></button>
               </li>
             );
           })}
@@ -51,7 +51,7 @@ export function CartView() {
           <dl className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between"><dt>Pièces HT</dt><dd>{eur(q.totals.partsHT)}</dd></div>
             {q.totals.minimumSurcharge > 0 && <div className="flex justify-between"><dt>Minimum de commande</dt><dd>{eur(q.totals.minimumSurcharge)}</dd></div>}
-            <div className="flex justify-between text-black/50"><dt>Transport</dt><dd>calculé à l&apos;étape suivante</dd></div>
+            <div className="flex justify-between text-black/65"><dt>Transport</dt><dd>calculé à l&apos;étape suivante</dd></div>
             <div className="flex justify-between border-t border-black/10 pt-2 font-display text-base font-bold"><dt>Total HT</dt><dd>{eur(q.totals.totalHT)}</dd></div>
           </dl>
         )}

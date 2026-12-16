@@ -19,8 +19,8 @@ export function SeoConsole({ drafts, runs, lastAudit, live, aiEnabled }: { draft
     <>
       <div className="flex flex-wrap gap-1 rounded-xl bg-white p-1 text-sm font-semibold">
         {TABS.map(([k, l]) => (
-          <button key={k} onClick={() => setTab(k)} className={`rounded-lg px-4 py-2 ${tab === k ? "bg-kaki text-cream" : "text-black/60 hover:bg-sand"}`}>
-            {l}{k === "drafts" && pending > 0 && <span className="ml-1.5 rounded-full bg-orange px-1.5 text-xs text-white">{pending}</span>}
+          <button key={k} onClick={() => setTab(k)} className={`rounded-lg px-4 py-2 ${tab === k ? "bg-kaki text-cream" : "text-black/65 hover:bg-sand"}`}>
+            {l}{k === "drafts" && pending > 0 && <span className="ml-1.5 rounded-full bg-orange px-1.5 text-xs text-anthracite">{pending}</span>}
           </button>
         ))}
       </div>
@@ -30,8 +30,8 @@ export function SeoConsole({ drafts, runs, lastAudit, live, aiEnabled }: { draft
       {tab === "keywords" && <Keywords />}
       {tab === "runs" && (
         <div className="card divide-y divide-black/5 text-sm">
-          {runs.map((r) => <div key={r.id} className="p-4"><div className="flex justify-between"><b>{r.task.type} · {r.trigger}</b><span className="text-black/50">{new Date(r.created_at).toLocaleString("fr-FR")}</span></div><p className={`mt-1 whitespace-pre-line ${r.ok ? "text-black/70" : "text-red-700"}`}>{r.summary?.slice(0, 600)}</p><p className="text-xs text-black/45">{r.drafts} proposition(s)</p></div>)}
-          {!runs.length && <p className="p-6 text-black/50">Aucune exécution enregistrée.</p>}
+          {runs.map((r) => <div key={r.id} className="p-4"><div className="flex justify-between"><b>{r.task.type} · {r.trigger}</b><span className="text-black/65">{new Date(r.created_at).toLocaleString("fr-FR")}</span></div><p className={`mt-1 whitespace-pre-line ${r.ok ? "text-black/70" : "text-red-700"}`}>{r.summary?.slice(0, 600)}</p><p className="text-xs text-black/65">{r.drafts} proposition(s)</p></div>)}
+          {!runs.length && <p className="p-6 text-black/65">Aucune exécution enregistrée.</p>}
         </div>
       )}
     </>
@@ -84,8 +84,8 @@ function AgentPanel({ aiEnabled, live }: { aiEnabled: boolean; live: boolean }) 
           {busy ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}{busy ? "L'agent travaille (1 à 3 min)…" : "Lancer l'agent"}
         </button>
         {!aiEnabled && <p className="text-xs text-orange-dark">Ajoutez la clé ANTHROPIC_API_KEY sur l&apos;hébergement pour activer la rédaction. L&apos;audit et les mots-clés fonctionnent déjà.</p>}
-        {!live && aiEnabled && <p className="text-xs text-black/50">Sans base de données, les propositions s&apos;affichent ici mais ne sont pas enregistrées.</p>}
-        <div className="rounded-xl bg-sand/60 p-3 text-xs text-black/60">
+        {!live && aiEnabled && <p className="text-xs text-black/65">Sans base de données, les propositions s&apos;affichent ici mais ne sont pas enregistrées.</p>}
+        <div className="rounded-xl bg-sand/60 p-3 text-xs text-black/65">
           <b>Garde-fous :</b> l&apos;agent ne décrit les capacités qu&apos;à partir du catalogue réel, n&apos;invente ni avis, ni note, ni chiffre, ni certification, ni délai garanti, et chaque proposition passe par votre validation.
         </div>
       </div>
@@ -96,20 +96,20 @@ function AgentPanel({ aiEnabled, live }: { aiEnabled: boolean; live: boolean }) 
             <div className="card p-5">
               <p className="font-bold">Compte rendu de l&apos;agent</p>
               <p className="mt-2 whitespace-pre-line text-sm text-black/75">{res.summary}</p>
-              <p className="mt-3 text-xs text-black/45">Outils : {res.steps.map((s) => `${s.tool}${s.ok ? "" : " ✗"}`).join(" → ")} · {res.usage.input + res.usage.output} jetons</p>
+              <p className="mt-3 text-xs text-black/65">Outils : {res.steps.map((s) => `${s.tool}${s.ok ? "" : " ✗"}`).join(" → ")} · {res.usage.input + res.usage.output} jetons</p>
             </div>
             {res.drafts.map((d, i) => <DraftCard key={i} d={{ ...d, body_md: d.body_markdown ?? d.body_md, status: "a_valider", created_at: new Date().toISOString(), id: d.id ?? "" } as DraftRow} live={live && !!d.id} />)}
           </>
         )}
-        {!res && !err && <div className="card grid h-48 place-items-center p-6 text-center text-sm text-black/45">Les propositions de l&apos;agent apparaîtront ici, puis dans l&apos;onglet « Propositions ».</div>}
+        {!res && !err && <div className="card grid h-48 place-items-center p-6 text-center text-sm text-black/65">Les propositions de l&apos;agent apparaîtront ici, puis dans l&apos;onglet « Propositions ».</div>}
       </div>
     </div>
   );
 }
 
 function Drafts({ drafts, live }: { drafts: DraftRow[]; live: boolean }) {
-  if (!live) return <p className="card p-6 text-sm text-black/55">Les propositions sont enregistrées dès que la base de données est reliée.</p>;
-  if (!drafts.length) return <p className="card p-6 text-sm text-black/55">Aucune proposition en attente.</p>;
+  if (!live) return <p className="card p-6 text-sm text-black/65">Les propositions sont enregistrées dès que la base de données est reliée.</p>;
+  if (!drafts.length) return <p className="card p-6 text-sm text-black/65">Aucune proposition en attente.</p>;
   return <div className="space-y-4">{drafts.map((d) => <DraftCard key={d.id} d={d} live />)}</div>;
 }
 
@@ -136,16 +136,16 @@ function DraftCard({ d, live }: { d: DraftRow; live: boolean }) {
         <div>
           <p className="text-xs font-bold uppercase tracking-wide text-orange">{label[d.kind]} · {d.status === "publie" ? "publié" : "à valider"}</p>
           <p className="mt-1 font-display text-lg font-bold">{edit.title}</p>
-          <p className="text-xs text-black/50">{edit.slug} · requête « {d.target_keyword} » · {words} mots</p>
+          <p className="text-xs text-black/65">{edit.slug} · requête « {d.target_keyword} » · {words} mots</p>
         </div>
         <button onClick={() => setOpen(!open)} className="text-sm font-semibold text-orange">{open ? "Réduire" : "Relire et modifier"}</button>
       </div>
       {/* aperçu Google */}
       <div className="mt-3 rounded-xl border border-black/10 bg-white p-3">
-        <p className="text-xs text-black/50">milimatiere.fr{edit.slug}</p>
+        <p className="text-xs text-black/65">milimatiere.fr{edit.slug}</p>
         <p className="text-[17px] text-[#1a0dab]">{edit.title.slice(0, 62)}{edit.title.length > 62 ? "…" : ""}</p>
         <p className="text-sm text-black/70">{edit.meta_description.slice(0, 160)}</p>
-        <p className="mt-1 text-[11px] text-black/40">Title {edit.title.length}/60 · Meta {edit.meta_description.length}/160</p>
+        <p className="mt-1 text-[11px] text-black/65">Title {edit.title.length}/60 · Meta {edit.meta_description.length}/160</p>
       </div>
       {d.claims?.length > 0 && (
         <ul className="mt-3 space-y-1">
@@ -170,7 +170,7 @@ function DraftCard({ d, live }: { d: DraftRow; live: boolean }) {
           {d.kind !== "plan" && <button onClick={() => act("publish")} disabled={!!busy} className="btn btn-orange !py-2 text-sm">{busy === "publish" ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}Valider et publier</button>}
           <button onClick={() => act("save")} disabled={!!busy} className="rounded-full border border-black/15 px-4 py-2 text-sm font-semibold">Enregistrer</button>
           <button onClick={() => act("reject")} disabled={!!busy} className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"><XCircle size={14} />Rejeter</button>
-          {msg && <span className="text-sm text-black/60">{msg}</span>}
+          {msg && <span className="text-sm text-black/65">{msg}</span>}
         </div>
       )}
     </div>
@@ -190,13 +190,13 @@ function AuditPanel({ lastAudit }: { lastAudit: { score: number; run_at: string;
     <div className="space-y-4">
       <div className="card flex flex-wrap items-center gap-4 p-5">
         <button className="btn btn-orange" onClick={run} disabled={busy}>{busy ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}Lancer l&apos;audit du site</button>
-        {lastAudit && !res && <p className="text-sm text-black/60">Dernier audit : {lastAudit.score}/100 sur {lastAudit.pages} pages ({new Date(lastAudit.run_at).toLocaleDateString("fr-FR")}).</p>}
-        {res && <p className="font-display text-2xl font-bold">Score moyen : <span className={res.score >= 80 ? "text-kaki" : "text-orange"}>{res.score}/100</span> <span className="text-sm font-normal text-black/50">· {res.pages.length} pages</span></p>}
+        {lastAudit && !res && <p className="text-sm text-black/65">Dernier audit : {lastAudit.score}/100 sur {lastAudit.pages} pages ({new Date(lastAudit.run_at).toLocaleDateString("fr-FR")}).</p>}
+        {res && <p className="font-display text-2xl font-bold">Score moyen : <span className={res.score >= 80 ? "text-kaki" : "text-orange"}>{res.score}/100</span> <span className="text-sm font-normal text-black/65">· {res.pages.length} pages</span></p>}
       </div>
       {res && (
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-sand text-left text-xs uppercase tracking-wide text-black/55"><tr><th className="p-3">Page</th><th className="p-3">Score</th><th className="p-3">Title</th><th className="p-3">Meta</th><th className="p-3">Mots</th><th className="p-3">Liens</th><th className="p-3">JSON-LD</th><th className="p-3">Problèmes</th></tr></thead>
+            <thead className="bg-sand text-left text-xs uppercase tracking-wide text-black/65"><tr><th className="p-3">Page</th><th className="p-3">Score</th><th className="p-3">Title</th><th className="p-3">Meta</th><th className="p-3">Mots</th><th className="p-3">Liens</th><th className="p-3">JSON-LD</th><th className="p-3">Problèmes</th></tr></thead>
             <tbody>
               {[...res.pages].sort((a, b) => a.score - b.score).map((p) => (
                 <tr key={p.url} className="border-t border-black/5 align-top">
@@ -223,13 +223,13 @@ function Keywords() {
     <div className="space-y-4">
       <div className="card flex flex-wrap items-center gap-4 p-5">
         <button className="btn btn-orange" onClick={load} disabled={busy}>{busy ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}Générer la matrice de mots-clés</button>
-        <p className="text-sm text-black/55">Construite à partir du catalogue réel. Volumes : Semrush (variable SEMRUSH_API_KEY) — jamais estimés.</p>
+        <p className="text-sm text-black/65">Construite à partir du catalogue réel. Volumes : Semrush (variable SEMRUSH_API_KEY) — jamais estimés.</p>
       </div>
       {data && (
         <div className="card overflow-x-auto">
           {!data.metricsAvailable && <p className="bg-orange/10 px-4 py-2 text-xs text-orange-dark">Volumes indisponibles : clé Semrush non configurée.</p>}
           <table className="w-full text-sm">
-            <thead className="bg-sand text-left text-xs uppercase tracking-wide text-black/55"><tr><th className="p-3">Requête</th><th className="p-3">Intention</th><th className="p-3">Page cible</th><th className="p-3">Volume/mois</th><th className="p-3">Difficulté</th><th className="p-3">CPC</th></tr></thead>
+            <thead className="bg-sand text-left text-xs uppercase tracking-wide text-black/65"><tr><th className="p-3">Requête</th><th className="p-3">Intention</th><th className="p-3">Page cible</th><th className="p-3">Volume/mois</th><th className="p-3">Difficulté</th><th className="p-3">CPC</th></tr></thead>
             <tbody>{data.keywords.sort((a, b) => (b.volume ?? -1) - (a.volume ?? -1)).map((k) => (
               <tr key={k.keyword} className="border-t border-black/5"><td className="p-3 font-semibold">{k.keyword}</td><td className="p-3">{k.intent}</td><td className="p-3 font-mono text-xs">{k.target}</td><td className="p-3">{k.volume ?? "—"}</td><td className="p-3">{k.difficulty ?? "—"}</td><td className="p-3">{k.cpc != null ? `${k.cpc} €` : "—"}</td></tr>
             ))}</tbody>

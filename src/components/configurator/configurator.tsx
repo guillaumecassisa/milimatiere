@@ -188,7 +188,6 @@ export function Configurator() {
     <div className="mx-auto max-w-[1500px] px-4 pb-28 pt-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow text-kaki">Configurateur</p>
           <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Devis instantané</h1>
         </div>
         {catalog?.source === "demo" && (
@@ -200,8 +199,8 @@ export function Configurator() {
 
       {/* deux façons de créer une pièce */}
       <div className="mt-6 inline-flex rounded-xl bg-white p-1 text-sm font-semibold shadow-sm ring-1 ring-black/5">
-        <button onClick={() => setMode("fichier")} className={`flex items-center gap-2 rounded-lg px-4 py-2 ${mode === "fichier" ? "bg-kaki text-cream" : "text-black/60"}`}><Upload size={16} />Importer un fichier</button>
-        <button onClick={() => setMode("forme")} className={`flex items-center gap-2 rounded-lg px-4 py-2 ${mode === "forme" ? "bg-kaki text-cream" : "text-black/60"}`}><Shapes size={16} />Dessiner une forme</button>
+        <button onClick={() => setMode("fichier")} className={`flex items-center gap-2 rounded-lg px-4 py-2 ${mode === "fichier" ? "bg-kaki text-cream" : "text-black/65"}`}><Upload size={16} />Importer un fichier</button>
+        <button onClick={() => setMode("forme")} className={`flex items-center gap-2 rounded-lg px-4 py-2 ${mode === "forme" ? "bg-kaki text-cream" : "text-black/65"}`}><Shapes size={16} />Dessiner une forme</button>
       </div>
 
       {mode === "forme" ? (
@@ -232,7 +231,7 @@ export function Configurator() {
         
         <div className="grid h-14 w-14 place-items-center rounded-2xl bg-kaki text-cream"><Upload /></div>
         <p className="font-display text-xl font-bold">{lines.length ? "Ajouter d'autres fichiers" : "Glissez vos fichiers ici"}</p>
-        <p className="text-sm text-black/60">Bois massifs jusqu’au format A3 (420 × 297 mm) en DXF ou SVG : prix instantané · plus grand, métaux, plexiglas, DWG, PDF, AI : sur devis · PNG, JPG : gravure · 25 Mo max</p>
+        <p className="text-sm text-black/65">Bois massifs jusqu’au format A3 (420 × 297 mm) en DXF ou SVG : prix instantané · plus grand, métaux, plexiglas, DWG, PDF, AI : sur devis · PNG, JPG : gravure · 25 Mo max</p>
       </div>
       )}
 
@@ -250,7 +249,7 @@ export function Configurator() {
         <div className="mt-6 grid gap-6 xl:grid-cols-[260px_1fr_380px]">
           {/* liste des pièces */}
           <aside className="space-y-2">
-            <p className="eyebrow text-black/50">{lines.length} pièce{lines.length > 1 ? "s" : ""}</p>
+            <p className="eyebrow text-black/65">{lines.length} pièce{lines.length > 1 ? "s" : ""}</p>
             {lines.map((l) => {
               const q = byKey.get(l.key);
               return (
@@ -258,7 +257,7 @@ export function Configurator() {
                   <StatusDot q={q} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{l.fileName}</p>
-                    <p className="text-xs text-black/55">{num(l.analysis.width)} × {num(l.analysis.height)} mm · ×{l.quantity}</p>
+                    <p className="text-xs text-black/65">{num(l.analysis.width)} × {num(l.analysis.height)} mm · ×{l.quantity}</p>
                   </div>
                   <span className="text-sm font-bold">{q?.price ? eur(q.price.totalHT) : q && !q.ok ? "Manuel" : "…"}</span>
                 </button>
@@ -286,7 +285,7 @@ export function Configurator() {
                 shippingId={shippingId} setShippingId={setShippingId} onPdf={downloadPdf} pdfBusy={pdfBusy}
               />
             </aside>
-          ) : <div className="card grid h-40 place-items-center text-sm text-black/50">Chargement du catalogue…</div>}
+          ) : <div className="card grid h-40 place-items-center text-sm text-black/65">Chargement du catalogue…</div>}
         </div>
       )}
     </div>
@@ -335,7 +334,7 @@ function AnalysisPanel({ line, q, onUnit }: { line: CartLine; q?: QuoteLineResul
       {stats.length > 0 && (
         <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
           {stats.map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-3 border-b border-black/5 py-1.5"><dt className="text-black/55">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>
+            <div key={k} className="flex justify-between gap-3 border-b border-black/5 py-1.5"><dt className="text-black/65">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>
           ))}
         </dl>
       )}
@@ -369,7 +368,7 @@ function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line:
     <div className="card space-y-4 p-5">
       <div className="flex items-start justify-between gap-3">
         <h2 className="truncate text-lg font-bold">{line.fileName}</h2>
-        <button onClick={onRemove} className="text-black/40 hover:text-red-600" aria-label="Supprimer"><Trash2 size={18} /></button>
+        <button onClick={onRemove} className="text-black/65 hover:text-red-600" aria-label="Supprimer"><Trash2 size={18} /></button>
       </div>
       {line.shape && (
         <div className="rounded-xl bg-sand/60 p-3">
@@ -382,7 +381,7 @@ function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line:
         <label className="label">Type de prestation</label>
         <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-sand p-1 text-sm">
           {([["cut", "Découpe"], ["cut+engrave", "Découpe + gravure"], ["engrave", "Gravure"]] as const).map(([v, l]) => (
-            <button key={v} disabled={isRaster && v !== "engrave"} onClick={() => setOpt({ operation: v })} className={`rounded-lg px-2 py-2 font-semibold ${line.options.operation === v ? "bg-white shadow" : "text-black/60"} disabled:opacity-30`}>{l}</button>
+            <button key={v} disabled={isRaster && v !== "engrave"} onClick={() => setOpt({ operation: v })} className={`rounded-lg px-2 py-2 font-semibold ${line.options.operation === v ? "bg-white shadow" : "text-black/65"} disabled:opacity-30`}>{l}</button>
           ))}
         </div>
       </div>
@@ -405,7 +404,7 @@ function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line:
         <select className="select" value={line.materialId} onChange={(e) => pickMaterial(e.target.value)}>
           {mats.filter((m) => m.family === fam).map((m) => <option key={m.id} value={m.id}>{m.name}{m.grade ? ` — ${m.grade}` : ""}{m.instantQuote === false ? " (sur devis)" : ""}</option>)}
         </select>
-        {mat && <p className="mt-1.5 text-xs text-black/55">{mat.description}{mat.color ? ` · Couleur : ${mat.color}` : ""}{mat.finish ? ` · Finition : ${mat.finish}` : ""}</p>}
+        {mat && <p className="mt-1.5 text-xs text-black/65">{mat.description}{mat.color ? ` · Couleur : ${mat.color}` : ""}{mat.finish ? ` · Finition : ${mat.finish}` : ""}</p>}
       </div>
       {isRaster && (
         <div className="grid grid-cols-2 gap-3">
@@ -448,8 +447,8 @@ function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line:
         ) : q.ok && q.price ? (
           <>
             <div className="flex items-end justify-between">
-              <div><p className="text-xs text-cream/60">Prix unitaire HT</p><p className="font-display text-3xl font-bold">{eur(q.price.unitHT)}</p></div>
-              <div className="text-right"><p className="text-xs text-cream/60">Total HT</p><p className="font-display text-xl font-bold text-orange">{eur(q.price.totalHT)}</p></div>
+              <div><p className="text-xs text-cream/75">Prix unitaire HT</p><p className="font-display text-3xl font-bold">{eur(q.price.unitHT)}</p></div>
+              <div className="text-right"><p className="text-xs text-cream/75">Total HT</p><p className="font-display text-xl font-bold text-orange">{eur(q.price.totalHT)}</p></div>
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2 border-t border-cream/10 pt-3 text-xs text-cream/70">
               <span>Poids unitaire<br /><b className="text-cream">{kg(q.price.unitWeightKg)}</b></span>
@@ -506,11 +505,11 @@ function Summary(props: {
           {q.shipping.map((s) => (
             <label key={s.id} className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${props.shippingId === s.id ? "border-orange bg-orange/5" : "border-black/10"}`}>
               <input type="radio" name="ship" className="accent-orange" checked={props.shippingId === s.id} onChange={() => props.setShippingId(s.id)} />
-              <span className="flex-1">{s.label}{s.transitDays ? <span className="text-black/50"> · {s.transitDays} j</span> : null}</span>
+              <span className="flex-1">{s.label}{s.transitDays ? <span className="text-black/65"> · {s.transitDays} j</span> : null}</span>
               <b>{s.priceHT == null ? "Sur devis" : s.priceHT === 0 ? "Gratuit" : eur(s.priceHT)}</b>
             </label>
           ))}
-          {q.shipping.length <= 2 && <p className="text-xs text-black/50">Les tarifs transporteurs s&apos;affichent dès que les grilles ou l&apos;API transporteur sont configurées par l&apos;atelier.</p>}
+          {q.shipping.length <= 2 && <p className="text-xs text-black/65">Les tarifs transporteurs s&apos;affichent dès que les grilles ou l&apos;API transporteur sont configurées par l&apos;atelier.</p>}
         </div>
       )}
       {q && (
@@ -521,8 +520,8 @@ function Summary(props: {
           <Row k="Total HT" v={eur(q.totals.totalHT)} strong />
           <Row k={`TVA ${num(q.vatRate * 100)} %`} v={eur(q.totals.vat)} />
           <Row k="Total TTC" v={eur(q.totals.totalTTC)} strong />
-          {q.parcel && <p className="pt-2 text-xs text-black/55">Colis estimé : {q.parcel.lengthMm} × {q.parcel.widthMm} × {q.parcel.heightMm} mm · {kg(q.parcel.totalKg)}{q.parcel.oversize ? " · hors format" : ""}</p>}
-          {q.leadDays && <p className="text-xs text-black/55">Délai de fabrication estimatif : {q.leadDays} jours ouvrés (indicatif).</p>}
+          {q.parcel && <p className="pt-2 text-xs text-black/65">Colis estimé : {q.parcel.lengthMm} × {q.parcel.widthMm} × {q.parcel.heightMm} mm · {kg(q.parcel.totalKg)}{q.parcel.oversize ? " · hors format" : ""}</p>}
+          {q.leadDays && <p className="text-xs text-black/65">Délai de fabrication estimatif : {q.leadDays} jours ouvrés (indicatif).</p>}
         </dl>
       )}
       <div className="mt-5 grid gap-2">

@@ -54,7 +54,7 @@ export function ShapeDims({ spec, onChange }: { spec: ShapeSpec; onChange: (s: S
     <div className="grid grid-cols-2 gap-3">
       {[...FIELDS[spec.shape], { key: "hole", label: "Trou central Ø", optional: true }].map((f) => (
         <label key={f.key} className="text-sm">
-          <span className="label">{f.label} (mm){f.optional && <span className="font-normal text-black/40"> — facultatif</span>}</span>
+          <span className="label">{f.label} (mm){f.optional && <span className="font-normal text-black/65"> — facultatif</span>}</span>
           <input type="number" inputMode="decimal" min={0} step="0.1" className="input" value={rec[f.key] ?? ""} placeholder={f.optional ? "0" : ""} onChange={(e) => set(f.key, e.target.value)} />
         </label>
       ))}

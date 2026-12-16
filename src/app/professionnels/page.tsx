@@ -35,7 +35,6 @@ export default function ProPage() {
       </Section>
       <section className="bg-kaki py-16 text-cream">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="eyebrow text-orange">Comptes multi-utilisateurs</p>
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Chacun son rôle, chaque entreprise ses données.</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {ROLES.map(([t, d]) => <div key={t} className="rounded-2xl border border-cream/15 p-5"><p className="font-display font-bold">{t}</p><p className="mt-1 text-sm text-cream/70">{d}</p></div>)}
@@ -52,7 +51,7 @@ export default function ProPage() {
           <Link href="/professionnels/ouverture" className="btn btn-orange">Ouvrir un compte professionnel</Link>
           <Link href="/contact?sujet=devis" className="btn btn-ghost">Demander une tarification spécifique</Link>
         </div>
-        <p className="mt-4 text-xs text-black/50">Les conditions de paiement différé et le plafond d&apos;encours sont définis individuellement et validés par Milimatiere avant activation.</p>
+        <p className="mt-4 text-xs text-black/65">Les conditions de paiement différé et le plafond d&apos;encours sont définis individuellement et validés par Milimatiere avant activation.</p>
       </Section>
     </>
   );

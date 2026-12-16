@@ -22,12 +22,12 @@ export default function AidePage() {
           <aside className="space-y-4">
             <div className="card p-6">
               <p className="font-display text-lg font-bold">Une question sur votre fichier ?</p>
-              <p className="mt-2 text-sm text-black/60">Ouvrez une demande d&apos;assistance : elle sera associée à votre devis ou à votre commande.</p>
+              <p className="mt-2 text-sm text-black/65">Ouvrez une demande d&apos;assistance : elle sera associée à votre devis ou à votre commande.</p>
               <Link href="/contact" className="btn btn-orange mt-4 w-full">Contacter l&apos;atelier</Link>
             </div>
             <div className="card p-6 text-sm">
               <p className="font-display text-lg font-bold">Code couleur des SVG</p>
-              <p className="mt-2 text-black/60">Trait bleu (#0000FF) ou calque « gravure » : gravure. Tout autre trait : découpe.</p>
+              <p className="mt-2 text-black/65">Trait bleu (#0000FF) ou calque « gravure » : gravure. Tout autre trait : découpe.</p>
             </div>
           </aside>
         </div>

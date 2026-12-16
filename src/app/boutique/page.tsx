@@ -22,10 +22,10 @@ export default async function BoutiquePage() {
         <div className="flex flex-wrap gap-2">
           {CATS.map((c) => {
             const n = products.filter((p) => p.category === c).length;
-            return <span key={c} className={`rounded-full border px-4 py-2 text-sm ${n ? "border-kaki bg-white font-semibold" : "border-black/10 text-black/45"}`}>{c}{n ? ` (${n})` : ""}</span>;
+            return <span key={c} className={`rounded-full border px-4 py-2 text-sm ${n ? "border-kaki bg-white font-semibold" : "border-black/10 text-black/65"}`}>{c}{n ? ` (${n})` : ""}</span>;
           })}
         </div>
-        {products.length === 0 && <p className="mt-4 text-sm text-black/50">Le catalogue de la boutique se remplit depuis l&apos;administration. En attendant, essayez le personnaliseur ci-dessous.</p>}
+        {products.length === 0 && <p className="mt-4 text-sm text-black/65">Le catalogue de la boutique se remplit depuis l&apos;administration. En attendant, essayez le personnaliseur ci-dessous.</p>}
         <div className="mt-10"><Personalizer /></div>
       </div>
     </>
