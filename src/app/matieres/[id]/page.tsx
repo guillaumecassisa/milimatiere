@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getCatalog } from "@/lib/data/repo";
+import { FAMILY_LABELS } from "@/lib/catalog/seed";
+import { MaterialSwatch } from "@/components/illustrations";
+import { num } from "@/lib/format";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const { materials } = await getCatalog();
+  const m = materials.find((x) => x.id === id);
+  return m ? { title: `Découpe laser ${m.name}`, description: `${m.name} pour la découpe et la gravure laser : épaisseurs disponibles, tolérances et devis en ligne.` } : {};
+}
+
+export default async function MaterialPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const { materials } = await getCatalog();
+  const m = materials.find((x) => x.id === id);
+  if (!m) notFound();
+  const kind = ["acier", "inox", "aluminium", "autres-metaux"].includes(m.family) ? "metal" : m.family === "plastiques" ? "plastique" : m.family === "autres" ? "autres" : "bois";
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <Link href="/matieres" className="text-sm text-black/55 hover:text-orange">← Banque de matières</Link>
+      <div className="mt-6 grid gap-10 lg:grid-cols-2">
+        <div className="h-72 overflow-hidden rounded-3xl lg:h-full"><MaterialSwatch kind={kind} /></div>
+        <div>
+          <p className="eyebrow text-kaki">{FAMILY_LABELS[m.family]} · {m.subfamily}</p>
+          <h1 className="mt-3 text-4xl font-bold sm:text-5xl">{m.name}</h1>
+          <span className={`mt-4 inline-block rounded-full px-3 py-1 text-xs font-bold ${m.active ? "bg-kaki text-cream" : "bg-sand"}`}>{m.active ? "Commandable en ligne" : "Disponible sur demande"}</span>
+          <p className="mt-5 text-lg text-black/70">{m.description}</p>
+          <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
+            {[
+              ["Nuance", m.grade ?? "—"], ["Couleur", m.color ?? "—"], ["Finition", m.finish ?? "—"], ["Masse volumique", `${num(m.density, 0)} kg/m³`],
+              ["Opérations", m.operations.map((o) => (o === "cut" ? "découpe" : "gravure")).join(", ")], ["Technologie", m.technologies.map((t) => (t === "co2" ? "laser CO2" : "laser fibre")).join(", ")],
+            ].map(([k, v]) => <div key={k} className="rounded-xl bg-white p-3"><dt className="text-black/50">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
+          </dl>
+          <h2 className="mt-8 text-xl font-bold">Épaisseurs</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {m.thicknesses.map((t) => <span key={t.id} className="rounded-lg border border-black/10 bg-white px-3 py-1.5 text-sm font-semibold">{num(t.thickness, 2)} mm <span className="font-normal text-black/50">±{num(t.tolerance, 2)}</span></span>)}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {m.active ? <Link href="/devis" className="btn btn-orange">Devis avec cette matière</Link> : <Link href={`/contact?sujet=devis&matiere=${m.id}`} className="btn btn-orange">Demander cette matière</Link>}
+          </div>
+          {m.isDemo && <p className="mt-4 text-xs text-orange-dark">Paramètres de démonstration en attente de validation.</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
