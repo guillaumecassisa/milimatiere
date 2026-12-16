@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ProForm } from "./form";
 
-export const metadata: Metadata = { title: "Ouverture de compte professionnel" };
+export const metadata: Metadata = { title: { absolute: "Ouvrir un compte professionnel découpe laser | Milimatiere" }, description: "Entreprises, artisans, bureaux d’études : ouvrez votre compte professionnel Milimatiere pour vos tarifs HT, remises négociées et comptes multi-utilisateurs.", alternates: { canonical: "/professionnels/ouverture" } };
 
 export default function OuverturePage() {
   return (

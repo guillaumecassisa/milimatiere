@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
+import { seoMeta } from "@/lib/seo/meta";
+import { JsonLd, faqJsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import { PageHero, Section } from "@/components/page-hero";
 import { Faq, FAQ_ITEMS } from "@/components/faq";
 
-export const metadata: Metadata = { title: "Aide et FAQ", description: "Préparer son fichier DXF, comprendre le prix, les matières, la commande et la livraison." };
+export const generateMetadata = () => seoMeta("/aide", { title: "Aide et FAQ découpe laser : préparer son DXF | Milimatiere", description: "Préparer un fichier DXF pour la découpe laser, comprendre le calcul du prix, choisir sa matière, commander et suivre sa livraison : toutes les réponses." });
 
 export default function AidePage() {
   const cats = [...new Set(FAQ_ITEMS.map((f) => f.cat))];
   return (
     <>
+      <JsonLd data={faqJsonLd(FAQ_ITEMS)} />
       <PageHero eyebrow="Aide et FAQ" title="Toutes les réponses, avant même de commander." cta={false} dark={false} />
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_320px]">

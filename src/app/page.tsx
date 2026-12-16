@@ -2,6 +2,14 @@ import Link from "next/link";
 import { ArrowRight, Building2, Layers, PenTool, Ruler, ScanLine, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { LaserHeroArt, MaterialSwatch, StepIcon } from "@/components/illustrations";
 import { Faq, FAQ_ITEMS } from "@/components/faq";
+import { JsonLd, faqJsonLd } from "@/components/json-ld";
+import { seoMeta } from "@/lib/seo/meta";
+
+export const generateMetadata = () =>
+  seoMeta("/", {
+    title: "Découpe laser sur mesure et gravure laser en ligne | Milimatiere",
+    description: "Découpe laser et gravure laser sur mesure : importez votre DXF, choisissez bois, inox, aluminium ou plexiglas et obtenez votre devis instantané en ligne.",
+  });
 
 const FAMILIES = [
   { kind: "bois" as const, title: "Bois et dérivés", text: "Bois massifs, contreplaqués, MDF, placages, liège.", href: "/matieres#bois-massif" },
@@ -13,6 +21,7 @@ const FAMILIES = [
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqJsonLd(FAQ_ITEMS.slice(0, 5))} />
       {/* HERO */}
       <section className="tex-grid-dark relative overflow-hidden bg-kaki-dark text-cream">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-2 lg:pt-20">

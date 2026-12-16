@@ -5,6 +5,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { hasDatabase, appEnv } from "@/lib/data/mode";
+import { JsonLd, orgJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr">
       <body className="min-h-screen">
+        <JsonLd data={orgJsonLd()} />
         {demo && (
           <div className="bg-anthracite px-4 py-1.5 text-center text-[0.75rem] font-medium text-cream/85">
             Environnement de test — matières, machines et tarifs de <strong className="text-orange">démonstration</strong>, sans valeur contractuelle.

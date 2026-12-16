@@ -1,15 +1,13 @@
 export const revalidate = 60;
-import type { Metadata } from "next";
+import { seoMeta } from "@/lib/seo/meta";
+import { JsonLd, serviceJsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import { PageHero, Section } from "@/components/page-hero";
 import { getCatalog } from "@/lib/data/repo";
 import { FAMILY_LABELS } from "@/lib/catalog/seed";
 import { num } from "@/lib/format";
 
-export const metadata: Metadata = {
-  title: "Découpe laser sur mesure — bois, inox, aluminium, plexiglas",
-  description: "Découpe laser professionnelle de vos pièces DXF : métaux au laser fibre, bois et plastiques au laser CO2. Devis découpe laser en ligne instantané.",
-};
+export const generateMetadata = () => seoMeta("/decoupe-laser", { title: "Découpe laser sur mesure — bois, inox, aluminium, plexiglas | Milimatiere", description: "Découpe laser professionnelle de vos pièces DXF : métaux au laser fibre, bois et plastiques au laser CO2. Devis découpe laser en ligne instantané." });
 
 export default async function DecoupePage() {
   const { materials } = await getCatalog();
@@ -20,6 +18,7 @@ export default async function DecoupePage() {
   }).filter((f) => f.count);
   return (
     <>
+      <JsonLd data={[serviceJsonLd("Découpe laser sur mesure", "Découpe laser de pièces sur mesure à partir de fichiers DXF ou SVG : métaux au laser fibre, bois et plastiques au laser CO2.", "/decoupe-laser"), breadcrumbJsonLd([["Accueil", "/"], ["Découpe laser sur mesure", "/decoupe-laser"]])]} />
       <PageHero eyebrow="Découpe laser" title="Des pièces découpées au dixième, de l'unité à la série." text="Importez votre DXF : le moteur d'analyse mesure la longueur de découpe, compte les amorçages, détecte les défauts et calcule votre prix instantanément." />
       <Section eyebrow="Technologies" title="Le bon laser pour chaque matière">
         <div className="grid gap-5 md:grid-cols-2">

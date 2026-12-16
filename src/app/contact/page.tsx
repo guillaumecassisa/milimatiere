@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "./form";
 import { company } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Contact", description: "Contactez l'atelier Milimatiere : devis sur mesure, question technique, suivi de commande." };
+export const metadata: Metadata = { title: { absolute: "Contact et devis sur mesure en découpe laser | Milimatiere" }, description: "Contactez l'atelier Milimatiere pour un devis de découpe laser sur mesure, une question technique sur votre fichier DXF ou le suivi de votre commande.", alternates: { canonical: "/contact" } };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ sujet?: string; matiere?: string }> }) {
   const sp = await searchParams;

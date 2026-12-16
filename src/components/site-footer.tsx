@@ -6,7 +6,7 @@ import { Logo } from "./brand";
 const COLS = [
   { title: "Fabriquer", links: [["/devis", "Devis instantané"], ["/decoupe-laser", "Découpe laser"], ["/gravure-laser", "Gravure laser"], ["/matieres", "Banque de matières"], ["/boutique", "Boutique"]] },
   { title: "Professionnels", links: [["/professionnels", "Services professionnels"], ["/professionnels/ouverture", "Ouvrir un compte pro"], ["/realisations", "Réalisations"], ["/atelier", "L'atelier"]] },
-  { title: "Aide", links: [["/aide", "Aide et FAQ"], ["/contact", "Contact"], ["/compte", "Espace client"], ["/compte/commandes", "Suivi des commandes"]] },
+  { title: "Aide", links: [["/aide", "Aide et FAQ"], ["/blog", "Blog"], ["/contact", "Contact"], ["/compte", "Espace client"], ["/compte/commandes", "Suivi des commandes"]] },
   { title: "Informations", links: [["/legal/mentions-legales", "Mentions légales"], ["/legal/cgv-particuliers", "CGV particuliers"], ["/legal/cgv-professionnels", "CGV professionnels"], ["/legal/confidentialite", "Confidentialité"], ["/legal/cookies", "Cookies"], ["/legal/livraison", "Livraison"], ["/legal/retours", "Retours"], ["/legal/configurateur", "Conditions du configurateur"]] },
 ];
 

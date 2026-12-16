@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PageHero, Section } from "@/components/page-hero";
 import { getMachines } from "@/lib/data/repo";
 
-export const metadata: Metadata = { title: "L'atelier", description: "L'atelier Milimatiere : lasers CO2 et fibre, contrôle des fichiers et de la qualité." };
+export const metadata: Metadata = { title: { absolute: "L'atelier de découpe laser CO2 et fibre | Milimatiere" }, description: "L'atelier Milimatiere : lasers CO2 et fibre, contrôle technique des fichiers, nesting, finitions et contrôle qualité pour vos pièces découpées sur mesure.", alternates: { canonical: "/atelier" } };
 
 export default async function AtelierPage() {
   const machines = await getMachines();

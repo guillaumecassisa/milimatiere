@@ -1,14 +1,11 @@
 export const revalidate = 60;
-import type { Metadata } from "next";
+import { seoMeta } from "@/lib/seo/meta";
 import { PageHero } from "@/components/page-hero";
 import { getCatalog } from "@/lib/data/repo";
 import { FAMILY_LABELS } from "@/lib/catalog/seed";
 import { MaterialBrowser } from "./browser";
 
-export const metadata: Metadata = {
-  title: "Banque de matières — bois, métaux, plastiques pour la découpe laser",
-  description: "Catalogue des matières pour la découpe et la gravure laser : bois massifs, contreplaqués, MDF, aciers, inox, aluminiums, PMMA, acryliques et plus.",
-};
+export const generateMetadata = () => seoMeta("/matieres", { title: "Banque de matières — bois, métaux, plastiques pour la découpe laser | Milimatiere", description: "Catalogue des matières pour la découpe et la gravure laser : bois massifs, contreplaqués, MDF, aciers, inox, aluminiums, PMMA, acryliques et plus." });
 
 export default async function MatieresPage() {
   const { materials, source } = await getCatalog();

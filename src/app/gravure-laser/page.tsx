@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
+import { seoMeta } from "@/lib/seo/meta";
+import { JsonLd, serviceJsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { PageHero, Section } from "@/components/page-hero";
 
-export const metadata: Metadata = {
-  title: "Gravure laser personnalisée — bois, métal, verre, ardoise",
-  description: "Gravure laser personnalisée de textes, logos et images sur bois, acrylique, aluminium anodisé, inox, verre et ardoise. Devis en ligne.",
-};
+export const generateMetadata = () => seoMeta("/gravure-laser", { title: "Gravure laser personnalisée sur bois et métal | Milimatiere", description: "Gravure laser personnalisée de textes, logos et images sur bois, acrylique, aluminium anodisé, inox, verre et ardoise. Devis en ligne." });
 
 export default function GravurePage() {
   return (
     <>
+      <JsonLd data={[serviceJsonLd("Gravure laser personnalisée", "Gravure laser de textes, logos et images sur bois, acrylique, métal, verre et ardoise.", "/gravure-laser"), breadcrumbJsonLd([["Accueil", "/"], ["Gravure laser personnalisée", "/gravure-laser"]])]} />
       <PageHero eyebrow="Gravure laser" title="Marquez la matière, durablement." text="Logos, textes, numérotation, photographies : la gravure laser personnalise vos pièces sans encre ni étiquette." />
       <Section eyebrow="Deux modes" title="Vectoriel ou raster">
         <div className="grid gap-5 md:grid-cols-2">

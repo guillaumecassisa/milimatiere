@@ -5,7 +5,7 @@ import { hasDatabase } from "@/lib/data/mode";
 import { db } from "@/lib/data/repo";
 import { Personalizer } from "./personalizer";
 
-export const metadata: Metadata = { title: "Boutique — créations personnalisées en gravure et découpe laser", description: "Plaques professionnelles, signalétique, lettres découpées, cadeaux personnalisés, décoration : objets prêts à personnaliser." };
+export const metadata: Metadata = { title: { absolute: "Boutique : plaques et objets gravés au laser | Milimatiere" }, description: "Plaques professionnelles, signalétique, lettres découpées, cadeaux et décoration : des créations en gravure et découpe laser à personnaliser en ligne.", alternates: { canonical: "/boutique" } };
 
 const CATS = ["Cadeaux personnalisés", "Porte-clés", "Objets décoratifs", "Signalétique", "Plaques professionnelles", "Lettres découpées", "Décoration murale", "Mariage", "Naissance", "Trophées", "Objets publicitaires", "Accessoires"];
 

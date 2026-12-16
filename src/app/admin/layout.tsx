@@ -7,7 +7,7 @@ const ADMIN_MENU: [string, string][] = [
   ["", "Tableau de bord"], ["commandes", "Commandes"], ["devis", "Devis"], ["clients", "Clients"], ["comptes-pros", "Comptes professionnels"],
   ["production", "Production"], ["matieres", "Matières"], ["stocks", "Stocks"], ["machines", "Machines"], ["fournisseurs", "Fournisseurs"],
   ["tarification", "Tarification"], ["transporteurs", "Transporteurs"], ["paiements", "Paiements"], ["factures", "Factures"], ["remboursements", "Remboursements"],
-  ["statistiques", "Statistiques"], ["promotions", "Promotions"], ["contenus", "Contenus du site"], ["parametres", "Paramètres"],
+  ["seo", "Agent SEO"], ["statistiques", "Statistiques"], ["promotions", "Promotions"], ["contenus", "Contenus du site"], ["parametres", "Paramètres"],
 ];
 
 export const metadata = { title: "Administration", robots: { index: false } };
