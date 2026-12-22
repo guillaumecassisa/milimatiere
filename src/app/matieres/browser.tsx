@@ -11,7 +11,7 @@ type M = {
 
 const swatch = (fam: string) => (["acier", "inox", "aluminium", "autres-metaux"].includes(fam) ? "metal" : fam === "plastiques" ? "plastique" : fam === "autres" ? "autres" : "bois");
 
-export function MaterialBrowser({ materials, families, demo }: { materials: M[]; families: Record<string, string>; demo: boolean }) {
+export function MaterialBrowser({ materials, families }: { materials: M[]; families: Record<string, string>; demo?: boolean }) {
   const [q, setQ] = useState("");
   const [fam, setFam] = useState("tous");
   const [onlyActive, setOnlyActive] = useState(false);
@@ -33,7 +33,6 @@ export function MaterialBrowser({ materials, families, demo }: { materials: M[];
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-orange" checked={onlyActive} onChange={(e) => setOnlyActive(e.target.checked)} />Commandables uniquement</label>
         <span className="text-sm text-black/65">{list.length} références</span>
       </div>
-      {demo && <p className="mt-4 rounded-xl bg-orange/10 px-4 py-2 text-sm text-orange-dark">Catalogue de démonstration : la liste des références est indicative, les paramètres techniques restent à valider par l&apos;atelier.</p>}
       {Object.entries(families).map(([k, label]) => {
         const items = list.filter((m) => m.family === k);
         if (!items.length) return null;

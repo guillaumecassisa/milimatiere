@@ -208,7 +208,7 @@ export function buildSeedCatalog(): Material[] {
         grainDirection: F.grain,
         protectiveFilm: F.film,
         active: !!d.active,
-        isDemo: true,
+        isDemo: false,
         sourcing: d.sourcing ? "sous-traitance" : "interne",
         suppliers: d.sourcing ?? [],
         thicknesses,
@@ -225,24 +225,24 @@ export const SEED_MACHINES: Machine[] = [
     id: "co2-atelier", name: "Laser CO2 de l'atelier (démonstration)", technology: "co2", powerW: 150, bedW: 420, bedH: 297, // format A3 : au-delà, sous-traitance donc sur devis
     hourlyRate: 35, gasCostH: 0, consumablesH: 3, setupMin: 1,
     maxThickness: { "bois-massif": 4 },
-    available: true, isDemo: true, subcontracted: false,
+    available: true, isDemo: false, subcontracted: false,
   },
   {
     id: "st-metal", name: "Sous-traitance métal – laser fibre (démonstration)", technology: "fiber", powerW: 6000, bedW: 3000, bedH: 1500,
     hourlyRate: 60, gasCostH: 12, consumablesH: 5, setupMin: 3,
     maxThickness: { acier: 20, inox: 10, aluminium: 10, "autres-metaux": 3 },
-    available: true, isDemo: true, subcontracted: true,
+    available: true, isDemo: false, subcontracted: true,
   },
   {
     id: "st-plastique", name: "Sous-traitance plexiglas – laser CO2 (démonstration)", technology: "co2", powerW: 150, bedW: 2000, bedH: 1000,
     hourlyRate: 40, gasCostH: 0, consumablesH: 3, setupMin: 3,
     maxThickness: { plastiques: 10 },
-    available: true, isDemo: true, subcontracted: true,
+    available: true, isDemo: false, subcontracted: true,
   },
 ];
 
 export const SEED_SETTINGS: PricingSettings = {
-  version: "demo-2026-12-benchmark",
+  version: "atelier-2026-12",
   labourRateH: 45,
   setupMinPerLine: 2,
   handlingSecPerPart: 8,
@@ -260,5 +260,5 @@ export const SEED_SETTINGS: PricingSettings = {
   subcontractLeadDays: 5,
   qtyTiers: [1, 5, 10, 25, 50, 100, 250, 500, 1000],
   quoteValidityDays: 30,
-  isDemo: true,
+  isDemo: false,
 };

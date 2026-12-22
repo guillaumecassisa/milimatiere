@@ -190,11 +190,6 @@ export function Configurator() {
         <div>
           <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Devis instantané</h1>
         </div>
-        {catalog?.source === "demo" && (
-          <p className="max-w-md rounded-xl bg-orange/10 px-4 py-2 text-sm text-orange-dark">
-            <strong>Démonstration :</strong> matières, vitesses et tarifs fictifs en attente de validation par l&apos;atelier.
-          </p>
-        )}
       </div>
 
       {/* deux façons de créer une pièce */}

@@ -22,7 +22,7 @@ export async function POST(req: Request) {
   const now = new Date();
   const validUntil = new Date(now.getTime() + q.validityDays * 86400_000);
 
-  let number = `DEMO-${now.getFullYear()}-${newId().slice(0, 6).toUpperCase()}`;
+  let number = `DEV-${now.getFullYear()}-${newId().slice(0, 6).toUpperCase()}`;
   if (hasDatabase() && !q.demoPricing) {
     // enregistrement du devis (version de tarif conservée)
     const { data, error } = await db()

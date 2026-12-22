@@ -28,7 +28,7 @@ export function Checkout({ enabled, loggedIn }: { enabled: boolean; loggedIn: bo
     <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_360px]">
       <div className="space-y-6">
         <h1 className="text-4xl font-bold">Paiement</h1>
-        {!enabled && <p className="rounded-xl bg-orange/10 px-4 py-3 text-sm text-orange-dark">Environnement de test : le paiement en ligne s&apos;active lorsque la base de données et Stripe sont configurés. Aucun paiement n&apos;est simulé.</p>}
+        {!enabled && <p className="rounded-xl bg-orange/10 px-4 py-3 text-sm text-orange-dark">Le paiement en ligne ouvre prochainement. En attendant, téléchargez votre devis ou <Link className="font-semibold underline" href="/contact?sujet=commande">envoyez-nous votre commande</Link> : nous revenons vers vous avec les modalités de règlement.</p>}
         {enabled && !loggedIn && <p className="rounded-xl bg-sand px-4 py-3 text-sm">Pour commander, <Link className="font-semibold text-orange" href="/connexion">connectez-vous ou créez un compte</Link>.</p>}
         <section className="card grid gap-4 p-6 sm:grid-cols-2">
           <h2 className="text-lg font-bold sm:col-span-2">Adresse de livraison</h2>

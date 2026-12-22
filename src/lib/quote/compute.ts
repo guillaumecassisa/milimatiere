@@ -112,7 +112,7 @@ export async function computeQuote(req: QuoteRequest, userId: string | null) {
     source,
     isPro: terms.isPro,
     pricingVersion: settings.version,
-    demoPricing: settings.isDemo || source === "demo",
+    demoPricing: settings.isDemo,
     validityDays: settings.quoteValidityDays,
     lines: publicLines,
     internalLines: lines,
