@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/components/json-ld";
@@ -8,11 +9,12 @@ import { PriceTable } from "@/components/fabrication/price-table";
 import { priceIdeas } from "@/lib/fulfillment/price-examples";
 import { eur } from "@/lib/format";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "Tarifs découpe et gravure laser bois à la pièce pour vendeurs | Milimatiere" },
   description: "Prix réels de découpe laser bois à l'unité et en série : porte-clés, dessous de verre, plaques, décorations. Tarif dégressif selon la quantité, calculé par notre moteur de devis.",
   alternates: { canonical: "/fabrication-a-la-demande/tarifs" },
 };
+export const generateMetadata = () => withSeo("/fabrication-a-la-demande/tarifs", baseMetadata);
 export const revalidate = 3600;
 
 const FAQ = [

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/data/repo";
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const m = materials.find((x) => x.id === id);
   const extra = m ? await publishedBySlug(`/matieres/${m.id}`, "landing") : null;
   if (m && extra) return { title: { absolute: extra.title }, description: extra.meta_description, alternates: { canonical: `/matieres/${m.id}` } };
-  return m ? { title: `Découpe laser ${m.name} sur mesure`, description: `${m.name} pour la découpe et la gravure laser : ${m.thicknesses.length} épaisseurs de ${m.thicknesses[0]?.thickness} à ${m.thicknesses[m.thicknesses.length - 1]?.thickness} mm, tolérances et devis en ligne instantané.`, alternates: { canonical: `/matieres/${m.id}` } } : {};
+  return m ? withSeo(`/matieres/${m.id}`, { title: `Découpe laser ${m.name} sur mesure`, description: `${m.name} pour la découpe et la gravure laser : ${m.thicknesses.length} épaisseurs de ${m.thicknesses[0]?.thickness} à ${m.thicknesses[m.thicknesses.length - 1]?.thickness} mm, tolérances et devis en ligne instantané.`, alternates: { canonical: `/matieres/${m.id}` } }) : {};
 }
 
 export default async function MaterialPage({ params }: { params: Promise<{ id: string }> }) {

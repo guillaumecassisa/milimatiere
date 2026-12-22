@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import Link from "next/link";
 import { PageHero, Section } from "@/components/page-hero";
 
-export const metadata: Metadata = { title: { absolute: "Découpe laser pour les professionnels | Milimatiere" }, description: "Tarifs HT, remises négociées, comptes multi-utilisateurs, pièces récurrentes et paiement différé : la découpe laser sur mesure pensée pour les entreprises.", alternates: { canonical: "/professionnels" } };
+const baseMetadata: Metadata = { title: { absolute: "Découpe laser pour les professionnels | Milimatiere" }, description: "Tarifs HT, remises négociées, comptes multi-utilisateurs, pièces récurrentes et paiement différé : la découpe laser sur mesure pensée pour les entreprises.", alternates: { canonical: "/professionnels" } };
+export const generateMetadata = () => withSeo("/professionnels", baseMetadata);
 
 const ADV = [
   ["Tarifs professionnels HT", "Grilles dédiées, remises personnalisées et tarifs négociés par matériau."],

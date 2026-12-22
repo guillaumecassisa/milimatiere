@@ -1,9 +1,11 @@
 export const revalidate = 60;
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import { PageHero, Section } from "@/components/page-hero";
 import { getMachines } from "@/lib/data/repo";
 
-export const metadata: Metadata = { title: { absolute: "L'atelier de découpe laser CO2 et fibre | Milimatiere" }, description: "L'atelier Milimatiere : lasers CO2 et fibre, contrôle technique des fichiers, nesting, finitions et contrôle qualité pour vos pièces découpées sur mesure.", alternates: { canonical: "/atelier" } };
+const baseMetadata: Metadata = { title: { absolute: "L'atelier de découpe laser CO2 et fibre | Milimatiere" }, description: "L'atelier Milimatiere : lasers CO2 et fibre, contrôle technique des fichiers, nesting, finitions et contrôle qualité pour vos pièces découpées sur mesure.", alternates: { canonical: "/atelier" } };
+export const generateMetadata = () => withSeo("/atelier", baseMetadata);
 
 export default async function AtelierPage() {
   const machines = (await getMachines()).filter((m) => !m.subcontracted);

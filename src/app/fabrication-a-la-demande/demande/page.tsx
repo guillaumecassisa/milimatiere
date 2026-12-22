@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import Link from "next/link";
 import { RequestForm } from "./request-form";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "Demande de devis : fabrication à la demande | Milimatiere" },
   description: "Décrivez votre produit, joignez vos fichiers et recevez une étude de faisabilité et un prix pour une fabrication à l'unité ou en série, en marque blanche.",
   alternates: { canonical: "/fabrication-a-la-demande/demande" },
 };
+export const generateMetadata = () => withSeo("/fabrication-a-la-demande/demande", baseMetadata);
 
 export default function Page() {
   return (

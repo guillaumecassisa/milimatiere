@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import { ProForm } from "./form";
 
-export const metadata: Metadata = { title: { absolute: "Ouvrir un compte professionnel découpe laser | Milimatiere" }, description: "Entreprises, artisans, bureaux d’études : ouvrez votre compte professionnel Milimatiere pour vos tarifs HT, remises négociées et comptes multi-utilisateurs.", alternates: { canonical: "/professionnels/ouverture" } };
+const baseMetadata: Metadata = { title: { absolute: "Ouvrir un compte professionnel découpe laser | Milimatiere" }, description: "Entreprises, artisans, bureaux d’études : ouvrez votre compte professionnel Milimatiere pour vos tarifs HT, remises négociées et comptes multi-utilisateurs.", alternates: { canonical: "/professionnels/ouverture" } };
+export const generateMetadata = () => withSeo("/professionnels/ouverture", baseMetadata);
 
 export default function OuverturePage() {
   return (

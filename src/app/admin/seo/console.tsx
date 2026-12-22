@@ -5,14 +5,14 @@ import { AlertTriangle, Bot, CheckCircle2, Loader2, Search, Sparkles, XCircle } 
 
 export type DraftRow = {
   id: string; kind: string; slug: string; target_keyword: string | null; title: string; meta_description: string; h1: string; body_md: string;
-  faq: { q: string; a: string }[]; rationale: string | null; claims: { level: string; match: string; reason: string }[]; status: string; created_at: string;
+  faq: { q: string; a: string }[]; rationale: string | null; claims: { level: string; match: string; reason: string }[]; status: string; created_at: string; auto_applied?: boolean; review_note?: string | null;
 };
 type PageAudit = { url: string; status: number; title: string | null; titleLength: number; descriptionLength: number; h1: string[]; wordCount: number; internalLinks: number; jsonLdTypes: string[]; score: number; issues: { severity: string; code: string; message: string }[] };
 type Kw = { keyword: string; intent: string; target: string; volume: number | null; difficulty: number | null; cpc: number | null };
 
 const TABS = [["agent", "Agent IA"], ["drafts", "Propositions"], ["audit", "Audit technique"], ["keywords", "Mots-clés"], ["runs", "Historique"]] as const;
 
-export function SeoConsole({ drafts, runs, lastAudit, live, aiEnabled }: { drafts: DraftRow[]; runs: { id: number; created_at: string; trigger: string; ok: boolean; summary: string; drafts: number; task: { type: string } }[]; lastAudit: { score: number; run_at: string; pages: number } | null; live: boolean; aiEnabled: boolean }) {
+export function SeoConsole({ drafts, runs, lastAudit, live, aiEnabled }: { drafts: DraftRow[]; runs: { id: number; created_at: string; trigger: string; ok: boolean; summary: string; drafts: number; applied?: number; task: { type: string } }[]; lastAudit: { score: number; run_at: string; pages: number } | null; live: boolean; aiEnabled: boolean }) {
   const [tab, setTab] = useState<(typeof TABS)[number][0]>("agent");
   const pending = drafts.filter((d) => d.status === "a_valider").length;
   return (
@@ -30,7 +30,7 @@ export function SeoConsole({ drafts, runs, lastAudit, live, aiEnabled }: { draft
       {tab === "keywords" && <Keywords />}
       {tab === "runs" && (
         <div className="card divide-y divide-black/5 text-sm">
-          {runs.map((r) => <div key={r.id} className="p-4"><div className="flex justify-between"><b>{r.task.type} · {r.trigger}</b><span className="text-black/65">{new Date(r.created_at).toLocaleString("fr-FR")}</span></div><p className={`mt-1 whitespace-pre-line ${r.ok ? "text-black/70" : "text-red-700"}`}>{r.summary?.slice(0, 600)}</p><p className="text-xs text-black/65">{r.drafts} proposition(s)</p></div>)}
+          {runs.map((r) => <div key={r.id} className="p-4"><div className="flex justify-between"><b>{r.task.type} · {r.trigger}</b><span className="text-black/65">{new Date(r.created_at).toLocaleString("fr-FR")}</span></div><p className={`mt-1 whitespace-pre-line ${r.ok ? "text-black/70" : "text-red-700"}`}>{r.summary?.slice(0, 600)}</p><p className="text-xs text-black/65">{r.drafts} proposition(s){r.applied ? ` · ${r.applied} appliquée(s) automatiquement` : ""}</p></div>)}
           {!runs.length && <p className="p-6 text-black/65">Aucune exécution enregistrée.</p>}
         </div>
       )}
@@ -125,7 +125,7 @@ function DraftCard({ d, live }: { d: DraftRow; live: boolean }) {
     const j = await r.json();
     setBusy(null);
     if (!r.ok) return setMsg(j.error);
-    setMsg(action === "publish" ? "Publié." : action === "reject" ? "Rejeté." : "Enregistré.");
+    setMsg(action === "publish" ? "Publié." : action === "reject" ? "Rejeté." : action === "archive" ? "Retiré." : "Enregistré.");
     router.refresh();
   };
   const words = edit.body_md.split(/\s+/).filter(Boolean).length;
@@ -134,7 +134,7 @@ function DraftCard({ d, live }: { d: DraftRow; live: boolean }) {
     <div className="card p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-orange">{label[d.kind]} · {d.status === "publie" ? "publié" : "à valider"}</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-orange">{label[d.kind]} · {d.status === "publie" ? (d.auto_applied ? "appliqué automatiquement" : "publié") : "à valider"}</p>
           <p className="mt-1 font-display text-lg font-bold">{edit.title}</p>
           <p className="text-xs text-black/65">{edit.slug} · requête « {d.target_keyword} » · {words} mots</p>
         </div>
@@ -167,7 +167,8 @@ function DraftCard({ d, live }: { d: DraftRow; live: boolean }) {
       )}
       {live && d.id && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          {d.kind !== "plan" && <button onClick={() => act("publish")} disabled={!!busy} className="btn btn-orange !py-2 text-sm">{busy === "publish" ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}Valider et publier</button>}
+          {d.status === "publie" && <button onClick={() => act("archive")} disabled={!!busy} className="rounded-full border border-black/15 px-4 py-2 text-sm font-semibold">Retirer (revenir à la version précédente du site)</button>}
+          {d.kind !== "plan" && d.status !== "publie" && <button onClick={() => act("publish")} disabled={!!busy} className="btn btn-orange !py-2 text-sm">{busy === "publish" ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}Valider et publier</button>}
           <button onClick={() => act("save")} disabled={!!busy} className="rounded-full border border-black/15 px-4 py-2 text-sm font-semibold">Enregistrer</button>
           <button onClick={() => act("reject")} disabled={!!busy} className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"><XCircle size={14} />Rejeter</button>
           {msg && <span className="text-sm text-black/65">{msg}</span>}

@@ -1,10 +1,12 @@
 export const revalidate = 60;
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import { PageHero } from "@/components/page-hero";
 import { hasDatabase } from "@/lib/data/mode";
 import { db } from "@/lib/data/repo";
 
-export const metadata: Metadata = { title: { absolute: "Réalisations en découpe et gravure laser | Milimatiere" }, description: "Découvrez des pièces fabriquées par Milimatiere en découpe laser et gravure laser : métal, bois, plexiglas, signalétique et objets personnalisés sur mesure.", alternates: { canonical: "/realisations" } };
+const baseMetadata: Metadata = { title: { absolute: "Réalisations en découpe et gravure laser | Milimatiere" }, description: "Découvrez des pièces fabriquées par Milimatiere en découpe laser et gravure laser : métal, bois, plexiglas, signalétique et objets personnalisés sur mesure.", alternates: { canonical: "/realisations" } };
+export const generateMetadata = () => withSeo("/realisations", baseMetadata);
 
 export default async function RealisationsPage() {
   let items: { title: string; text: string; image?: string }[] = [];

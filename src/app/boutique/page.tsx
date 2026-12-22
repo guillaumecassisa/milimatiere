@@ -1,11 +1,13 @@
 export const revalidate = 60;
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import { PageHero } from "@/components/page-hero";
 import { hasDatabase } from "@/lib/data/mode";
 import { db } from "@/lib/data/repo";
 import { Personalizer } from "./personalizer";
 
-export const metadata: Metadata = { title: { absolute: "Boutique : plaques et objets gravés au laser | Milimatiere" }, description: "Plaques professionnelles, signalétique, lettres découpées, cadeaux et décoration : des créations en gravure et découpe laser à personnaliser en ligne.", alternates: { canonical: "/boutique" } };
+const baseMetadata: Metadata = { title: { absolute: "Boutique : plaques et objets gravés au laser | Milimatiere" }, description: "Plaques professionnelles, signalétique, lettres découpées, cadeaux et décoration : des créations en gravure et découpe laser à personnaliser en ligne.", alternates: { canonical: "/boutique" } };
+export const generateMetadata = () => withSeo("/boutique", baseMetadata);
 
 const CATS = ["Cadeaux personnalisés", "Porte-clés", "Objets décoratifs", "Signalétique", "Plaques professionnelles", "Lettres découpées", "Décoration murale", "Mariage", "Naissance", "Trophées", "Objets publicitaires", "Accessoires"];
 

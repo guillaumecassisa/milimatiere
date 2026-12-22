@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JsonLd, breadcrumbJsonLd, serviceJsonLd } from "@/components/json-ld";
 import { SellerNav } from "@/components/fabrication/seller-nav";
 
 const DESC = "Vous avez une idée d'objet en bois mais pas de fichier : à partir d'un croquis, d'une photo ou d'une description, l'atelier dessine le fichier de découpe et de gravure, sur devis.";
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "Studio : création de fichier de découpe laser bois sur mesure | Milimatiere" },
   description: DESC,
   alternates: { canonical: "/fabrication-a-la-demande/studio" },
 };
+export const generateMetadata = () => withSeo("/fabrication-a-la-demande/studio", baseMetadata);
 
 const STEPS: [string, string][] = [
   ["Votre idée", "Un croquis sur papier, une photo d'un objet, une capture d'écran ou quelques lignes de description, avec les dimensions souhaitées."],

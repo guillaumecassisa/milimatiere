@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { SellerNav } from "@/components/fabrication/seller-nav";
 import { MarginSimulator } from "@/components/fabrication/margin-simulator";
 import { ideaBySlug } from "@/lib/fulfillment/ideas";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "Simulateur de marge : objets en bois découpés et gravés au laser | Milimatiere" },
   description: "Déposez votre fichier SVG ou DXF, choisissez l'essence de bois et votre prix de vente : le prix de fabrication réel et votre marge par vente s'affichent tout de suite, sans compte.",
   alternates: { canonical: "/fabrication-a-la-demande/simulation" },
 };
+export const generateMetadata = () => withSeo("/fabrication-a-la-demande/simulation", baseMetadata);
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ idee?: string }> }) {
   const idea = ideaBySlug((await searchParams).idee);

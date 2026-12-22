@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { publishedList } from "@/lib/seo/published";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "Blog — conseils découpe et gravure laser", description: "Guides pratiques pour réussir vos pièces en découpe et gravure laser : préparation des fichiers DXF, choix des matières, finitions.", alternates: { canonical: "/blog" } };
+const baseMetadata: Metadata = { title: "Blog — conseils découpe et gravure laser", description: "Guides pratiques pour réussir vos pièces en découpe et gravure laser : préparation des fichiers DXF, choix des matières, finitions.", alternates: { canonical: "/blog" } };
+export const generateMetadata = () => withSeo("/blog", baseMetadata);
 
 export default async function BlogPage() {
   const posts = await publishedList("article");

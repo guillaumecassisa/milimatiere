@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
@@ -7,11 +8,12 @@ import { priceIdeas } from "@/lib/fulfillment/price-examples";
 import { ShapeGlyph } from "@/components/fabrication/shape-glyph";
 import { eur } from "@/lib/format";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "Idées d'objets en bois personnalisés à vendre en ligne | Milimatiere" },
   description: "Porte-clés, dessous de verre, plaques de porte, marque-places : des idées d'objets en bois gravé à vendre sur Etsy ou Shopify, avec leur prix de fabrication réel.",
   alternates: { canonical: "/fabrication-a-la-demande/idees-de-produits" },
 };
+export const generateMetadata = () => withSeo("/fabrication-a-la-demande/idees-de-produits", baseMetadata);
 export const revalidate = 3600;
 
 export default async function Page() {

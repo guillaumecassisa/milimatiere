@@ -1,6 +1,6 @@
 import { runSeoAgent, type AgentDeps, type ModelResponse } from "../src/lib/seo/agent-core.ts";
 import { auditHtml } from "../src/lib/seo/audit.ts";
-import { checkClaims } from "../src/lib/seo/guardrails.ts";
+import { checkClaims, autoApplyDecision, autoApplyMode } from "../src/lib/seo/guardrails.ts";
 let fail = 0;
 const ok = (l: string, c: boolean, i = "") => { if (!c) fail++; console.log(`${c ? "OK " : "KO "} ${l} ${i}`); };
 const long = Array(420).fill("matière").join(" ") + " [devis](/devis) [inox](/matieres/inox-304) [aide](/aide)";
@@ -34,5 +34,18 @@ ok("garde-fou délai", checkClaims("Livré en 48h garanti").some((c) => c.level 
 ok("garde-fou leader", checkClaims("le leader de la découpe").some((c) => c.level === "block"));
 const a = auditHtml("http://x/", 200, `<html lang="fr"><head><title>Court</title></head><body><main><h1>A</h1><h1>B</h1><p>peu</p></main></body></html>`, "http://x");
 ok("audit détecte défauts", ["TITLE_SHORT", "DESC_MISSING", "H1_MULTIPLE", "THIN", "CANONICAL"].every((c) => a.issues.some((x) => x.code === c)), `score ${a.score}`);
+// application automatique
+const paths = ["/", "/devis", "/matieres"];
+const ctx = (mode: "off" | "meta" | "all", n = 0) => ({ mode, existingPaths: paths, appliedThisRun: n });
+ok("auto : meta propre appliquée", autoApplyDecision({ kind: "meta", slug: "/devis", claims: [] }, ctx("meta")).apply);
+ok("auto : meta avec prix en attente", !autoApplyDecision({ kind: "meta", slug: "/devis", claims: checkClaims("dès 12 €") }, ctx("meta")).apply);
+ok("auto : page inconnue refusée", !autoApplyDecision({ kind: "meta", slug: "/inconnue", claims: [] }, ctx("meta")).apply);
+ok("auto : désactivé", !autoApplyDecision({ kind: "meta", slug: "/devis", claims: [] }, ctx("off")).apply);
+ok("auto : article en mode meta attend", !autoApplyDecision({ kind: "article", slug: "/blog/x", claims: [] }, ctx("meta")).apply);
+ok("auto : article en mode all appliqué", autoApplyDecision({ kind: "article", slug: "/blog/x", claims: [] }, ctx("all")).apply);
+ok("auto : page existante jamais remplacée", !autoApplyDecision({ kind: "landing", slug: "/matieres", claims: [] }, ctx("all")).apply);
+ok("auto : plan jamais publié", !autoApplyDecision({ kind: "plan", slug: "/plan-seo", claims: [] }, ctx("all")).apply);
+ok("auto : plafond par exécution", !autoApplyDecision({ kind: "meta", slug: "/devis", claims: [] }, ctx("meta", 8)).apply);
+ok("auto : mode par défaut meta", autoApplyMode(undefined) === "meta" && autoApplyMode("all") === "all");
 console.log(fail ? `\n${fail} ÉCHEC(S)` : "\nTous les tests de l'agent SEO passent");
 process.exit(fail ? 1 : 0);

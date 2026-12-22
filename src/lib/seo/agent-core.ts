@@ -36,7 +36,7 @@ export type AgentDeps = {
   auditPage: (path: string) => Promise<unknown>;
   keywordMetrics: (keywords: string[]) => Promise<unknown>;
   companyFacts: () => Record<string, string | null>;
-  saveDraft: (d: Draft) => Promise<{ id: string | null; saved: boolean }>;
+  saveDraft: (d: Draft) => Promise<{ id: string | null; saved: boolean; applied?: boolean; applyReason?: string }>;
 };
 
 export type ToolDef = { name: string; description: string; input_schema: Record<string, unknown> };
@@ -57,7 +57,7 @@ export const TOOLS: ToolDef[] = [
   { name: "get_company_facts", description: "Coordonnées et informations légales configurées (null = inconnu, ne pas inventer).", input_schema: { type: "object", properties: {} } },
   {
     name: "save_draft",
-    description: "Enregistre une proposition soumise à validation humaine. Elle n'est JAMAIS publiée automatiquement. Renvoie les erreurs de validation éventuelles à corriger.",
+    description: "Enregistre une proposition. Les titres et meta descriptions sans aucune affirmation à vérifier sont appliqués automatiquement au site ; tout le reste attend une validation humaine. Renvoie les erreurs de validation éventuelles à corriger.",
     input_schema: {
       type: "object",
       required: ["kind", "slug", "target_keyword", "title", "meta_description", "h1", "body_markdown", "rationale"],
@@ -89,7 +89,8 @@ RÈGLES ABSOLUES
 6. Chaque contenu inclut au moins 3 liens internes vers des pages existantes (vérifie avec list_site_pages) et un appel à l'action vers /devis.
 7. Structure : un H1 unique (champ h1), des sections ## et ###, des listes quand elles aident, une FAQ de 3 à 6 questions réellement utiles.
 8. Titles 45–60 caractères, meta descriptions 140–160 caractères. Slugs en minuscules sans accents.
-9. Tout ce que tu proposes passe par save_draft ; si save_draft renvoie des erreurs, corrige et réessaie. Un humain valide avant publication.
+9. Tout ce que tu proposes passe par save_draft ; si save_draft renvoie des erreurs, corrige et réessaie. Une proposition sans affirmation à vérifier peut être appliquée directement au site : n'écris donc que ce que tu peux prouver avec les outils. Une proposition qui contient un prix, un délai, une garantie ou une certification attend un humain.
+11. Ne propose un nouveau title que s'il apporte un gain réel (mot-clé principal absent, longueur hors 45–60, doublon, description hors 140–160). Ne touche pas une page déjà correcte.
 10. Termine par un court résumé en français de ce que tu as fait et des points à faire vérifier.`;
 
 export function taskPrompt(t: SeoTask): string {
@@ -107,7 +108,7 @@ export function taskPrompt(t: SeoTask): string {
   }
 }
 
-export type AgentResult = { summary: string; drafts: (Draft & { id: string | null; saved: boolean })[]; steps: { tool: string; ok: boolean }[]; usage: { input: number; output: number } };
+export type AgentResult = { summary: string; drafts: (Draft & { id: string | null; saved: boolean; applied?: boolean; applyReason?: string })[]; steps: { tool: string; ok: boolean }[]; usage: { input: number; output: number } };
 
 export async function runSeoAgent(task: SeoTask, deps: AgentDeps, maxTurns = 14): Promise<AgentResult> {
   const messages: ModelMessage[] = [{ role: "user", content: taskPrompt(task) }];
@@ -154,7 +155,7 @@ export async function runSeoAgent(task: SeoTask, deps: AgentDeps, maxTurns = 14)
             } else {
               const r = await deps.saveDraft(d);
               drafts.push({ ...d, ...r });
-              out = { saved: r.saved, id: r.id, status: "a_valider", review_flags: d.claims };
+              out = { saved: r.saved, id: r.id, status: r.applied ? "publie" : "a_valider", applied: !!r.applied, reason: r.applyReason, review_flags: d.claims };
             }
             break;
           }

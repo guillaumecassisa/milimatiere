@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = FAD_PAGES.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: { absolute: p.title }, description: p.description, alternates: { canonical: `/fabrication-a-la-demande/${p.slug}` } };
+  return withSeo(`/fabrication-a-la-demande/${p.slug}`, { title: { absolute: p.title }, description: p.description, alternates: { canonical: `/fabrication-a-la-demande/${p.slug}` } });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

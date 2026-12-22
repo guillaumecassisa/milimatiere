@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo/meta";
 import Link from "next/link";
 import { ArrowRight, Mail, LayoutDashboard, FileSpreadsheet, Package, FileCheck2, Boxes } from "lucide-react";
 import { JsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/components/json-ld";
@@ -11,12 +12,13 @@ import { priceIdeas } from "@/lib/fulfillment/price-examples";
 import { IDEAS } from "@/lib/fulfillment/ideas";
 
 const DESC = "Vendez des objets en bois découpés et gravés au laser sans machine ni stock : déposez votre fichier, voyez votre marge, nous fabriquons dès 1 pièce et expédions à vos clients en colis neutre.";
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "Découpe et gravure laser bois à la demande pour vendeurs Etsy et Shopify | Milimatiere" },
   openGraph: { title: "Vendez vos objets en bois, nous les fabriquons et les expédions", description: DESC, url: "/fabrication-a-la-demande" },
   description: DESC,
   alternates: { canonical: "/fabrication-a-la-demande" },
 };
+export const generateMetadata = () => withSeo("/fabrication-a-la-demande", baseMetadata);
 
 export const revalidate = 3600;
 

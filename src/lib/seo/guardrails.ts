@@ -28,3 +28,32 @@ export function validateDraft(d: { kind: string; title?: string; meta_descriptio
   if ((d.kind === "article" || d.kind === "landing") && (d.body_markdown?.split(/\s+/).length ?? 0) < 350) errs.push("Le contenu doit dépasser 350 mots utiles.");
   return errs;
 }
+
+/**
+ * Application automatique d'une proposition de l'agent.
+ * - off  : tout passe par la validation humaine.
+ * - meta : seuls les titres et meta descriptions de pages existantes sont appliqués.
+ * - all  : métas + nouveaux articles de blog et pages /decoupe-laser/.
+ * Dans tous les cas, une proposition qui déclenche le moindre garde-fou (même « à vérifier ») attend un humain.
+ */
+export type AutoApplyMode = "off" | "meta" | "all";
+export const autoApplyMode = (v = process.env.SEO_AUTO_APPLY): AutoApplyMode => (v === "off" || v === "all" ? v : "meta");
+
+export function autoApplyDecision(
+  d: { kind: string; slug: string; claims: ClaimFlag[] },
+  ctx: { mode: AutoApplyMode; existingPaths: string[]; appliedThisRun: number; maxPerRun?: number },
+): { apply: boolean; reason: string } {
+  if (ctx.mode === "off") return { apply: false, reason: "Application automatique désactivée." };
+  if (d.kind === "plan") return { apply: false, reason: "Un plan éditorial n'est jamais publié." };
+  if (d.claims.length) return { apply: false, reason: "Affirmation à vérifier : validation humaine requise." };
+  if (ctx.appliedThisRun >= (ctx.maxPerRun ?? 8)) return { apply: false, reason: "Plafond de modifications automatiques par exécution atteint." };
+  if (d.kind === "meta") {
+    if (!ctx.existingPaths.includes(d.slug)) return { apply: false, reason: "Page inexistante dans le plan du site." };
+    if (d.slug.startsWith("/admin") || d.slug.startsWith("/espace-pro")) return { apply: false, reason: "Page privée." };
+    return { apply: true, reason: "Titre et description sans affirmation à vérifier." };
+  }
+  if (ctx.mode !== "all") return { apply: false, reason: "Contenus longs : validation humaine (mode « meta »)." };
+  const isNewContent = (d.kind === "article" && d.slug.startsWith("/blog/")) || (d.kind === "landing" && d.slug.startsWith("/decoupe-laser/"));
+  if (!isNewContent || (d.kind === "landing" && ctx.existingPaths.includes(d.slug))) return { apply: false, reason: "Une page existante du site n'est jamais remplacée automatiquement." };
+  return { apply: true, reason: "Contenu sans affirmation à vérifier." };
+}
