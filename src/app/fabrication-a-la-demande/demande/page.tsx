@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { RequestForm } from "./request-form";
+
+export const metadata: Metadata = {
+  title: { absolute: "Demande de devis : fabrication à la demande | Milimatiere" },
+  description: "Décrivez votre produit, joignez vos fichiers et recevez une étude de faisabilité et un prix pour une fabrication à l'unité ou en série, en marque blanche.",
+  alternates: { canonical: "/fabrication-a-la-demande/demande" },
+};
+
+export default function Page() {
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      <nav aria-label="Fil d'Ariane" className="text-sm text-black/65"><Link href="/fabrication-a-la-demande" className="hover:text-orange">Fabrication à la demande</Link> / Demande de devis</nav>
+      <h1 className="mt-4 text-4xl font-bold sm:text-5xl">Envoyer mon design</h1>
+      <p className="mt-4 max-w-[60ch] text-black/70">L&apos;atelier étudie chaque demande avant de proposer un prix et un délai : rien n&apos;est engagé à l&apos;envoi de ce formulaire.</p>
+      <RequestForm />
+    </div>
+  );
+}

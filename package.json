@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:fabrication": "tsx tests/fulfillment.test.mts && tsx tests/fulfillment-pipeline.test.mts && tsx tests/rls-fabrication.test.mts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
@@ -24,6 +25,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",

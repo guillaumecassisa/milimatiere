@@ -61,6 +61,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* B2B : fabrication à la demande */}
+      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+        <div className="grid gap-6 rounded-3xl bg-anthracite p-8 text-cream sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <div>
+            <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Vous vendez, nous fabriquons et expédions.</h2>
+            <p className="mt-4 max-w-[60ch] text-cream/80">Créateurs, marques et e-commerçants : confiez-nous la découpe, la gravure et la personnalisation de vos produits. Expédition directe à vos clients, en marque blanche, à l&apos;unité ou en série.</p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <Link href="/fabrication-a-la-demande" className="btn btn-orange">Fabrication à la demande</Link>
+            <Link href="/fabrication-a-la-demande/demande" className="btn btn-ghost">Envoyer mon design</Link>
+          </div>
+        </div>
+      </section>
+
       {/* TECHNOLOGIES */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <h2 className="max-w-2xl text-4xl font-bold sm:text-5xl">Deux lasers, un seul objectif : la pièce juste.</h2>
