@@ -9,7 +9,7 @@ export const SERVICES_AVAILABLE = [
 export const EXAMPLES = ["Plaques de porte et de boîte aux lettres", "Porte-clés et étiquettes", "Objets décoratifs et suspensions", "Cadeaux personnalisés", "Signalétique de petit format", "Accessoires et petites séries"];
 
 export const FAQ_FAD = [
-  { q: "Y a-t-il un minimum de commande ?", a: "Non pour les références validées : une commande peut contenir une seule pièce. Pour un nouveau produit, le devis précise les conditions selon sa faisabilité." },
+  { q: "Y a-t-il un minimum de commande ?", a: "Une commande peut contenir une seule pièce. Au tarif public affiché en ligne, un minimum de 15 € HT de pièces s'applique par commande, hors livraison. Une référence validée reçoit son propre tarif par palier, précisé dans son devis." },
   { q: "Quels fichiers dois-je fournir ?", a: "Des fichiers vectoriels SVG ou DXF pour la découpe et la gravure de traits, PDF accepté pour étude, PNG ou JPG pour la gravure d'images et les photos de référence." },
   { q: "Quels matériaux sont proposés ?", a: "Ceux de notre banque de matières. La matière de chaque référence est fixée lors de sa validation, pour que toutes les commandes soient identiques." },
   { q: "Mes designs restent-ils ma propriété ?", a: "Oui. Vos fichiers sont stockés de façon privée, utilisés uniquement pour fabriquer vos commandes et jamais proposés à d'autres clients. Vous confirmez détenir les droits sur les designs que vous envoyez." },

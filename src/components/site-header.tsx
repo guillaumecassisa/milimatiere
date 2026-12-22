@@ -11,7 +11,7 @@ const NAV: { href: string; label: string; wide?: boolean }[] = [
   { href: "/matieres", label: "Matières" },
   { href: "/boutique", label: "Boutique" },
   { href: "/realisations", label: "Réalisations", wide: true },
-  { href: "/fabrication-a-la-demande", label: "Fabrication à la demande" },
+  { href: "/fabrication-a-la-demande", label: "Vendre sans atelier" },
   { href: "/professionnels", label: "Professionnels" },
   { href: "/atelier", label: "L'atelier", wide: true },
 ];
