@@ -18,13 +18,16 @@ export function AuthForm() {
     setMsg(null);
     const sb = supabaseBrowser();
     const origin = window.location.origin;
+    // retour vers la page demandée (chemin interne uniquement, pas de redirection externe)
+    const suite = new URLSearchParams(window.location.search).get("suite");
+    const next = suite && /^\/(?!\/)[A-Za-z0-9\-\/_?=&]*$/.test(suite) ? suite : "/compte";
     const r =
       mode === "login" ? await sb.auth.signInWithPassword({ email, password })
-      : mode === "signup" ? await sb.auth.signUp({ email, password, options: { emailRedirectTo: `${origin}/compte` } })
+      : mode === "signup" ? await sb.auth.signUp({ email, password, options: { emailRedirectTo: `${origin}${next}` } })
       : await sb.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/compte?reinitialisation=1` });
     setBusy(false);
     if (r.error) return setMsg({ ok: false, t: r.error.message });
-    if (mode === "login") return router.push("/compte");
+    if (mode === "login") return router.push(next);
     setMsg({ ok: true, t: mode === "signup" ? "Vérifiez votre boîte mail pour confirmer votre adresse." : "Un lien de réinitialisation vous a été envoyé." });
   };
   return (

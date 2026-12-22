@@ -5,14 +5,15 @@ import { useState } from "react";
 import { Menu, X, ShoppingBag, User } from "lucide-react";
 import { Logo } from "./brand";
 
-const NAV = [
+const NAV: { href: string; label: string; wide?: boolean }[] = [
   { href: "/decoupe-laser", label: "Découpe laser" },
   { href: "/gravure-laser", label: "Gravure laser" },
   { href: "/matieres", label: "Matières" },
   { href: "/boutique", label: "Boutique" },
-  { href: "/realisations", label: "Réalisations" },
+  { href: "/realisations", label: "Réalisations", wide: true },
+  { href: "/fabrication-a-la-demande", label: "Fabrication à la demande" },
   { href: "/professionnels", label: "Professionnels" },
-  { href: "/atelier", label: "L'atelier" },
+  { href: "/atelier", label: "L'atelier", wide: true },
 ];
 
 export function SiteHeader() {
@@ -24,9 +25,9 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-black/5 bg-cream/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Logo />
-        <nav className="hidden items-center gap-6 text-[0.92rem] font-medium lg:flex">
+        <nav className="hidden items-center gap-5 whitespace-nowrap text-[0.92rem] font-medium xl:flex">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className={`transition hover:text-orange ${path.startsWith(n.href) ? "text-orange" : ""}`}>
+            <Link key={n.href} href={n.href} className={`transition hover:text-orange ${n.wide ? "hidden" : ""} ${path.startsWith(n.href) ? "text-orange" : ""}`}>
               {n.label}
             </Link>
           ))}
@@ -34,14 +35,14 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link href="/compte" className="hidden rounded-full p-2 hover:bg-black/5 sm:block" aria-label="Espace client"><User size={20} /></Link>
           <Link href="/panier" className="rounded-full p-2 hover:bg-black/5" aria-label="Panier"><ShoppingBag size={20} /></Link>
-          <Link href="/devis" className="btn btn-orange hidden !py-2.5 text-sm sm:inline-flex">Obtenir mon devis</Link>
-          <button className="rounded-full p-2 hover:bg-black/5 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+          <Link href="/devis" className="btn btn-orange hidden whitespace-nowrap !py-2.5 text-sm sm:inline-flex">Obtenir mon devis</Link>
+          <button className="rounded-full p-2 hover:bg-black/5 xl:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="border-t border-black/5 bg-cream px-4 pb-6 pt-2 lg:hidden">
+        <nav className="border-t border-black/5 bg-cream px-4 pb-6 pt-2 xl:hidden">
           {[...NAV, { href: "/aide", label: "Aide et FAQ" }, { href: "/contact", label: "Contact" }, { href: "/compte", label: "Espace client" }].map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-black/5 py-3 font-display text-lg">
               {n.label}
@@ -51,7 +52,7 @@ export function SiteHeader() {
       )}
     </header>
     {/* bouton devis permanent sur mobile (hors du header : le flou crée un bloc conteneur) */}
-    {!path.startsWith("/devis") && (
+    {!path.startsWith("/devis") && !path.startsWith("/espace-pro") && (
       <Link href="/devis" className="btn btn-orange fixed bottom-4 left-4 right-4 z-50 sm:hidden">Obtenir mon devis</Link>
     )}
     </>

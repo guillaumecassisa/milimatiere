@@ -1,0 +1,81 @@
+// Contenus éditoriaux du module (landing + pages SEO). Aucun délai, prix, avis ou capacité non validés.
+
+export const SERVICES_AVAILABLE = [
+  { title: "Découpe laser", text: "Formes, silhouettes, lettres, pièces d'assemblage et gabarits, à partir de vos fichiers SVG ou DXF." },
+  { title: "Gravure laser", text: "Textes, prénoms, logos et motifs gravés dans la matière, sans encre ni étiquette." },
+  { title: "Personnalisation à l'unité", text: "Chaque commande reçoit son prénom, sa date ou son message, repris de la commande de votre client." },
+  { title: "Conditionnement et expédition", text: "Emballage neutre ou à vos consignes, envoi direct à votre client avec un bon de livraison sans prix." },
+];
+export const EXAMPLES = ["Plaques de porte et de boîte aux lettres", "Porte-clés et étiquettes", "Objets décoratifs et suspensions", "Cadeaux personnalisés", "Signalétique de petit format", "Accessoires et petites séries"];
+
+export const FAQ_FAD = [
+  { q: "Y a-t-il un minimum de commande ?", a: "Non pour les références validées : une commande peut contenir une seule pièce. Pour un nouveau produit, le devis précise les conditions selon sa faisabilité." },
+  { q: "Quels fichiers dois-je fournir ?", a: "Des fichiers vectoriels SVG ou DXF pour la découpe et la gravure de traits, PDF accepté pour étude, PNG ou JPG pour la gravure d'images et les photos de référence." },
+  { q: "Quels matériaux sont proposés ?", a: "Ceux de notre banque de matières. La matière de chaque référence est fixée lors de sa validation, pour que toutes les commandes soient identiques." },
+  { q: "Mes designs restent-ils ma propriété ?", a: "Oui. Vos fichiers sont stockés de façon privée, utilisés uniquement pour fabriquer vos commandes et jamais proposés à d'autres clients. Vous confirmez détenir les droits sur les designs que vous envoyez." },
+  { q: "Puis-je demander un prototype ?", a: "Oui, c'est conseillé avant une production régulière. Le prototype sert à valider le rendu, les dimensions et la personnalisation avant d'activer la référence." },
+  { q: "Comment sont fixés les prix ?", a: "Chaque référence reçoit un tarif par palier de quantité, avec le coût de personnalisation et de conditionnement, après étude de faisabilité. Aucun prix n'est définitif avant cette validation." },
+  { q: "Quels sont les délais ?", a: "Le délai estimé est indiqué pour chaque référence validée et dépend de la charge de l'atelier. Aucun délai n'est garanti tant qu'il n'a pas été confirmé pour votre commande." },
+  { q: "Que se passe-t-il en cas de défaut ?", a: "Ouvrez un dossier SAV depuis la commande concernée : défaut de fabrication, erreur, dommage ou perte. Chaque dossier est étudié et rattaché à la commande d'origine." },
+  { q: "Comment gérer les retours ?", a: "Vous restez l'interlocuteur de votre client. Les modalités de retour vers votre adresse ou la nôtre sont fixées dans les conditions de partenariat." },
+  { q: "Qui livre et avec quel transporteur ?", a: "Nous expédions directement à votre client et le suivi apparaît dans votre espace. Le transporteur et le tarif d'envoi dépendent du colis et de la destination." },
+  { q: "Que faites-vous des adresses de mes clients ?", a: "Elles servent uniquement à préparer et expédier leurs commandes. Aucune prospection, aucune revente, et une durée de conservation limitée." },
+  { q: "Pouvez-vous vous connecter à ma boutique Etsy ou Shopify ?", a: "Pas encore directement. Dès aujourd'hui, vous pouvez transférer vos e-mails de commande, saisir une commande ou importer un fichier CSV. Les connexions aux boutiques passeront uniquement par leurs API officielles." },
+];
+
+export type FadPage = { slug: string; nav: string; title: string; description: string; h1: string; intro: string; blocks: { h2: string; text?: string; items?: [string, string][] }[]; faq: { q: string; a: string }[] };
+
+export const FAD_PAGES: FadPage[] = [
+  {
+    slug: "gravure-laser-marque-blanche", nav: "Gravure laser en marque blanche",
+    title: "Gravure laser en marque blanche pour e-commerçants | Milimatiere",
+    description: "Faites graver vos produits personnalisés sous votre marque : nous gravons, emballons sans publicité et expédions directement à vos clients depuis la Provence.",
+    h1: "Gravure laser en marque blanche",
+    intro: "Vous vendez des objets gravés sous votre nom. Nous gravons chaque commande avec la personnalisation de votre client, puis l'expédions sans aucune mention de notre atelier.",
+    blocks: [
+      { h2: "Ce qui reste invisible pour votre client", items: [["Aucune publicité", "Pas de carte, de flyer ni de logo de notre atelier dans le colis."], ["Aucun prix de fabrication", "Le bon de livraison ne mentionne ni nos tarifs ni notre facture."], ["Votre identité", "Bon de livraison neutre, ou à votre nom commercial si vous le configurez."]] },
+      { h2: "Comment chaque gravure est contrôlée", text: "Avant l'emballage, chaque commande passe un contrôle : texte gravé conforme à la commande, aspect, dimensions et quantité. Une commande non conforme repart en production avant de quitter l'atelier." },
+      { h2: "Les textes que vos clients choisissent", text: "Prénoms, dates, courtes dédicaces : définissez pour chaque produit les champs de personnalisation et leur longueur maximale. Une personnalisation manquante ou trop longue bloque la commande et vous est signalée, au lieu d'être devinée." },
+    ],
+    faq: [{ q: "Puis-je mettre ma carte de remerciement dans le colis ?", a: "Indiquez-le dans les consignes d'emballage de votre espace : les modalités sont convenues lors de la validation de votre référence." }, { q: "Le colis porte-t-il votre adresse ?", a: "L'adresse d'expéditeur ou de retour peut être la vôtre si vous l'autorisez dans vos paramètres, dans le respect des règles du transporteur." }],
+  },
+  {
+    slug: "sous-traitance-decoupe-laser", nav: "Sous-traitance découpe laser",
+    title: "Sous-traitance découpe et gravure laser pour créateurs et ateliers | Milimatiere",
+    description: "Atelier débordé ? Confiez le surplus de vos commandes de découpe et gravure laser à notre atelier de Mallemort, en renfort ponctuel ou en production régulière.",
+    h1: "Sous-traitance de découpe et gravure laser",
+    intro: "Votre machine tourne déjà à plein, une commande importante arrive ou vous partez en congés : confiez-nous une partie de votre production, avec vos fichiers et vos réglages de rendu.",
+    blocks: [
+      { h2: "Renfort ponctuel ou production régulière", items: [["Renfort ponctuel", "Une période chargée, une grosse commande : envoyez la demande, nous étudions la faisabilité et la date possible."], ["Production régulière", "Vos références sont validées une fois, puis commandées autant que nécessaire sans nouveau devis."]] },
+      { h2: "Retrouver le rendu de votre atelier", text: "Envoyez une photo de votre pièce et, si possible, un exemplaire. Nous réalisons un prototype pour comparer le rendu de la gravure et des chants avant de lancer la série." },
+      { h2: "Livraison chez vous ou chez vos clients", text: "Recevez les pièces groupées dans votre atelier pour les assembler vous-même, ou laissez-nous expédier chaque commande directement à vos clients." },
+    ],
+    faq: [{ q: "Travaillez-vous avec mes propres fichiers ?", a: "Oui, à partir de vos SVG ou DXF. Nous signalons les points qui posent problème avant la production : contours ouverts, détails trop fins, doublons." }, { q: "Où se trouve l'atelier ?", a: "À Mallemort, dans les Bouches-du-Rhône." }],
+  },
+  {
+    slug: "production-pour-createurs", nav: "Production pour créateurs",
+    title: "Fabrication à la demande pour créateurs et marques | Milimatiere",
+    description: "Créateurs et marques : faites fabriquer vos objets en bois découpés et gravés au laser, du prototype à la série, sans machine ni stock à constituer.",
+    h1: "Votre production, sans machine ni stock",
+    intro: "Vous dessinez vos objets et développez votre marque. Nous fabriquons vos références validées quand vos clients commandent, à l'unité ou en série selon la faisabilité.",
+    blocks: [
+      { h2: "Du dessin à la référence validée", items: [["1. Vous envoyez le design", "Fichiers, matière souhaitée, dimensions et options de personnalisation."], ["2. Nous étudions", "Faisabilité, tarif par palier de quantité et délai estimé."], ["3. Prototype si besoin", "Pour valider rendu et finitions."], ["4. Référence active", "Commandable depuis votre espace, par e-mail ou par import CSV."]] },
+      { h2: "Pourquoi produire à la demande", text: "Vous ne payez que ce qui est commandé, vous testez un nouveau modèle sans investir dans un stock, et vous ajustez vos collections sans pièces invendues." },
+      { h2: "Un catalogue privé à votre nom", text: "Chaque référence garde ses fichiers de production versionnés, ses photos de prototype, ses consignes d'emballage et la correspondance avec les SKU de votre boutique." },
+    ],
+    faq: [{ q: "Puis-je modifier une référence validée ?", a: "Oui. Une modification technique importante (matière, dimensions, champs de personnalisation) renvoie la référence en étude pour vérifier le tarif et la faisabilité." }, { q: "Mes modèles peuvent-ils être vendus à d'autres ?", a: "Non. Vos designs restent privés et ne sont jamais réutilisés pour un autre partenaire." }],
+  },
+  {
+    slug: "fulfillment-ecommerce", nav: "Fulfillment e-commerce",
+    title: "Expédition directe d'objets personnalisés pour e-commerce | Milimatiere",
+    description: "Vendez des objets personnalisés sans les fabriquer : transférez vos e-mails de commande Etsy, Shopify ou WooCommerce, nous fabriquons et expédions à vos clients.",
+    h1: "Expédition directe de vos objets personnalisés",
+    intro: "Vous vendez en ligne, nous fabriquons et livrons. Transférez l'e-mail de commande reçu de votre boutique : la commande est lue, rapprochée de votre référence et préparée pour la production.",
+    blocks: [
+      { h2: "Trois façons de nous transmettre vos commandes", items: [["Transfert d'e-mail", "Votre adresse dédiée reçoit les notifications de vente transférées depuis Etsy, Shopify ou WooCommerce."], ["Espace professionnel", "Saisie d'une commande en quelques champs, avec plusieurs articles et destinataires."], ["Import CSV", "Export de votre boutique, correspondance des colonnes et rapport d'erreurs avant validation."]] },
+      { h2: "Ce que vérifie la lecture automatique", text: "Référence de commande, SKU, quantité, personnalisation et adresse complète. Si un élément manque ou semble ambigu, la commande est mise en attente et une demande de précision vous est préparée. Rien n'est complété par supposition." },
+      { h2: "Le suivi dans votre espace", text: "Chaque étape est visible : reçue, à valider, en production, contrôle qualité, expédiée. Le transporteur et le numéro de suivi apparaissent dès l'expédition pour que vous les transmettiez à votre client." },
+    ],
+    faq: [{ q: "Faut-il me donner l'accès à ma boutique ?", a: "Non, jamais votre mot de passe. Le transfert d'e-mail fonctionne sans accès à votre boutique ; les futures connexions passeront par les API officielles des plateformes." }, { q: "Et si la même commande est transférée deux fois ?", a: "Elle est reconnue comme doublon grâce à son identifiant et à sa référence de commande, et n'est pas fabriquée deux fois." }],
+  },
+];
