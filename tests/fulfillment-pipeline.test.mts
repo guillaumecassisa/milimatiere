@@ -41,6 +41,21 @@ const msg = (id: string, text: string, from = "Vendeur <vendeur@lumiere.fr>", to
   const sameRef = await processInbound(msg("<a3>", body("3001") + "\nMerci !"), s.deps);
   ok("doublon : même commande boutique détectée", sameRef.status === "doublon" && s.orders.length === 1, sameRef);
 }
+// adresse incomplète (sans code postal ni ville) → en attente, rien de lancé
+{
+  const s = makeStore();
+  const noCity = body("3010").replace("13370 Mallemort\n", "");
+  const o = await processInbound(msg("<c1>", noCity), s.deps);
+  ok("adresse incomplète : commande en attente d'informations", o.status === "informations_manquantes" && s.orders[0]?.status === "informations_manquantes", o);
+  ok("adresse incomplète : ni production ni expédition", !s.orders.some((x) => ["acceptee", "en_production", "expediee"].includes(x.status)));
+  ok("adresse incomplète : précision demandée", !!o.clarification && /adresse|postal|ville/i.test(o.clarification), o.clarification);
+}
+// mode automatique : une commande incomplète n'est jamais acceptée
+{
+  const s = makeStore({ auto_validate: true });
+  const o = await processInbound(msg("<c2>", body("3011", "")), s.deps);
+  ok("mode automatique + personnalisation manquante : pas acceptée", o.status === "informations_manquantes" && s.orders[0].status !== "acceptee");
+}
 // personnalisation manquante → commande en informations manquantes + demande de précision
 {
   const s = makeStore();

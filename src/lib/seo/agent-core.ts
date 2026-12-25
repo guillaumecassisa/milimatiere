@@ -57,7 +57,7 @@ export const TOOLS: ToolDef[] = [
   { name: "get_company_facts", description: "Coordonnées et informations légales configurées (null = inconnu, ne pas inventer).", input_schema: { type: "object", properties: {} } },
   {
     name: "save_draft",
-    description: "Enregistre une proposition. Les titres et meta descriptions sans aucune affirmation à vérifier sont appliqués automatiquement au site ; tout le reste attend une validation humaine. Renvoie les erreurs de validation éventuelles à corriger.",
+    description: "Enregistre une proposition. Selon le réglage du site, une proposition sans aucune affirmation à vérifier peut être appliquée directement ; sinon elle attend une validation humaine. Renvoie les erreurs de validation éventuelles à corriger.",
     input_schema: {
       type: "object",
       required: ["kind", "slug", "target_keyword", "title", "meta_description", "h1", "body_markdown", "rationale"],

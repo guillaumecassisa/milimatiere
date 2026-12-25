@@ -23,7 +23,7 @@ export const FAQ_FAD = [
   { q: "Pouvez-vous vous connecter à ma boutique Etsy ou Shopify ?", a: "Pas encore directement. Dès aujourd'hui, vous pouvez transférer vos e-mails de commande, saisir une commande ou importer un fichier CSV. Les connexions aux boutiques passeront uniquement par leurs API officielles." },
 ];
 
-export type FadPage = { slug: string; nav: string; title: string; description: string; h1: string; intro: string; blocks: { h2: string; text?: string; items?: [string, string][] }[]; faq: { q: string; a: string }[] };
+export type FadPage = { slug: string; nav: string; makeable?: boolean; title: string; description: string; h1: string; intro: string; blocks: { h2: string; text?: string; items?: [string, string][] }[]; faq: { q: string; a: string }[] };
 
 export const FAD_PAGES: FadPage[] = [
   {
@@ -40,17 +40,29 @@ export const FAD_PAGES: FadPage[] = [
     faq: [{ q: "Puis-je mettre ma carte de remerciement dans le colis ?", a: "Indiquez-le dans les consignes d'emballage de votre espace : les modalités sont convenues lors de la validation de votre référence." }, { q: "Le colis porte-t-il votre adresse ?", a: "L'adresse d'expéditeur ou de retour peut être la vôtre si vous l'autorisez dans vos paramètres, dans le respect des règles du transporteur." }],
   },
   {
-    slug: "sous-traitance-decoupe-laser", nav: "Sous-traitance découpe laser",
-    title: "Sous-traitance découpe et gravure laser pour créateurs et ateliers | Milimatiere",
-    description: "Atelier débordé ? Confiez le surplus de vos commandes de découpe et gravure laser à notre atelier de Mallemort, en renfort ponctuel ou en production régulière.",
-    h1: "Sous-traitance de découpe et gravure laser",
-    intro: "Votre machine tourne déjà à plein, une commande importante arrive ou vous partez en congés : confiez-nous une partie de votre production, avec vos fichiers et vos réglages de rendu.",
+    slug: "sous-traitance-decoupe-laser", nav: "Sous-traitance découpe laser", makeable: true,
+    title: "Sous-traitance découpe et gravure laser bois et tilleul | Milimatiere",
+    description: "Atelier à Mallemort : renfort ponctuel ou fabrication régulière de pièces en bois et tilleul, à partir de vos fichiers SVG/DXF. Devis, prototype et expédition selon projet.",
+    h1: "Sous-traitance de découpe et gravure laser sur bois",
+    intro: "Votre machine tourne déjà à plein, une commande importante arrive ou vous partez en congés : confiez-nous une partie de votre production en bois, avec vos fichiers et vos réglages de rendu.",
     blocks: [
+      { h2: "Comment sous-traiter ma production laser quand je suis débordé ?", items: [
+        ["1. Votre fichier", "SVG ou DXF à l'échelle, avec la matière, l'épaisseur, la quantité et une photo de la pièce attendue."],
+        ["2. Qualification", "Nous vérifions la faisabilité : contours, détails trop fins, format, essence disponible. Vous recevez un devis et une date possible, sans engagement."],
+        ["3. Prototype si nécessaire", "Une première pièce pour comparer le rendu de la gravure et des chants avec celui de votre atelier."],
+        ["4. Validation", "Vous validez le prototype et le devis. Rien n'est fabriqué avant votre accord écrit."],
+        ["5. Production", "Découpe et gravure, puis contrôle de chaque lot : dimensions, aspect, texte gravé et quantité."],
+        ["6. Expédition", "Pièces groupées dans votre atelier, ou envoi direct à vos clients en colis neutre selon le projet."],
+      ] },
       { h2: "Renfort ponctuel ou production régulière", items: [["Renfort ponctuel", "Une période chargée, une grosse commande : envoyez la demande, nous étudions la faisabilité et la date possible."], ["Production régulière", "Vos références sont validées une fois, puis commandées autant que nécessaire sans nouveau devis."]] },
-      { h2: "Retrouver le rendu de votre atelier", text: "Envoyez une photo de votre pièce et, si possible, un exemplaire. Nous réalisons un prototype pour comparer le rendu de la gravure et des chants avant de lancer la série." },
-      { h2: "Livraison chez vous ou chez vos clients", text: "Recevez les pièces groupées dans votre atelier pour les assembler vous-même, ou laissez-nous expédier chaque commande directement à vos clients." },
+      { h2: "Livraison chez vous ou chez vos clients", text: "Recevez les pièces groupées dans votre atelier pour les assembler vous-même, ou laissez-nous expédier chaque commande directement à vos clients, avec un bon de livraison neutre sans prix." },
     ],
-    faq: [{ q: "Travaillez-vous avec mes propres fichiers ?", a: "Oui, à partir de vos SVG ou DXF. Nous signalons les points qui posent problème avant la production : contours ouverts, détails trop fins, doublons." }, { q: "Où se trouve l'atelier ?", a: "À Mallemort, dans les Bouches-du-Rhône." }],
+    faq: [
+      { q: "Travaillez-vous avec mes propres fichiers ?", a: "Oui, à partir de vos SVG ou DXF. Nous signalons les points qui posent problème avant la production : contours ouverts, détails trop fins, doublons." },
+      { q: "Annoncez-vous un délai garanti ?", a: "Non. La date possible est donnée avec chaque devis, selon la quantité et la charge de l'atelier." },
+      { q: "Pouvez-vous recevoir les commandes de ma boutique ?", a: "Par transfert de l'e-mail de commande, par saisie dans votre espace ou par import CSV. Il n'y a pas de connexion automatique à Etsy ou Shopify pour l'instant." },
+      { q: "Où se trouve l'atelier ?", a: "À Mallemort, dans les Bouches-du-Rhône." },
+    ],
   },
   {
     slug: "production-pour-createurs", nav: "Production pour créateurs",

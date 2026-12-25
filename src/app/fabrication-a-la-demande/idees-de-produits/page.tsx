@@ -34,7 +34,7 @@ export default async function Page() {
                 <h2 className="mt-4 text-xl font-bold">{r.name}</h2>
                 <p className="mt-1 text-sm text-black/70">{r.pitch}</p>
                 <p className="mt-3 text-xs text-black/65">{r.material} · {r.dims}<br />Personnalisation : {r.perso}</p>
-                {p10 && <p className="mt-2 text-sm"><span className="tabular font-semibold">{eur(p10.unitHT)} HT</span> la pièce par 10, découpe seule</p>}
+                {p10 && <p className="mt-2 text-sm"><span className="tabular font-semibold">{eur(p10.orderHT)} HT</span> les 10 pièces, découpe seule{p10.minApplied ? " (minimum de commande appliqué)" : ` (${eur(p10.unitHT)} la pièce)`}</p>}
                 <Link href={`/fabrication-a-la-demande/simulation?idee=${r.slug}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-dark hover:underline">Simuler ma marge <ArrowRight size={14} /></Link>
               </li>
             );

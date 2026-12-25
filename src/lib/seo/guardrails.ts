@@ -31,13 +31,13 @@ export function validateDraft(d: { kind: string; title?: string; meta_descriptio
 
 /**
  * Application automatique d'une proposition de l'agent.
- * - off  : tout passe par la validation humaine.
+ * - off  : tout passe par la validation humaine (par défaut).
  * - meta : seuls les titres et meta descriptions de pages existantes sont appliqués.
  * - all  : métas + nouveaux articles de blog et pages /decoupe-laser/.
  * Dans tous les cas, une proposition qui déclenche le moindre garde-fou (même « à vérifier ») attend un humain.
  */
 export type AutoApplyMode = "off" | "meta" | "all";
-export const autoApplyMode = (v = process.env.SEO_AUTO_APPLY): AutoApplyMode => (v === "off" || v === "all" ? v : "meta");
+export const autoApplyMode = (v = process.env.SEO_AUTO_APPLY): AutoApplyMode => (v === "meta" || v === "all" ? v : "off");
 
 export function autoApplyDecision(
   d: { kind: string; slug: string; claims: ClaimFlag[] },

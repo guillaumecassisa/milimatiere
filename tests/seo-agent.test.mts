@@ -46,6 +46,6 @@ ok("auto : article en mode all appliqué", autoApplyDecision({ kind: "article", 
 ok("auto : page existante jamais remplacée", !autoApplyDecision({ kind: "landing", slug: "/matieres", claims: [] }, ctx("all")).apply);
 ok("auto : plan jamais publié", !autoApplyDecision({ kind: "plan", slug: "/plan-seo", claims: [] }, ctx("all")).apply);
 ok("auto : plafond par exécution", !autoApplyDecision({ kind: "meta", slug: "/devis", claims: [] }, ctx("meta", 8)).apply);
-ok("auto : mode par défaut meta", autoApplyMode(undefined) === "meta" && autoApplyMode("all") === "all");
+ok("auto : désactivé par défaut", autoApplyMode(undefined) === "off" && autoApplyMode("meta") === "meta");
 console.log(fail ? `\n${fail} ÉCHEC(S)` : "\nTous les tests de l'agent SEO passent");
 process.exit(fail ? 1 : 0);

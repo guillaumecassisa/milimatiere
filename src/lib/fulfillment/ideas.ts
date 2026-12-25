@@ -4,7 +4,7 @@ import type { ShapeSpec } from "../geometry/shapes";
 export type Idea = { slug: string; name: string; pitch: string; shape: ShapeSpec; materialId: string; thickness: number; dims: string; perso: string };
 
 export const IDEAS: Idea[] = [
-  { slug: "porte-cles", name: "Porte-clés gravé", pitch: "Petit et léger à expédier : le produit d'appel des boutiques de personnalisation.", shape: { shape: "rectangle", width: 60, height: 30, radius: 5, hole: 4 }, materialId: "tilleul", thickness: 3, dims: "60 × 30 mm, trou Ø 4", perso: "Prénom, initiales, date" },
+  { slug: "porte-cles", name: "Porte-clés", pitch: "Petit et léger à expédier : le produit d'appel des boutiques de personnalisation.", shape: { shape: "rectangle", width: 60, height: 30, radius: 5, hole: 4 }, materialId: "tilleul", thickness: 3, dims: "60 × 30 mm, trou Ø 4", perso: "Prénom, initiales, date" },
   { slug: "dessous-de-verre", name: "Dessous de verre", pitch: "Vendu par lots de quatre ou six, avec un motif ou un monogramme gravé.", shape: { shape: "rond", diameter: 95 }, materialId: "noyer", thickness: 4, dims: "Ø 95 mm", perso: "Monogramme, nom de famille" },
   { slug: "plaque-de-porte", name: "Plaque de porte", pitch: "Chambre d'enfant, bureau, maison d'hôtes : un nom et un décor gravés.", shape: { shape: "rectangle", width: 150, height: 60, radius: 6 }, materialId: "chene", thickness: 3, dims: "150 × 60 mm", perso: "Prénom, nom, numéro" },
   { slug: "suspension-hexagonale", name: "Suspension décorative", pitch: "Décoration de sapin ou de fenêtre, déclinable à chaque saison.", shape: { shape: "hexagone", acrossFlats: 80, hole: 3 }, materialId: "bouleau", thickness: 3, dims: "80 mm entre plats, trou Ø 3", perso: "Prénom, année" },

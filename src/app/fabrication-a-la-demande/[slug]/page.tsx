@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo/meta";
+import { getCatalog } from "@/lib/data/repo";
+import { priceIdeas } from "@/lib/fulfillment/price-examples";
+import { IDEAS } from "@/lib/fulfillment/ideas";
+import { ShapeGlyph } from "@/components/fabrication/shape-glyph";
+import { eur } from "@/lib/format";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -22,6 +27,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const p = FAD_PAGES.find((x) => x.slug === slug);
   if (!p) notFound();
   const path = `/fabrication-a-la-demande/${p.slug}`;
+  const makeable = p.makeable ? await makeableData() : null;
   return (
     <>
       <JsonLd data={[serviceJsonLd(p.h1, p.description, path), breadcrumbJsonLd([["Accueil", "/"], ["Fabrication à la demande", "/fabrication-a-la-demande"], [p.nav, path]]), faqJsonLd(p.faq)]} />
@@ -36,6 +42,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </div>
         </div>
       </section>
+      {makeable && <Makeable {...makeable} />}
       {p.blocks.map((b) => (
         <section key={b.h2} className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
           <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">{b.h2}</h2>
@@ -54,5 +61,41 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </ul>
       </section>
     </>
+  );
+}
+
+const MAKEABLE = ["porte-cles", "plaque-de-porte", "suspension-hexagonale", "marque-place"];
+
+async function makeableData() {
+  const [{ rows, minOrderHT }, { materials }] = await Promise.all([priceIdeas(IDEAS.filter((i) => MAKEABLE.includes(i.slug))), getCatalog()]);
+  const woods = materials.filter((m) => m.active && m.sourcing !== "sous-traitance").map((m) => m.name);
+  return { rows, minOrderHT, woods };
+}
+
+function Makeable({ rows, minOrderHT, woods }: Awaited<ReturnType<typeof makeableData>>) {
+  return (
+    <section className="bg-sand">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">Que peut-on faire fabriquer ?</h2>
+        <p className="mt-4 max-w-[62ch] text-lg text-black/70">Des pièces décoratives en bois massif, de 1 à 4 mm d&apos;épaisseur, jusqu&apos;au format A3 (420 × 297 mm). Essences disponibles : {woods.join(", ").toLowerCase()}.</p>
+        <ul className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {rows.map((r) => {
+            const p10 = r.prices[1];
+            return (
+              <li key={r.slug}>
+                <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-white"><ShapeGlyph shape={r.shape} /></div>
+                <h3 className="mt-3 font-display text-lg font-bold">{r.name}</h3>
+                <p className="text-xs text-black/65">{r.material} · {r.dims}</p>
+                {p10 && <p className="mt-1 text-sm"><span className="tabular font-semibold">{eur(p10.orderHT)} HT</span> les 10, découpe seule{p10.minApplied ? ", minimum de commande appliqué" : ""}</p>}
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-6 max-w-[60ch] text-xs text-black/65">Silhouettes indicatives, pas des photos de réalisations. Prix au tarif public, hors livraison et hors TVA ; gravure chiffrée selon votre fichier ; minimum de {eur(minOrderHT)} HT par commande, toutes pièces confondues.</p>
+        <ul className="mt-6 flex flex-wrap gap-3">
+          {([["/decoupe-laser-bois", "Découpe laser bois"], ["/gravure-laser-bois", "Gravure laser bois"], ["/fabrication-a-la-demande/tarifs", "Tarifs"], ["/fabrication-a-la-demande/demande", "Demande professionnelle"]] as const).map(([h, l]) => <li key={h}><Link href={h} className="inline-flex items-center gap-2 rounded-full border border-anthracite/20 bg-white px-4 py-2 text-sm font-semibold hover:border-anthracite">{l} <ArrowRight size={14} /></Link></li>)}
+        </ul>
+      </div>
+    </section>
   );
 }
