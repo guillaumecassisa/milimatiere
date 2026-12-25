@@ -48,6 +48,7 @@ export function RequestForm({ available = true }: { available?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  const submissionId = useRef<string | null>(null);
   const [missing, setMissing] = useState<{ label: string; step: number }[] | null>(null);
 
   const stepValid = () => {
@@ -65,6 +66,7 @@ export function RequestForm({ available = true }: { available?: boolean }) {
     setBusy(true); setError(null);
     const fd = new FormData(form.current!);
     fd.delete("files"); files.forEach((f) => fd.append("files", f));
+    fd.set("submission_id", (submissionId.current ??= crypto.randomUUID()));
     try {
       const r = await fetch("/api/fabrication/demande", { method: "POST", body: fd });
       const j = await r.json().catch(() => ({}));

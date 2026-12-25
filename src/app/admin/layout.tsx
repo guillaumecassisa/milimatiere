@@ -4,7 +4,7 @@ import { adminContext } from "@/lib/admin/guard";
 import { LogoMark } from "@/components/brand";
 
 const ADMIN_MENU: [string, string][] = [
-  ["", "Tableau de bord"], ["commandes", "Commandes"], ["devis", "Devis"], ["clients", "Clients"], ["comptes-pros", "Comptes professionnels"],
+  ["", "Tableau de bord"], ["commandes", "Commandes"], ["devis", "Devis"], ["clients", "Clients"], ["comptes-pros", "Comptes professionnels"], ["messages", "Demandes et messages"],
   ["production", "Production"], ["fabrication", "Fabrication à la demande"], ["matieres", "Matières"], ["stocks", "Stocks"], ["machines", "Machines"], ["fournisseurs", "Fournisseurs"],
   ["tarification", "Tarification"], ["transporteurs", "Transporteurs"], ["paiements", "Paiements"], ["factures", "Factures"], ["remboursements", "Remboursements"],
   ["seo", "Agent SEO"], ["statistiques", "Statistiques"], ["promotions", "Promotions"], ["contenus", "Contenus du site"], ["parametres", "Paramètres"],

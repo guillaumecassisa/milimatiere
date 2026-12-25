@@ -1,16 +1,31 @@
 import "server-only";
 
-// E-mails transactionnels via l'API Resend (ou tout fournisseur compatible) si RESEND_API_KEY est défini.
-export async function sendEmail(to: string, subject: string, html: string, attachments?: { filename: string; content: string }[]) {
+// E-mails transactionnels via l'API Resend (offre gratuite) si RESEND_API_KEY est défini.
+// Expéditeur : EMAIL_FROM (domaine vérifié chez Resend) ; à défaut, l'adresse de test de Resend,
+// qui ne livre qu'à l'adresse du titulaire du compte Resend (suffisant pour les notifications internes).
+export const DEFAULT_FROM = "Milimatiere <onboarding@resend.dev>";
+export async function sendEmail(
+  to: string, subject: string, html: string,
+  attachments?: { filename: string; content: string }[],
+  opts: { replyTo?: string; idempotencyKey?: string } = {},
+): Promise<{ sent: boolean; reason?: string }> {
   const key = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM;
-  if (!key || !from) return { sent: false, reason: "non configuré" };
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to, subject, html, attachments }),
-  });
-  return { sent: res.ok };
+  if (!key) return { sent: false, reason: "Fournisseur d'envoi non configuré (RESEND_API_KEY absente)." };
+  const from = process.env.EMAIL_FROM || DEFAULT_FROM;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...(opts.idempotencyKey ? { "Idempotency-Key": opts.idempotencyKey } : {}) },
+      body: JSON.stringify({ from, to, subject, html, attachments, ...(opts.replyTo ? { reply_to: opts.replyTo } : {}) }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (res.ok) return { sent: true };
+    const j = (await res.json().catch(() => ({}))) as { message?: string; name?: string };
+    // message du fournisseur, sans jamais y recopier d'adresse
+    return { sent: false, reason: `Refus du fournisseur (${res.status}) : ${String(j.message ?? j.name ?? "erreur inconnue").replace(/[\w.+-]+@[\w.-]+/g, "[adresse]").slice(0, 300)}` };
+  } catch (e) {
+    return { sent: false, reason: `Envoi impossible : ${e instanceof Error ? e.message : "erreur réseau"}`.slice(0, 300) };
+  }
 }
 
 export const ORDER_STATUS_LABEL: Record<string, string> = {
