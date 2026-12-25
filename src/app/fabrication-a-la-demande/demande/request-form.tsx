@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Paperclip, X } from "lucide-react";
 import { PLATFORMS } from "@/lib/fulfillment/types";
+import { track } from "@/lib/client/track";
 
 const STEPS = ["Vous", "Votre projet", "Fichiers et envoi"];
 const ACCEPT = [".svg", ".dxf", ".pdf", ".png", ".jpg", ".jpeg"];
@@ -25,13 +26,29 @@ function S({ label, name, options, required }: { label: string; name: string; op
   );
 }
 
-export function RequestForm() {
+/** Informations utiles au devis (facultatives) : signalées avant l'envoi si elles manquent. */
+function missingInfo(el: HTMLFormElement, files: File[]): { label: string; step: number }[] {
+  const v = (n: string) => ((el.elements.namedItem(n) as HTMLInputElement | null)?.value ?? "").trim();
+  const out: { label: string; step: number }[] = [];
+  if (!files.some((f) => /\.(dxf|svg)$/i.test(f.name))) out.push({ label: files.length ? "un fichier DXF ou SVG (seules des images ou un PDF sont joints)" : "un fichier DXF ou SVG, ou à défaut une photo", step: 2 });
+  if (!v("dimensions")) out.push({ label: "les dimensions", step: 1 });
+  if (!v("material")) out.push({ label: "la matière", step: 1 });
+  if (!v("thickness")) out.push({ label: "l'épaisseur", step: 1 });
+  if (!v("quantity")) out.push({ label: "la quantité", step: 1 });
+  if (!v("process")) out.push({ label: "découpe, gravure ou les deux", step: 1 });
+  if (!v("desired_date")) out.push({ label: "la date souhaitée", step: 1 });
+  if (!v("delivery_mode") && !v("ship_country")) out.push({ label: "la destination (livraison groupée ou envoi à vos clients, pays)", step: 1 });
+  return out;
+}
+
+export function RequestForm({ available = true }: { available?: boolean }) {
   const form = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(0);
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  const [missing, setMissing] = useState<{ label: string; step: number }[] | null>(null);
 
   const stepValid = () => {
     const el = form.current!;
@@ -39,7 +56,8 @@ export function RequestForm() {
     for (const f of fields) if (!f.checkValidity()) { f.reportValidity(); return false; }
     return true;
   };
-  const next = () => { if (stepValid()) { setStep((s) => s + 1); setError(null); window.scrollTo({ top: 0, behavior: "smooth" }); } };
+  const goTo = (n: number) => { setStep(n); setError(null); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const next = () => { if (stepValid()) { if (step + 1 === STEPS.length - 1) setMissing(missingInfo(form.current!, files)); goTo(step + 1); } };
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -52,6 +70,7 @@ export function RequestForm() {
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error([j.error, ...(j.details ?? [])].filter(Boolean).join(" ") || "Envoi impossible.");
       setDone(j.number);
+      track("devis_form_sent");
     } catch (err) { setError(err instanceof Error ? err.message : "Envoi impossible."); }
     finally { setBusy(false); }
   }
@@ -66,7 +85,8 @@ export function RequestForm() {
   );
 
   return (
-    <form ref={form} onSubmit={submit} className="mt-8" noValidate={false}>
+    <form ref={form} onSubmit={submit} onInput={() => track("devis_form_start", { once: true })} className="mt-8" noValidate={false}>
+      {!available && <p role="status" className="mb-6 rounded-xl bg-orange/10 px-4 py-3 text-sm text-orange-dark">L&apos;envoi en ligne n&apos;est pas encore ouvert : la mise en service est en cours.</p>}
       <ol className="flex gap-2 text-sm" aria-label="Étapes">
         {STEPS.map((s, i) => <li key={s} aria-current={i === step ? "step" : undefined} className={`flex-1 rounded-full px-3 py-1.5 text-center font-semibold ${i === step ? "bg-anthracite text-cream" : i < step ? "bg-kaki/15 text-kaki-dark" : "bg-black/5 text-black/65"}`}><span className="tabular">{i + 1}.</span> <span className="hidden sm:inline">{s}</span></li>)}
       </ol>
@@ -117,10 +137,17 @@ export function RequestForm() {
         <p className="text-xs text-black/65">Vos données servent à étudier votre demande et à vous recontacter. Vos fichiers sont stockés de façon privée.</p>
       </div>
 
+      {step === STEPS.length - 1 && missing && missingInfo(form.current!, files).length > 0 && (
+        <div role="status" className="mt-6 rounded-xl border border-black/10 bg-white px-4 py-3 text-sm">
+          <p className="font-semibold">Pour un devis plus juste, il manque encore :</p>
+          <ul className="mt-2 space-y-1">{missingInfo(form.current!, files).map((m) => <li key={m.label} className="flex flex-wrap items-baseline justify-between gap-2"><span>{m.label}</span>{m.step !== step && <button type="button" className="text-sm font-semibold text-orange-dark underline" onClick={() => goTo(m.step)}>Compléter</button>}</li>)}</ul>
+          <p className="mt-2 text-xs text-black/65">Ces informations sont facultatives : vous pouvez envoyer la demande sans elles.</p>
+        </div>
+      )}
       {error && <p role="alert" className="mt-6 rounded-xl bg-orange/10 px-4 py-3 text-sm text-orange-dark">{error}</p>}
       <div className="mt-8 flex justify-between gap-3">
-        {step > 0 ? <button type="button" className="btn btn-ghost" onClick={() => setStep(step - 1)}>Retour</button> : <span />}
-        {step < STEPS.length - 1 ? <button type="button" className="btn btn-orange" onClick={next}>Continuer</button> : <button className="btn btn-orange" disabled={busy}>{busy ? "Envoi…" : "Envoyer ma demande"}</button>}
+        {step > 0 ? <button type="button" className="btn btn-ghost" onClick={() => goTo(step - 1)}>Retour</button> : <span />}
+        {step < STEPS.length - 1 ? <button type="button" className="btn btn-orange" onClick={next}>Continuer</button> : <button className="btn btn-orange" disabled={busy || !available}>{busy ? "Envoi…" : "Envoyer ma demande"}</button>}
       </div>
     </form>
   );

@@ -23,7 +23,7 @@ export const FAQ_FAD = [
   { q: "Pouvez-vous vous connecter à ma boutique Etsy ou Shopify ?", a: "Pas encore directement. Dès aujourd'hui, vous pouvez transférer vos e-mails de commande, saisir une commande ou importer un fichier CSV. Les connexions aux boutiques passeront uniquement par leurs API officielles." },
 ];
 
-export type FadPage = { slug: string; nav: string; makeable?: boolean; title: string; description: string; h1: string; intro: string; blocks: { h2: string; text?: string; items?: [string, string][] }[]; faq: { q: string; a: string }[] };
+export type FadPage = { slug: string; nav: string; makeable?: boolean; hook?: string; prepare?: boolean; title: string; description: string; h1: string; intro: string; blocks: { h2: string; text?: string; items?: [string, string][] }[]; faq: { q: string; a: string }[] };
 
 export const FAD_PAGES: FadPage[] = [
   {
@@ -40,27 +40,28 @@ export const FAD_PAGES: FadPage[] = [
     faq: [{ q: "Puis-je mettre ma carte de remerciement dans le colis ?", a: "Indiquez-le dans les consignes d'emballage de votre espace : les modalités sont convenues lors de la validation de votre référence." }, { q: "Le colis porte-t-il votre adresse ?", a: "L'adresse d'expéditeur ou de retour peut être la vôtre si vous l'autorisez dans vos paramètres, dans le respect des règles du transporteur." }],
   },
   {
-    slug: "sous-traitance-decoupe-laser", nav: "Sous-traitance découpe laser", makeable: true,
+    slug: "sous-traitance-decoupe-laser", nav: "Sous-traitance découpe laser", makeable: true, prepare: true,
+    hook: "Trop de commandes pour votre atelier ? Confiez-nous votre fabrication laser.",
     title: "Sous-traitance découpe et gravure laser bois et tilleul | Milimatiere",
     description: "Atelier à Mallemort : renfort ponctuel ou fabrication régulière de pièces en bois et tilleul, à partir de vos fichiers SVG/DXF. Devis, prototype et expédition selon projet.",
     h1: "Sous-traitance de découpe et gravure laser sur bois",
-    intro: "Votre machine tourne déjà à plein, une commande importante arrive ou vous partez en congés : confiez-nous une partie de votre production en bois, avec vos fichiers et vos réglages de rendu.",
+    intro: "Créateurs Etsy ou Shopify, ateliers et marques : votre machine tourne à plein, une grosse commande arrive ou vous partez en congés. Confiez-nous une partie de votre production en tilleul ou en bois massif, à l'unité ou en petite série, à partir de vos fichiers.",
     blocks: [
-      { h2: "Comment sous-traiter ma production laser quand je suis débordé ?", items: [
-        ["1. Votre fichier", "SVG ou DXF à l'échelle, avec la matière, l'épaisseur, la quantité et une photo de la pièce attendue."],
-        ["2. Qualification", "Nous vérifions la faisabilité : contours, détails trop fins, format, essence disponible. Vous recevez un devis et une date possible, sans engagement."],
-        ["3. Prototype si nécessaire", "Une première pièce pour comparer le rendu de la gravure et des chants avec celui de votre atelier."],
-        ["4. Validation", "Vous validez le prototype et le devis. Rien n'est fabriqué avant votre accord écrit."],
-        ["5. Production", "Découpe et gravure, puis contrôle de chaque lot : dimensions, aspect, texte gravé et quantité."],
-        ["6. Expédition", "Pièces groupées dans votre atelier, ou envoi direct à vos clients en colis neutre selon le projet."],
+      { h2: "Comment se déroule un projet de sous-traitance ?", items: [
+        ["1. Vous envoyez fichier et besoin", "SVG ou DXF à l'échelle, matière, épaisseur, quantité, gravure éventuelle et une photo de la pièce attendue."],
+        ["2. Étude et devis", "Nous vérifions la faisabilité (contours, détails trop fins, format, essence) et vous proposons un prix et une date possible. Un prototype est réalisé si le rendu doit être validé."],
+        ["3. Validation puis production", "Rien n'est fabriqué avant votre accord. Découpe, gravure, puis contrôle du lot : dimensions, aspect, texte gravé et quantité."],
+        ["4. Livraison", "Pièces groupées dans votre atelier, ou envoi direct à vos clients avec un bon de livraison neutre, selon ce qui est convenu au devis."],
       ] },
       { h2: "Renfort ponctuel ou production régulière", items: [["Renfort ponctuel", "Une période chargée, une grosse commande : envoyez la demande, nous étudions la faisabilité et la date possible."], ["Production régulière", "Vos références sont validées une fois, puis commandées autant que nécessaire sans nouveau devis."]] },
-      { h2: "Livraison chez vous ou chez vos clients", text: "Recevez les pièces groupées dans votre atelier pour les assembler vous-même, ou laissez-nous expédier chaque commande directement à vos clients, avec un bon de livraison neutre sans prix." },
     ],
     faq: [
-      { q: "Travaillez-vous avec mes propres fichiers ?", a: "Oui, à partir de vos SVG ou DXF. Nous signalons les points qui posent problème avant la production : contours ouverts, détails trop fins, doublons." },
+      { q: "Travaillez-vous avec mes propres fichiers ?", a: "Oui, à partir de vos SVG ou DXF à l'échelle. Nous signalons les points qui posent problème avant la production : contours ouverts, détails trop fins, doublons." },
+      { q: "Quels bois découpez-vous ?", a: "Le tilleul et neuf autres essences de bois massif (peuplier, bouleau, hêtre, chêne, noyer, frêne, érable, merisier, pin), de 1 à 4 mm d'épaisseur, jusqu'au format A3 (420 × 297 mm). Au-delà, ou pour le métal et le plexiglas, c'est sur devis." },
+      { q: "Faites-vous de petites quantités ?", a: "Oui, dès une pièce. Au tarif public en ligne, un minimum de 15 € HT de pièces s'applique par commande, toutes pièces confondues et hors livraison. Une référence validée pour une production régulière a son propre tarif par palier, précisé dans son devis." },
+      { q: "La gravure est-elle comprise dans les prix affichés ?", a: "Non : les prix indicatifs portent sur la découpe seule. La gravure est chiffrée selon votre fichier, en fonction de sa surface et de sa longueur de tracé." },
       { q: "Annoncez-vous un délai garanti ?", a: "Non. La date possible est donnée avec chaque devis, selon la quantité et la charge de l'atelier." },
-      { q: "Pouvez-vous recevoir les commandes de ma boutique ?", a: "Par transfert de l'e-mail de commande, par saisie dans votre espace ou par import CSV. Il n'y a pas de connexion automatique à Etsy ou Shopify pour l'instant." },
+      { q: "Pouvez-vous expédier directement à mes clients ?", a: "Oui si c'est convenu au devis, dans un colis neutre sans prix ni publicité. Les commandes se transmettent par saisie dans votre espace ou par import CSV ; il n'y a pas de connexion automatique à Etsy ou Shopify." },
       { q: "Où se trouve l'atelier ?", a: "À Mallemort, dans les Bouches-du-Rhône." },
     ],
   },
@@ -84,10 +85,10 @@ export const FAD_PAGES: FadPage[] = [
     h1: "Expédition directe de vos objets personnalisés",
     intro: "Vous vendez en ligne, nous fabriquons et livrons. Transférez l'e-mail de commande reçu de votre boutique : la commande est lue, rapprochée de votre référence et préparée pour la production.",
     blocks: [
-      { h2: "Trois façons de nous transmettre vos commandes", items: [["Transfert d'e-mail", "Votre adresse dédiée reçoit les notifications de vente transférées depuis Etsy, Shopify ou WooCommerce."], ["Espace professionnel", "Saisie d'une commande en quelques champs, avec plusieurs articles et destinataires."], ["Import CSV", "Export de votre boutique, correspondance des colonnes et rapport d'erreurs avant validation."]] },
+      { h2: "Trois façons de nous transmettre vos commandes", items: [["Transfert d'e-mail (mise en service en cours)", "Votre adresse dédiée recevra les notifications de vente transférées depuis Etsy, Shopify ou WooCommerce."], ["Espace professionnel", "Saisie d'une commande en quelques champs, avec plusieurs articles et destinataires."], ["Import CSV", "Export de votre boutique, correspondance des colonnes et rapport d'erreurs avant validation."]] },
       { h2: "Ce que vérifie la lecture automatique", text: "Référence de commande, SKU, quantité, personnalisation et adresse complète. Si un élément manque ou semble ambigu, la commande est mise en attente et une demande de précision vous est préparée. Rien n'est complété par supposition." },
       { h2: "Le suivi dans votre espace", text: "Chaque étape est visible : reçue, à valider, en production, contrôle qualité, expédiée. Le transporteur et le numéro de suivi apparaissent dès l'expédition pour que vous les transmettiez à votre client." },
     ],
-    faq: [{ q: "Faut-il me donner l'accès à ma boutique ?", a: "Non, jamais votre mot de passe. Le transfert d'e-mail fonctionne sans accès à votre boutique ; les futures connexions passeront par les API officielles des plateformes." }, { q: "Et si la même commande est transférée deux fois ?", a: "Elle est reconnue comme doublon grâce à son identifiant et à sa référence de commande, et n'est pas fabriquée deux fois." }],
+    faq: [{ q: "Faut-il me donner l'accès à ma boutique ?", a: "Non, jamais votre mot de passe. Le transfert d'e-mail, en cours de mise en service, fonctionnera sans accès à votre boutique ; les futures connexions passeront par les API officielles des plateformes." }, { q: "Et si la même commande est transférée deux fois ?", a: "Elle est reconnue comme doublon grâce à son identifiant et à sa référence de commande, et n'est pas fabriquée deux fois." }],
   },
 ];

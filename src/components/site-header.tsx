@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { track } from "@/lib/client/track";
 import { useState } from "react";
 import { Menu, X, ShoppingBag, User } from "lucide-react";
 import { Logo } from "./brand";
@@ -52,7 +53,10 @@ export function SiteHeader() {
       )}
     </header>
     {/* bouton devis permanent sur mobile (hors du header : le flou crée un bloc conteneur) */}
-    {!path.startsWith("/devis") && !path.startsWith("/espace-pro") && (
+    {/* sur les pages professionnelles, le bouton mène au formulaire de demande de devis */}
+    {path.startsWith("/fabrication-a-la-demande") && !path.startsWith("/fabrication-a-la-demande/demande") ? (
+      <Link href="/fabrication-a-la-demande/demande" onClick={() => track("cta_devis_click")} className="btn btn-orange fixed bottom-4 left-4 right-4 z-50 sm:hidden">Demander un devis</Link>
+    ) : !path.startsWith("/devis") && !path.startsWith("/espace-pro") && !path.startsWith("/fabrication-a-la-demande") && (
       <Link href="/devis" className="btn btn-orange fixed bottom-4 left-4 right-4 z-50 sm:hidden">Obtenir mon devis</Link>
     )}
     </>

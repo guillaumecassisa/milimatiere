@@ -5,6 +5,8 @@ import { priceIdeas } from "@/lib/fulfillment/price-examples";
 import { IDEAS } from "@/lib/fulfillment/ideas";
 import { ShapeGlyph } from "@/components/fabrication/shape-glyph";
 import { eur } from "@/lib/format";
+import { PrepareQuote } from "@/components/fabrication/prepare-quote";
+import { CtaLink } from "@/components/fabrication/cta-link";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = FAD_PAGES.find((x) => x.slug === slug);
   if (!p) return {};
-  return withSeo(`/fabrication-a-la-demande/${p.slug}`, { title: { absolute: p.title }, description: p.description, alternates: { canonical: `/fabrication-a-la-demande/${p.slug}` } });
+  return withSeo(`/fabrication-a-la-demande/${p.slug}`, { title: { absolute: p.title }, description: p.description, alternates: { canonical: `/fabrication-a-la-demande/${p.slug}` }, openGraph: { title: p.title, description: p.description, url: `/fabrication-a-la-demande/${p.slug}`, type: "website" } });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,11 +36,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className="bg-kaki-dark text-cream">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
           <nav aria-label="Fil d'Ariane" className="text-sm text-cream/75"><Link href="/" className="hover:text-cream">Accueil</Link> / <Link href="/fabrication-a-la-demande" className="hover:text-cream">Fabrication à la demande</Link> / <span>{p.nav}</span></nav>
-          <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.02] sm:text-6xl">{p.h1}</h1>
+          {p.hook && <p className="mt-6 max-w-3xl font-display text-xl font-bold text-orange sm:text-2xl">{p.hook}</p>}
+          <h1 className={`${p.hook ? "mt-3" : "mt-6"} max-w-4xl text-4xl font-bold leading-[1.02] sm:text-6xl`}>{p.h1}</h1>
           <p className="mt-5 max-w-[60ch] text-lg text-cream/80">{p.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/fabrication-a-la-demande/demande" className="btn btn-orange">Demander un devis <ArrowRight size={16} /></Link>
-            <Link href="/espace-pro" className="btn btn-ghost">Créer mon espace professionnel</Link>
+            <CtaLink>Demander un devis <ArrowRight size={16} /></CtaLink>
+            {p.prepare && <Link href="#preparer-mon-devis" className="btn btn-ghost">Préparer mon devis</Link>}
+            {!p.prepare && <Link href="/espace-pro" className="btn btn-ghost">Créer mon espace professionnel</Link>}
           </div>
         </div>
       </section>
@@ -50,6 +54,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {b.items && <dl className="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-2">{b.items.map(([t, d]) => <div key={t} className="border-t-2 border-anthracite pt-4"><dt className="font-display text-xl font-bold">{t}</dt><dd className="mt-1 text-black/70">{d}</dd></div>)}</dl>}
         </section>
       ))}
+      {p.prepare && <PrepareQuote />}
       <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
         <h2 className="text-3xl font-bold sm:text-4xl">Questions fréquentes</h2>
         <div className="mt-8"><Faq items={p.faq.map((f) => ({ ...f, cat: "" }))} /></div>
@@ -93,7 +98,7 @@ function Makeable({ rows, minOrderHT, woods }: Awaited<ReturnType<typeof makeabl
         </ul>
         <p className="mt-6 max-w-[60ch] text-xs text-black/65">Silhouettes indicatives, pas des photos de réalisations. Prix au tarif public, hors livraison et hors TVA ; gravure chiffrée selon votre fichier ; minimum de {eur(minOrderHT)} HT par commande, toutes pièces confondues.</p>
         <ul className="mt-6 flex flex-wrap gap-3">
-          {([["/decoupe-laser-bois", "Découpe laser bois"], ["/gravure-laser-bois", "Gravure laser bois"], ["/fabrication-a-la-demande/tarifs", "Tarifs"], ["/fabrication-a-la-demande/demande", "Demande professionnelle"]] as const).map(([h, l]) => <li key={h}><Link href={h} className="inline-flex items-center gap-2 rounded-full border border-anthracite/20 bg-white px-4 py-2 text-sm font-semibold hover:border-anthracite">{l} <ArrowRight size={14} /></Link></li>)}
+          {([["/matieres/tilleul", "Le tilleul en détail"], ["/decoupe-laser-bois", "Découpe laser bois"], ["/gravure-laser-bois", "Gravure laser bois"], ["/fabrication-a-la-demande/tarifs", "Tarifs"], ["/fabrication-a-la-demande/demande", "Demande professionnelle"]] as const).map(([h, l]) => <li key={h}><Link href={h} className="inline-flex items-center gap-2 rounded-full border border-anthracite/20 bg-white px-4 py-2 text-sm font-semibold hover:border-anthracite">{l} <ArrowRight size={14} /></Link></li>)}
         </ul>
       </div>
     </section>

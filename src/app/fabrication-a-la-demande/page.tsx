@@ -6,6 +6,7 @@ import { JsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/components
 import { Faq } from "@/components/faq";
 import { FAQ_FAD, FAD_PAGES } from "@/lib/fulfillment/content";
 import { SellerNav } from "@/components/fabrication/seller-nav";
+import { CtaLink } from "@/components/fabrication/cta-link";
 import { MarginSimulator } from "@/components/fabrication/margin-simulator";
 import { PriceTable } from "@/components/fabrication/price-table";
 import { priceIdeas } from "@/lib/fulfillment/price-examples";
@@ -63,6 +64,19 @@ export default async function Page() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+        <div className="grid gap-6 rounded-3xl bg-orange/15 p-8 sm:p-10 md:grid-cols-[1.4fr_1fr] md:items-end">
+          <div>
+            <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Trop de commandes pour votre atelier ? Confiez-nous votre fabrication laser.</h2>
+            <p className="mt-3 max-w-[60ch] text-black/75">Renfort ponctuel ou production régulière en tilleul et bois massif, à partir de vos fichiers SVG ou DXF : étude, prototype si nécessaire, puis production après votre accord.</p>
+          </div>
+          <div className="flex flex-wrap gap-3 md:justify-end">
+            <Link href="/fabrication-a-la-demande/sous-traitance-decoupe-laser" className="btn btn-dark">Sous-traitance laser</Link>
+            <CtaLink>Demander un devis</CtaLink>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">Votre fichier devient un produit, en quatre étapes</h2>
         <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -90,7 +104,7 @@ export default async function Page() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
           <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">Vos commandes arrivent, on s&apos;occupe du reste</h2>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
-            {[[Mail, "Transfert d'e-mail", "Transférez la notification de vente de votre boutique à votre adresse dédiée : la commande se prépare avec sa personnalisation, puis l'atelier la vérifie."], [LayoutDashboard, "Espace vendeur", "Saisissez une commande, plusieurs articles ou plusieurs destinataires, et suivez chaque envoi."], [FileSpreadsheet, "Import CSV", "L'export de votre boutique, avec aperçu, doublons signalés et rapport d'erreurs."]].map(([I, t, d]) => {
+            {[[Mail, "Transfert d'e-mail", "En cours de mise en service : la notification de vente de votre boutique, transférée à votre adresse dédiée, préparera la commande avec sa personnalisation, puis l'atelier la vérifiera."], [LayoutDashboard, "Espace vendeur", "Saisissez une commande, plusieurs articles ou plusieurs destinataires, et suivez chaque envoi."], [FileSpreadsheet, "Import CSV", "L'export de votre boutique, avec aperçu, doublons signalés et rapport d'erreurs."]].map(([I, t, d]) => {
               const Icon = I as typeof Mail;
               return <div key={t as string} className="border-t border-cream/25 pt-4"><p className="flex items-center gap-2 font-display text-lg font-bold"><Icon size={20} className="shrink-0 text-orange" />{t as string}</p><p className="mt-1 text-sm text-cream/75">{d as string}</p></div>;
             })}
@@ -139,7 +153,7 @@ export default async function Page() {
         <div className="rounded-3xl bg-kaki-dark p-8 text-cream sm:p-12">
           <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Votre prochain produit commence par un fichier.</h2>
           <p className="mt-3 max-w-[60ch] text-cream/80">Déposez-le pour voir son prix, ou décrivez votre projet à l&apos;atelier.</p>
-          <div className="mt-6 flex flex-wrap gap-3"><Link href="#simulateur" className="btn btn-orange">Déposer mon fichier <ArrowRight size={16} /></Link><Link href="/fabrication-a-la-demande/demande" className="btn btn-ghost">Demander un devis</Link></div>
+          <div className="mt-6 flex flex-wrap gap-3"><Link href="#simulateur" className="btn btn-orange">Déposer mon fichier <ArrowRight size={16} /></Link><CtaLink className="btn btn-ghost">Demander un devis</CtaLink></div>
         </div>
       </section>
     </>
