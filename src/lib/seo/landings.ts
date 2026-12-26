@@ -20,6 +20,8 @@ export type Landing = {
   blocks: { h2: string; text?: string; items?: [string, string][] }[];
   faq: { q: string; a: string }[];
   related: string[];
+  /** Parcours de devis métal (étude sur devis) avec la liste des informations à préparer. */
+  metalQuote?: { material: string; checklist: [string, string][] };
 };
 
 const WOOD_SPECIES = "tilleul, peuplier, bouleau, hêtre, chêne, noyer, frêne, érable, merisier et pin";
@@ -201,38 +203,50 @@ export const LANDINGS: Landing[] = [
     slug: "/decoupe-laser-inox",
     nav: "Découpe laser inox",
     audience: "Industrie, bureaux d'études, agencement",
-    title: "Découpe laser inox sur mesure : 304, 316L, brossé | Milimatiere",
-    description: "Découpe laser inox 304, 316L et brossé de 0,5 à 10 mm, de la pièce unique à la série. Envoyez votre DXF, recevez un devis détaillé pour vos pièces.",
-    h1: "Découpe laser inox sur mesure",
-    intro: "Platines, équerres, plaques, pièces de machine ou d'agencement : envoyez votre DXF, choisissez la nuance et l'épaisseur, et recevez un devis détaillé pour vos pièces en inox.",
+    title: "Découpe laser inox sur mesure : étude et devis | Milimatiere",
+    description: "Pièces en inox découpées au laser à partir de votre plan DXF : chaque demande est étudiée (nuance, épaisseur, quantité) avant un devis ferme. Pas de prix en ligne.",
+    h1: "Découpe laser inox : étude sur devis",
+    intro: "Platines, équerres, plaques, pièces de machine ou d'agencement : envoyez votre plan avec la nuance, l'épaisseur et la quantité. Chaque demande est étudiée avant de vous proposer un prix ferme ; il n'y a pas de prix immédiat pour l'inox.",
     instant: false,
     blocks: [
       {
-        h2: "Nuances d'inox proposées",
+        h2: "Nuances étudiées sur devis",
         items: [
-          ["Inox 304 (1.4301)", "La nuance polyvalente, de 0,5 à 10 mm."],
-          ["Inox 316L (1.4404)", "Meilleure tenue en milieu humide, marin ou alimentaire."],
-          ["Inox brossé", "Finition satinée pour l'agencement et la signalétique ; précisez le sens du brossage."],
+          ["Inox 304 (1.4301)", "Étude sur devis. Épaisseurs et formats confirmés à l'étude de votre plan."],
+          ["Inox 316L (1.4404)", "Étude sur devis, pour les milieux humides, marins ou alimentaires."],
+          ["Inox brossé", "Étude sur devis ; précisez le grain et le sens du brossage."],
         ],
       },
       {
-        h2: "Comment se passe la demande de devis",
-        text: "Importez votre fichier dans le configurateur : l'analyse contrôle les cotes, les contours et les trous trop petits pour l'épaisseur choisie. Envoyez ensuite votre demande ; vous recevez un prix ferme pour la quantité demandée.",
+        h2: "Comment se passe la demande",
+        text: "Vous envoyez votre plan et les informations ci-dessous. Nous vérifions la faisabilité (nuance, épaisseur, format, trous, tolérances) et vous répondons avec un devis ferme et une date possible, ou nous vous disons si la pièce ne peut pas être réalisée. Rien n'est engagé avant votre accord.",
       },
     ],
     faq: [
-      { q: "Quelle épaisseur maximale en inox ?", a: "Jusqu'à 10 mm en inox 304, selon le catalogue de la banque de matières." },
-      { q: "Quel diamètre de trou minimum ?", a: "En règle générale, un trou au moins égal à l'épaisseur de la tôle. L'analyse du fichier signale les trous trop petits." },
-      { q: "Proposez-vous le pliage ?", a: "Contactez-nous en décrivant la pièce : la demande est étudiée au cas par cas." },
+      { q: "Quelle épaisseur maximale en inox ?", a: "Elle dépend de la nuance, du format et de la pièce : elle est confirmée à l'étude de votre plan, avant tout devis ferme." },
+      { q: "Pourquoi pas de prix immédiat ?", a: "Le prix immédiat est réservé au bois découpé à l'atelier. Pour l'inox, chaque pièce est étudiée avant de vous proposer un prix ferme." },
+      { q: "Quel diamètre de trou minimum ?", a: "En règle générale, un trou au moins égal à l'épaisseur de la tôle ; c'est vérifié sur votre plan." },
+      { q: "Proposez-vous le pliage ?", a: "Décrivez la pièce dans votre demande : c'est étudié au cas par cas." },
     ],
     related: ["/decoupe-laser-acier", "/decoupe-laser-aluminium", "/professionnels"],
+    metalQuote: {
+      material: "Inox",
+      checklist: [
+        ["Plan", "DXF à l'échelle 1, en millimètres, ou PDF coté."],
+        ["Nuance", "304, 316L, brossé, ou à conseiller selon l'usage."],
+        ["Épaisseur", "En millimètres."],
+        ["Quantité", "Pour cette commande, et la série prévue s'il y en a une."],
+        ["État de surface", "2B, brossé (grain, sens), film de protection, ébavurage."],
+        ["Date souhaitée", "Indicative : la date possible est confirmée avec le devis."],
+      ],
+    },
   },
   {
     slug: "/decoupe-laser-acier",
     nav: "Découpe laser acier",
     audience: "Industrie, maintenance, serrurerie",
     title: "Découpe laser acier sur mesure : S235, S355, galvanisé | Milimatiere",
-    description: "Découpe laser acier S235, S355, laminé à froid et galvanisé, de 1 à 10 mm. Pièces unitaires ou séries, devis détaillé à partir de votre fichier DXF.",
+    description: "Découpe laser acier S235, S355, laminé à froid et galvanisé, étudiée sur devis à partir de votre plan DXF : nuance, épaisseur et quantité confirmées avant prix ferme.",
     h1: "Découpe laser acier sur mesure",
     intro: "Platines de fixation, goussets, brides, pièces de rechange et prototypes : envoyez votre plan DXF, choisissez la nuance et l'épaisseur, et recevez un devis pour vos pièces en acier.",
     instant: false,
@@ -240,7 +254,7 @@ export const LANDINGS: Landing[] = [
       {
         h2: "Nuances d'acier proposées",
         items: [
-          ["S235JR", "Acier de construction courant, soudable, de 1 à 10 mm."],
+          ["S235JR", "Acier de construction courant, soudable. Étude sur devis."],
           ["S355", "Plus résistant, pour les pièces sollicitées."],
           ["Laminé à froid", "Surface lisse et épaisseurs fines, pour les pièces visibles."],
           ["Galvanisé", "Protégé contre la corrosion, pour l'extérieur."],
@@ -262,7 +276,7 @@ export const LANDINGS: Landing[] = [
     nav: "Découpe laser aluminium",
     audience: "Industrie, prototypage, agencement",
     title: "Découpe laser aluminium sur mesure : 5754, 5083, 6082 | Milimatiere",
-    description: "Découpe laser aluminium 1050, 5754, 5083 et 6082 de 1 à 8 mm, plus laiton et cuivre. Envoyez votre DXF pour un devis détaillé, de l'unité à la série.",
+    description: "Découpe laser aluminium 1050, 5754, 5083 et 6082, laiton et cuivre, étudiée sur devis à partir de votre plan DXF : alliage, épaisseur et quantité confirmés avant prix ferme.",
     h1: "Découpe laser aluminium, laiton et cuivre",
     intro: "Capots, supports, plaques, pièces de prototype ou d'agencement : choisissez l'alliage et l'épaisseur, importez votre DXF, et recevez un devis pour vos pièces.",
     instant: false,
@@ -271,7 +285,7 @@ export const LANDINGS: Landing[] = [
         h2: "Alliages proposés",
         items: [
           ["Aluminium 1050", "Très malléable, pour le pliage et la décoration."],
-          ["Aluminium 5754", "Polyvalent, pliable et soudable, de 1 à 8 mm."],
+          ["Aluminium 5754", "Polyvalent, pliable et soudable."],
           ["Aluminium 5083", "Bonne tenue en milieu marin."],
           ["Aluminium 6082", "Plus rigide, pour les pièces mécaniques."],
           ["Laiton et cuivre", "Plaques décoratives, pièces électriques et signalétique."],

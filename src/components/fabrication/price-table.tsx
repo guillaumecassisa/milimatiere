@@ -7,7 +7,7 @@ import { QTYS } from "@/lib/fulfillment/price-examples";
  * Prix technique (pièce) et total réellement dû pour une commande contenant uniquement cette ligne.
  * Le minimum s'applique par commande (panier), toutes lignes confondues, hors livraison.
  */
-export function PriceTable({ rows, minOrderHT }: { rows: PricedIdea[]; minOrderHT: number }) {
+export function PriceTable({ rows, minOrderHT, estimate = true }: { rows: PricedIdea[]; minOrderHT: number; estimate?: boolean }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[620px] text-left text-sm">
@@ -23,9 +23,9 @@ export function PriceTable({ rows, minOrderHT }: { rows: PricedIdea[]; minOrderH
               {r.prices.map((p, i) => (
                 <td key={i} className="tabular py-3 pr-4 text-right">
                   {p ? <>
-                    <span className="block font-semibold">{eur(p.orderHT)} HT</span>
-                    <span className="block text-xs text-black/65">total de la commande{p.minApplied ? ", minimum appliqué" : ""}</span>
-                    <span className="block text-xs text-black/65">soit {eur(p.unitHT)} la pièce</span>
+                    <span className="block font-semibold">{eur(p.orderHT / p.qty)} HT / pièce</span>
+                    <span className="block text-xs text-black/65">commande : {eur(p.orderHT)} HT{p.minApplied ? " (minimum appliqué)" : ""}</span>
+                    {p.minApplied && <span className="block text-xs text-black/65">prix pièce avant minimum : {eur(p.unitHT)} HT</span>}
                   </> : "sur devis"}
                 </td>
               ))}
@@ -34,7 +34,8 @@ export function PriceTable({ rows, minOrderHT }: { rows: PricedIdea[]; minOrderH
         </tbody>
       </table>
       <ul className="mt-3 max-w-[60ch] space-y-1 text-xs text-black/65">
-        <li>Tarif public calculé en direct par notre moteur de devis, hors livraison et hors TVA.</li>
+        {estimate && <li className="font-semibold text-orange-dark">Prix estimatifs : la grille tarifaire est en cours de validation ; le prix est confirmé avant tout paiement.</li>}
+        <li>Prix effectif par pièce = total de la commande ÷ quantité, découpe seule, hors livraison et hors TVA.</li>
         <li>Minimum de {eur(minOrderHT)} HT par commande, toutes pièces confondues : plusieurs références dans la même commande le partagent.</li>
         <li>Gravure non incluse : elle est chiffrée selon votre fichier (surface et longueur de tracé).</li>
         <li>Une référence validée pour un partenaire régulier reçoit son propre tarif par palier, précisé dans son devis.</li>

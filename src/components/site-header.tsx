@@ -54,7 +54,9 @@ export function SiteHeader() {
     </header>
     {/* bouton devis permanent sur mobile (hors du header : le flou crée un bloc conteneur) */}
     {/* sur les pages professionnelles, le bouton mène au formulaire de demande de devis */}
-    {path.startsWith("/fabrication-a-la-demande") && !path.startsWith("/fabrication-a-la-demande/demande") ? (
+    {path === "/decoupe-laser-inox" ? (
+      <Link href="/devis-metal?matiere=inox" onClick={() => track("cta_devis_click")} className="btn btn-orange fixed bottom-4 left-4 right-4 z-50 sm:hidden">Demander un devis</Link>
+    ) : path.startsWith("/fabrication-a-la-demande") && !path.startsWith("/fabrication-a-la-demande/demande") ? (
       <Link href="/fabrication-a-la-demande/demande" onClick={() => track("cta_devis_click")} className="btn btn-orange fixed bottom-4 left-4 right-4 z-50 sm:hidden">Demander un devis</Link>
     ) : !path.startsWith("/devis") && !path.startsWith("/espace-pro") && !path.startsWith("/fabrication-a-la-demande") && (
       <Link href="/devis" className="btn btn-orange fixed bottom-4 left-4 right-4 z-50 sm:hidden">Obtenir mon devis</Link>

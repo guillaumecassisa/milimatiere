@@ -25,7 +25,7 @@ const FAQ = [
 ];
 
 export default async function Page() {
-  const { rows, minOrderHT } = await priceIdeas();
+  const { rows, minOrderHT, estimate } = await priceIdeas();
   return (
     <>
       <JsonLd data={[breadcrumbJsonLd([["Accueil", "/"], ["Fabrication à la demande", "/fabrication-a-la-demande"], ["Tarifs", "/fabrication-a-la-demande/tarifs"]]), faqJsonLd(FAQ)]} />
@@ -33,7 +33,7 @@ export default async function Page() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <h1 className="max-w-3xl text-4xl font-bold sm:text-5xl">Des prix qui baissent avec vos ventes</h1>
         <p className="mt-4 max-w-[62ch] text-lg text-black/70">Pas d&apos;abonnement ni de frais d&apos;ouverture : vous payez les pièces commandées. Les prix ci-dessous sont calculés à l&apos;instant par le même moteur que nos devis en ligne.</p>
-        <div className="mt-10"><PriceTable rows={rows} minOrderHT={minOrderHT} /></div>
+        <div className="mt-10"><PriceTable rows={rows} minOrderHT={minOrderHT} estimate={estimate} /></div>
         <div className="mt-12 grid gap-x-10 gap-y-6 md:grid-cols-3">
           <div className="border-t-2 border-anthracite pt-4"><h2 className="text-xl font-bold">Minimum par commande</h2><p className="mt-1 text-black/70">{eur(minOrderHT)} HT de pièces, hors livraison. Regrouper plusieurs ventes dans une commande le fait vite disparaître.</p></div>
           <div className="border-t-2 border-anthracite pt-4"><h2 className="text-xl font-bold">Bois de l&apos;atelier</h2><p className="mt-1 text-black/70">Dix essences massives, de 1 à 4 mm d&apos;épaisseur, jusqu&apos;au format A3 (420 × 297 mm).</p></div>

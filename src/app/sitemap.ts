@@ -8,7 +8,7 @@ import { FAD_PAGES } from "@/lib/fulfillment/content";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ["", "/devis", "/decoupe-laser", "/gravure-laser", "/matieres", "/boutique", "/professionnels", "/professionnels/ouverture", "/atelier", "/aide", "/contact", "/blog"];
+  const pages = ["", "/devis", "/decoupe-laser", "/gravure-laser", "/matieres", "/boutique", "/professionnels", "/professionnels/ouverture", "/atelier", "/aide", "/contact", "/blog", "/devis-metal"];
   return [
     ...pages.map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.7 })),
     ...LANDINGS.map((l) => ({ url: `${SITE_URL}${l.slug}`, changeFrequency: "monthly" as const, priority: 0.9 })),

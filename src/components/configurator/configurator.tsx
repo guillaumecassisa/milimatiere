@@ -276,6 +276,7 @@ export function Configurator() {
             <aside className="space-y-4">
               <LineConfig line={sel} catalog={catalog} q={selQ} onChange={(p) => update(sel.key, p)} onRemove={() => remove(sel.key)} onReshape={(sp) => reshape(sel.key, sp)} />
               <Summary
+                estimate={catalog.source !== "database"}
                 quote={quote} loading={loading} error={error} postal={postal} setPostal={setPostal} country={country} setCountry={setCountry}
                 shippingId={shippingId} setShippingId={setShippingId} onPdf={downloadPdf} pdfBusy={pdfBusy}
               />
@@ -469,7 +470,7 @@ function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line:
           <div className="text-sm">
             <p className="font-bold text-orange">Sur devis</p>
             <p className="mt-1 text-cream/75">{q.manualReason}</p>
-            <Link href={`/contact?sujet=devis${mat ? `&matiere=${encodeURIComponent(`${mat.name}${th ? ` ${num(th.thickness)} mm` : ""} – ${line.quantity} pièce${line.quantity > 1 ? "s" : ""}`)}` : ""}`} className="btn btn-orange mt-3 !py-2 text-sm">Demander un devis</Link>
+            <Link href={mat && ["inox", "acier", "aluminium"].includes(mat.family) ? `/devis-metal?matiere=${mat.family}` : `/contact?sujet=devis${mat ? `&matiere=${encodeURIComponent(`${mat.name}${th ? ` ${num(th.thickness)} mm` : ""} – ${line.quantity} pièce${line.quantity > 1 ? "s" : ""}`)}` : ""}`} className="btn btn-orange mt-3 !py-2 text-sm">Demander un devis</Link>
           </div>
         )}
       </div>
@@ -480,6 +481,7 @@ function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line:
 function Summary(props: {
   quote: ReturnType<typeof useQuote>["data"]; loading: boolean; error: string | null; postal: string; setPostal: (s: string) => void;
   country: string; setCountry: (s: string) => void; shippingId?: string; setShippingId: (s?: string) => void; onPdf: () => void; pdfBusy: boolean;
+  estimate?: boolean;
 }) {
   const { quote: q } = props;
   return (
@@ -515,6 +517,7 @@ function Summary(props: {
           <Row k="Total HT" v={eur(q.totals.totalHT)} strong />
           <Row k={`TVA ${num(q.vatRate * 100)} %`} v={eur(q.totals.vat)} />
           <Row k="Total TTC" v={eur(q.totals.totalTTC)} strong />
+          {props.estimate && <p className="rounded-lg bg-orange/10 px-3 py-2 text-xs text-orange-dark">Prix estimatif : la grille tarifaire est en cours de validation. Le prix est confirmé par l&apos;atelier avant tout paiement.</p>}
           {q.parcel && <p className="pt-2 text-xs text-black/65">Colis estimé : {q.parcel.lengthMm} × {q.parcel.widthMm} × {q.parcel.heightMm} mm · {kg(q.parcel.totalKg)}{q.parcel.oversize ? " · hors format" : ""}</p>}
           {q.leadDays && <p className="text-xs text-black/65">Délai de fabrication estimatif : {q.leadDays} jours ouvrés (indicatif).</p>}
         </dl>

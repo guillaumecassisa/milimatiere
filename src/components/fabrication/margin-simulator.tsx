@@ -20,6 +20,7 @@ export function MarginSimulator({ initialShape, initialMaterial, initialThicknes
   const [fileName, setFileName] = useState<string | null>(null);
   const [dims, setDims] = useState<string | null>(null);
   const [mats, setMats] = useState<Mat[]>([]);
+  const [estimate, setEstimate] = useState(false);
   const [matId, setMatId] = useState(""); const [thId, setThId] = useState("");
   const [engrave, setEngrave] = useState(false);
   const [qty, setQty] = useState(1); const [perMonth, setPerMonth] = useState(20);
@@ -29,7 +30,7 @@ export function MarginSimulator({ initialShape, initialMaterial, initialThicknes
   const [quote, setQuote] = useState<Quote | null>(null);
   const [busy, setBusy] = useState(false); const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => { fetch("/api/catalog").then((r) => r.json()).then((c) => { const w = (c.materials as Mat[]).filter((m) => m.instantQuote); setMats(w); const m0 = w.find((m) => m.id === initialMaterial) ?? w[0]; if (m0) { setMatId(m0.id); setThId(m0.thicknesses.find((t) => t.thickness === initialThickness)?.id ?? m0.thicknesses[0].id); } }).catch(() => setError("Catalogue indisponible.")); }, [initialMaterial, initialThickness]);
+  useEffect(() => { fetch("/api/catalog").then((r) => r.json()).then((c) => { setEstimate(c.source !== "database"); const w = (c.materials as Mat[]).filter((m) => m.instantQuote); setMats(w); const m0 = w.find((m) => m.id === initialMaterial) ?? w[0]; if (m0) { setMatId(m0.id); setThId(m0.thicknesses.find((t) => t.thickness === initialThickness)?.id ?? m0.thicknesses[0].id); } }).catch(() => setError("Catalogue indisponible.")); }, [initialMaterial, initialThickness]);
   const mat = mats.find((m) => m.id === matId);
 
   // forme : régénère le jeton à chaque changement de cote
@@ -133,6 +134,7 @@ export function MarginSimulator({ initialShape, initialMaterial, initialThicknes
               </dl>
             </>}
         </div>
+        {estimate && <p className="max-w-[62ch] rounded-lg bg-orange/10 px-3 py-2 text-xs text-orange-dark">Prix de fabrication estimatif : la grille tarifaire est en cours de validation et le prix est confirmé avant tout paiement.</p>}
         <p className="max-w-[62ch] text-xs text-black/65">Prix de fabrication calculé en direct par notre moteur de devis, au tarif public des bois découpés à l&apos;atelier (format A3 maximum). Les références validées d&apos;un partenaire régulier reçoivent un tarif par palier qui peut différer. Commission et frais d&apos;envoi sont vos propres estimations.</p>
         <div className="flex flex-wrap gap-3"><Link href="/fabrication-a-la-demande/demande" className="btn btn-orange">Lancer ma production</Link><Link href="/espace-pro" className="btn btn-ghost">Nous confier mes commandes</Link></div>
       </div>

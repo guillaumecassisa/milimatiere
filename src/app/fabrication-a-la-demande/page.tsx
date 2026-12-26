@@ -37,7 +37,7 @@ const PROMISES: [typeof Package, string, string][] = [
 ];
 
 export default async function Page() {
-  const { rows, minOrderHT } = await priceIdeas(IDEAS.slice(0, 4));
+  const { rows, minOrderHT, estimate } = await priceIdeas(IDEAS.slice(0, 4));
   return (
     <>
       <JsonLd data={[serviceJsonLd("Découpe et gravure laser bois à la demande pour vendeurs", DESC, "/fabrication-a-la-demande"), breadcrumbJsonLd([["Accueil", "/"], ["Fabrication à la demande", "/fabrication-a-la-demande"]]), faqJsonLd(FAQ_FAD)]} />
@@ -97,7 +97,7 @@ export default async function Page() {
           <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">Des prix dégressifs, sans abonnement</h2>
           <Link href="/fabrication-a-la-demande/tarifs" className="inline-flex items-center gap-1.5 font-semibold text-orange-dark hover:underline">Tous les tarifs <ArrowRight size={16} /></Link>
         </div>
-        <div className="mt-8"><PriceTable rows={rows} minOrderHT={minOrderHT} /></div>
+        <div className="mt-8"><PriceTable rows={rows} minOrderHT={minOrderHT} estimate={estimate} /></div>
       </section>
 
       <section className="bg-kaki-dark text-cream">

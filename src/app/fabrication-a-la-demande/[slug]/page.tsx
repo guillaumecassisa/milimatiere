@@ -72,12 +72,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 const MAKEABLE = ["porte-cles", "plaque-de-porte", "suspension-hexagonale", "marque-place"];
 
 async function makeableData() {
-  const [{ rows, minOrderHT }, { materials }] = await Promise.all([priceIdeas(IDEAS.filter((i) => MAKEABLE.includes(i.slug))), getCatalog()]);
+  const [{ rows, minOrderHT, estimate }, { materials }] = await Promise.all([priceIdeas(IDEAS.filter((i) => MAKEABLE.includes(i.slug))), getCatalog()]);
   const woods = materials.filter((m) => m.active && m.sourcing !== "sous-traitance").map((m) => m.name);
-  return { rows, minOrderHT, woods };
+  return { rows, minOrderHT, woods, estimate };
 }
 
-function Makeable({ rows, minOrderHT, woods }: Awaited<ReturnType<typeof makeableData>>) {
+function Makeable({ rows, minOrderHT, woods, estimate }: Awaited<ReturnType<typeof makeableData>>) {
   return (
     <section className="bg-sand">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
@@ -96,7 +96,7 @@ function Makeable({ rows, minOrderHT, woods }: Awaited<ReturnType<typeof makeabl
             );
           })}
         </ul>
-        <p className="mt-6 max-w-[60ch] text-xs text-black/65">Silhouettes indicatives, pas des photos de réalisations. Prix au tarif public, hors livraison et hors TVA ; gravure chiffrée selon votre fichier ; minimum de {eur(minOrderHT)} HT par commande, toutes pièces confondues.</p>
+        <p className="mt-6 max-w-[60ch] text-xs text-black/65">Silhouettes indicatives, pas des photos de réalisations. {estimate ? "Prix estimatifs (grille en cours de validation, confirmés avant paiement), " : "Prix au tarif public, "} hors livraison et hors TVA ; gravure chiffrée selon votre fichier ; minimum de {eur(minOrderHT)} HT par commande, toutes pièces confondues.</p>
         <ul className="mt-6 flex flex-wrap gap-3">
           {([["/matieres/tilleul", "Le tilleul en détail"], ["/decoupe-laser-bois", "Découpe laser bois"], ["/gravure-laser-bois", "Gravure laser bois"], ["/fabrication-a-la-demande/tarifs", "Tarifs"], ["/fabrication-a-la-demande/demande", "Demande professionnelle"]] as const).map(([h, l]) => <li key={h}><Link href={h} className="inline-flex items-center gap-2 rounded-full border border-anthracite/20 bg-white px-4 py-2 text-sm font-semibold hover:border-anthracite">{l} <ArrowRight size={14} /></Link></li>)}
         </ul>

@@ -9,7 +9,7 @@ export const QTYS = [1, 10, 50];
 export type PricedIdea = Idea & { material: string; prices: ({ qty: number; unitHT: number; orderHT: number; minApplied: boolean } | null)[] };
 
 export async function priceIdeas(ideas: Idea[] = IDEAS) {
-  const [{ materials }, machines, settings] = await Promise.all([getCatalog(), getMachines(), getPricingSettings()]);
+  const [{ materials, source }, machines, settings] = await Promise.all([getCatalog(), getMachines(), getPricingSettings()]);
   const rows: PricedIdea[] = [];
   for (const ex of ideas) {
     const a = analyzeShape(ex.shape);
@@ -24,5 +24,5 @@ export async function priceIdeas(ideas: Idea[] = IDEAS) {
     });
     rows.push({ ...ex, material: `${mat.name} ${String(ex.thickness).replace(".", ",")} mm`, prices });
   }
-  return { rows, minOrderHT: settings.minOrderHT, vatRate: settings.vatRate };
+  return { rows, minOrderHT: settings.minOrderHT, vatRate: settings.vatRate, estimate: source !== "database" };
 }
