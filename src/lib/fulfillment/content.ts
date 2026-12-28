@@ -20,7 +20,7 @@ export const FAQ_FAD = [
   { q: "Comment gérer les retours ?", a: "Vous restez l'interlocuteur de votre client. Les modalités de retour vers votre adresse ou la nôtre sont fixées dans les conditions de partenariat." },
   { q: "Qui livre et avec quel transporteur ?", a: "Nous expédions directement à votre client et le suivi apparaît dans votre espace. Le transporteur et le tarif d'envoi dépendent du colis et de la destination." },
   { q: "Que faites-vous des adresses de mes clients ?", a: "Elles servent uniquement à préparer et expédier leurs commandes. Aucune prospection, aucune revente, et une durée de conservation limitée." },
-  { q: "Pouvez-vous vous connecter à ma boutique Etsy ou Shopify ?", a: "Pas encore directement. Dès aujourd'hui, vous pouvez transférer vos e-mails de commande, saisir une commande ou importer un fichier CSV. Les connexions aux boutiques passeront uniquement par leurs API officielles." },
+  { q: "Pouvez-vous vous connecter à ma boutique Etsy ou Shopify ?", a: "Pas encore directement. Vous pouvez saisir une commande dans votre espace ou importer un fichier CSV ; le transfert des e-mails de commande est en cours de mise en service. Les connexions aux boutiques passeront uniquement par leurs API officielles." },
 ];
 
 export type FadPage = { slug: string; nav: string; makeable?: boolean; hook?: string; prepare?: boolean; title: string; description: string; h1: string; intro: string; blocks: { h2: string; text?: string; items?: [string, string][] }[]; faq: { q: string; a: string }[] };
@@ -81,9 +81,9 @@ export const FAD_PAGES: FadPage[] = [
   {
     slug: "fulfillment-ecommerce", nav: "Fulfillment e-commerce",
     title: "Expédition directe d'objets personnalisés pour e-commerce | Milimatiere",
-    description: "Vendez des objets personnalisés sans les fabriquer : transférez vos e-mails de commande Etsy, Shopify ou WooCommerce, nous fabriquons et expédions à vos clients.",
+    description: "Vendez des objets personnalisés sans les fabriquer : transmettez vos commandes Etsy, Shopify ou WooCommerce depuis votre espace ou par import CSV, nous fabriquons et expédions selon le devis.",
     h1: "Expédition directe de vos objets personnalisés",
-    intro: "Vous vendez en ligne, nous fabriquons et livrons. Transférez l'e-mail de commande reçu de votre boutique : la commande est lue, rapprochée de votre référence et préparée pour la production.",
+    intro: "Vous vendez en ligne, nous fabriquons et livrons. Transmettez la commande depuis votre espace ou par import CSV : elle est rapprochée de votre référence validée et préparée pour la production. Le transfert direct des e-mails de commande est en cours de mise en service.",
     blocks: [
       { h2: "Trois façons de nous transmettre vos commandes", items: [["Transfert d'e-mail (mise en service en cours)", "Votre adresse dédiée recevra les notifications de vente transférées depuis Etsy, Shopify ou WooCommerce."], ["Espace professionnel", "Saisie d'une commande en quelques champs, avec plusieurs articles et destinataires."], ["Import CSV", "Export de votre boutique, correspondance des colonnes et rapport d'erreurs avant validation."]] },
       { h2: "Ce que vérifie la lecture automatique", text: "Référence de commande, SKU, quantité, personnalisation et adresse complète. Si un élément manque ou semble ambigu, la commande est mise en attente et une demande de précision vous est préparée. Rien n'est complété par supposition." },

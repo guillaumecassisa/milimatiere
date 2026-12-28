@@ -94,7 +94,7 @@ export default async function Page() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">Des prix dégressifs, sans abonnement</h2>
+          <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">Des prix calculés selon la quantité, sans abonnement</h2>
           <Link href="/fabrication-a-la-demande/tarifs" className="inline-flex items-center gap-1.5 font-semibold text-orange-dark hover:underline">Tous les tarifs <ArrowRight size={16} /></Link>
         </div>
         <div className="mt-8"><PriceTable rows={rows} minOrderHT={minOrderHT} estimate={estimate} /></div>

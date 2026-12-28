@@ -8,7 +8,7 @@ export const generateMetadata = () => withSeo("/professionnels", baseMetadata);
 
 const ADV = [
   ["Tarifs professionnels HT", "Grilles dédiées, remises personnalisées et tarifs négociés par matériau."],
-  ["Remises sur quantités", "Prix dégressifs automatiques, conditions spécifiques pour les volumes récurrents."],
+  ["Prix par quantité", "Prix calculé à chaque palier de quantité ; conditions spécifiques pour les volumes récurrents, sur devis."],
   ["Grandes séries", "Nesting optimisé sur plaques pour réduire les chutes et le coût unitaire."],
   ["Pièces récurrentes", "Bibliothèque de pièces : relancez une fabrication en changeant la quantité."],
   ["Documents centralisés", "Devis, bons de commande et factures au même endroit, exportables."],

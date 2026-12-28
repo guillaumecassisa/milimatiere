@@ -11,14 +11,14 @@ import { eur } from "@/lib/format";
 
 const baseMetadata: Metadata = {
   title: { absolute: "Tarifs découpe et gravure laser bois à la pièce pour vendeurs | Milimatiere" },
-  description: "Prix réels de découpe laser bois à l'unité et en série : porte-clés, dessous de verre, plaques, décorations. Tarif dégressif selon la quantité, calculé par notre moteur de devis.",
+  description: "Prix estimatifs de découpe laser bois à l'unité et en série : porte-clés, dessous de verre, plaques, décorations. Prix effectif par pièce affiché pour chaque quantité, minimum de commande compris.",
   alternates: { canonical: "/fabrication-a-la-demande/tarifs" },
 };
 export const generateMetadata = () => withSeo("/fabrication-a-la-demande/tarifs", baseMetadata);
 export const revalidate = 3600;
 
 const FAQ = [
-  { q: "Pourquoi la première pièce coûte-t-elle plus cher ?", a: "Chaque série demande une préparation : mise en place de la planche, réglages et contrôle. Ce coût est réparti sur toutes les pièces de la commande, d'où un prix unitaire qui baisse avec la quantité." },
+  { q: "Le prix par pièce baisse-t-il toujours avec la quantité ?", a: "Souvent, parce que la préparation est répartie sur toute la commande, mais pas toujours : pour les grandes pièces, la consommation de planche peut faire varier le prix d'un palier à l'autre. Le prix est donc affiché pour chaque quantité." },
   { q: "Que comprend le prix ?", a: "La matière, la découpe, la préparation et la manutention. La gravure s'ajoute selon sa surface et sa longueur de tracé. La livraison est calculée à part selon le colis et la destination." },
   { q: "Et les références que je commande souvent ?", a: "Une fois validée, une référence reçoit son propre tarif par palier de quantité, avec la personnalisation et le conditionnement. Vous la commandez ensuite sans repasser par un devis." },
   { q: "Les autres matières ?", a: "Les bois massifs de 1 à 4 mm, jusqu'au format A3, ont un prix immédiat. Les métaux, le plexiglas et les grands formats sont chiffrés sur devis." },
@@ -31,7 +31,7 @@ export default async function Page() {
       <JsonLd data={[breadcrumbJsonLd([["Accueil", "/"], ["Fabrication à la demande", "/fabrication-a-la-demande"], ["Tarifs", "/fabrication-a-la-demande/tarifs"]]), faqJsonLd(FAQ)]} />
       <SellerNav current="/fabrication-a-la-demande/tarifs" />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <h1 className="max-w-3xl text-4xl font-bold sm:text-5xl">Des prix qui baissent avec vos ventes</h1>
+        <h1 className="max-w-3xl text-4xl font-bold sm:text-5xl">Le prix effectif de vos pièces, selon la quantité</h1>
         <p className="mt-4 max-w-[62ch] text-lg text-black/70">Pas d&apos;abonnement ni de frais d&apos;ouverture : vous payez les pièces commandées. Les prix ci-dessous sont calculés à l&apos;instant par le même moteur que nos devis en ligne.</p>
         <div className="mt-10"><PriceTable rows={rows} minOrderHT={minOrderHT} estimate={estimate} /></div>
         <div className="mt-12 grid gap-x-10 gap-y-6 md:grid-cols-3">

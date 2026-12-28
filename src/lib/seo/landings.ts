@@ -123,7 +123,7 @@ export const LANDINGS: Landing[] = [
       },
       {
         h2: "Pour les créateurs qui vendent des prénoms en bois",
-        text: "Si vous fabriquez des prénoms et des lettres pour votre boutique, le prix baisse avec la quantité et un compte professionnel vous permet de recommander vos modèles. Les fichiers restent privés et ne sont jamais publiés.",
+        text: "Si vous fabriquez des prénoms et des lettres pour votre boutique, le prix est calculé pour chaque quantité et un compte professionnel vous permet de recommander vos modèles. Les fichiers restent privés et ne sont jamais publiés.",
       },
     ],
     faq: [

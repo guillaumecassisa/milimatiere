@@ -453,7 +453,7 @@ function LineConfig({ line, catalog, q, onChange, onRemove, onReshape }: { line:
             </div>
             {q.tiers && (
               <details className="mt-3 text-xs">
-                <summary className="cursor-pointer text-cream/70">Tarifs dégressifs</summary>
+                <summary className="cursor-pointer text-cream/70">Prix selon la quantité (avant minimum de commande)</summary>
                 <table className="mt-2 w-full">
                   <tbody>
                     {q.tiers.map((t) => (
