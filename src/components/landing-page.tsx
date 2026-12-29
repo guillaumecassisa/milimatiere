@@ -58,12 +58,12 @@ export function LandingPage({ l }: { l: Landing }) {
         <div className="mt-8"><Faq items={l.faq.map((f) => ({ ...f, cat: "" }))} /></div>
       </section>
 
-      {related.length > 0 && (
+      {(related.length > 0 || l.extraLinks?.length) && (
         <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
           <h2 className="text-2xl font-bold">Voir aussi</h2>
           <ul className="mt-5 flex flex-wrap gap-3">
-            {related.map((r) => (
-              <li key={r.slug}><Link href={r.slug} className="inline-flex items-center gap-2 rounded-full border border-anthracite/20 bg-white px-4 py-2 font-semibold hover:border-anthracite">{r.nav} <ArrowRight size={14} /></Link></li>
+            {[...related.map((r) => [r.slug, r.nav] as [string, string]), ...(l.extraLinks ?? [])].map(([href, label]) => (
+              <li key={href}><Link href={href} className="inline-flex items-center gap-2 rounded-full border border-anthracite/20 bg-white px-4 py-2 font-semibold hover:border-anthracite">{label} <ArrowRight size={14} /></Link></li>
             ))}
           </ul>
         </section>

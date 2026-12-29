@@ -20,6 +20,8 @@ export type Landing = {
   blocks: { h2: string; text?: string; items?: [string, string][] }[];
   faq: { q: string; a: string }[];
   related: string[];
+  /** Liens complémentaires vers des pages hors landings (affichés dans « Voir aussi »). */
+  extraLinks?: [string, string][];
   /** Parcours de devis métal (étude sur devis) avec la liste des informations à préparer. */
   metalQuote?: { material: string; checklist: [string, string][] };
 };
@@ -49,7 +51,7 @@ export const LANDINGS: Landing[] = [
       },
       {
         h2: "Comment est calculé le prix",
-        text: "Le prix dépend de la surface de bois consommée, de la longueur de découpe, du nombre de perçages et de la quantité. Il baisse à partir de quelques pièces, car le réglage de la machine se répartit sur toute la série. Vous voyez le détail avant de commander, sans frais ajoutés au paiement.",
+        text: "Le prix dépend de la matière (essence et épaisseur), de la géométrie de la pièce (surface consommée, longueur de découpe, perçages), des opérations (découpe, gravure) et de la quantité. Un minimum de 15 € HT de pièces s'applique par commande, hors livraison. Le devis affiche le total de la commande et le prix effectif par pièce, avant tout paiement.",
       },
       {
         h2: "Préparer votre fichier",
@@ -64,10 +66,11 @@ export const LANDINGS: Landing[] = [
     faq: [
       { q: "Quelle épaisseur de bois pouvez-vous découper ?", a: "De 1 à 4 mm en bois massif : 1, 1,5, 2, 3 et 4 mm selon l'essence." },
       { q: "Quelle est la taille maximale d'une pièce en bois ?", a: "Le format A3, soit 420 × 297 mm, la pièce pouvant être tournée. Au-delà, la pièce est chiffrée sur devis." },
-      { q: "Peut-on commander une seule pièce ?", a: "Oui, dès une pièce. Le prix unitaire baisse quand la quantité augmente." },
+      { q: "Peut-on commander une seule pièce ?", a: "Oui, dès une pièce, avec un minimum de 15 € HT de pièces par commande, hors livraison. Le devis indique le total et le prix effectif par pièce pour la quantité choisie." },
       { q: "Le bois brûle-t-il sur les bords ?", a: "La découpe laser laisse un chant légèrement bruni, plus ou moins marqué selon l'essence. C'est la signature de la découpe laser sur bois." },
     ],
     related: ["/gravure-laser-bois", "/lettres-et-prenoms-en-bois", "/maquette-architecture", "/objets-bois-personnalises"],
+    extraLinks: [["/fabrication-a-la-demande/sous-traitance-decoupe-laser", "Sous-traitance bois et tilleul"]],
   },
   {
     slug: "/gravure-laser-bois",
