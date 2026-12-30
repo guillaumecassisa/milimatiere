@@ -6,6 +6,10 @@ import { db } from "@/lib/data/repo";
 import { sendEmail } from "@/lib/email";
 import { rateLimit } from "@/lib/security/rate-limit";
 import { currentUser } from "@/lib/auth/server";
+import { submitProApplication, invalidDocs, type ProFile } from "@/lib/pro/application";
+import { notificationRecipient } from "@/lib/notify";
+
+const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 export const runtime = "nodejs";
 
@@ -40,35 +44,32 @@ export async function POST(req: Request) {
   if (p.data.siren && !p.data.siret.startsWith(p.data.siren)) return NextResponse.json({ error: "Le SIREN ne correspond pas au SIRET." }, { status: 400 });
   if (!hasDatabase()) return NextResponse.json({ error: "Les demandes de compte seront ouvertes dès la mise en service de la base de données." }, { status: 503 });
 
+  const files: ProFile[] = [];
+  for (const f of fd.getAll("documents")) {
+    if (f instanceof File && f.size) files.push({ name: f.name, type: f.type, bytes: new Uint8Array(await f.arrayBuffer()) });
+  }
+  const bad = invalidDocs(files);
+  if (bad.length) return NextResponse.json({ error: `Justificatif refusé (PDF, PNG ou JPG, 10 Mo maximum) : ${bad.join(", ")}` }, { status: 400 });
+
   const sb = db();
   const user = await currentUser();
-  const services = fd.getAll("services").map(String);
-  const company = await sb
-    .from("companies")
-    .insert({
-      legal_name: p.data.legal_name, trade_name: p.data.trade_name, siret: p.data.siret, siren: p.data.siren || p.data.siret.slice(0, 9),
-      vat_number: p.data.vat_number, legal_form: p.data.legal_form, sector: p.data.sector, hq_address: { text: p.data.hq_address },
-      billing_address: p.data.billing_address ? { text: p.data.billing_address } : null, monthly_volume: p.data.monthly_volume, services, status: "demande_envoyee",
-    })
-    .select("id")
-    .single();
-  if (company.error) return NextResponse.json({ error: "Enregistrement impossible." }, { status: 500 });
-
-  const docs: string[] = [];
-  for (const f of fd.getAll("documents")) {
-    if (!(f instanceof File) || !f.size) continue;
-    if (f.size > 10 * 1024 * 1024 || !/\.(pdf|png|jpe?g)$/i.test(f.name)) continue;
-    const path = `pro/${company.data.id}/${randomUUID()}-${f.name.replace(/[^\w.-]/g, "_")}`;
-    const up = await sb.storage.from("cad-files").upload(path, new Uint8Array(await f.arrayBuffer()), { contentType: f.type });
-    if (!up.error) docs.push(path);
-  }
-  await sb.from("pro_applications").insert({
-    company_id: company.data.id, submitted_by: user?.id ?? null, contact_name: p.data.contact_name, contact_email: p.data.contact_email,
-    contact_phone: p.data.contact_phone, delivery_address: p.data.delivery_address ? { text: p.data.delivery_address } : null, documents: docs,
+  const r = await submitProApplication({ ...p.data, services: fd.getAll("services").map(String) }, files, user?.id ?? null, {
+    insertCompany: async (row) => sb.from("companies").insert(row).select("id").single(),
+    upload: async (path, f) => sb.storage.from("cad-files").upload(path, f.bytes, { contentType: f.type }),
+    insertApplication: async (row) => sb.from("pro_applications").insert(row).select("id").single(),
+    insertMember: async (row) => sb.from("company_members").insert(row),
+    removeFiles: async (paths) => sb.storage.from("cad-files").remove(paths),
+    deleteApplication: async (id) => sb.from("pro_applications").delete().eq("id", id),
+    deleteCompany: async (id) => sb.from("companies").delete().eq("id", id),
+    newId: randomUUID,
   });
-  if (user) await sb.from("company_members").insert({ company_id: company.data.id, user_id: user.id, role: "admin_entreprise", can_validate_orders: true, can_pay: true, can_see_invoices: true, can_manage_members: true });
+  if (!r.ok) {
+    if (r.rollbackIncomplete) console.error(JSON.stringify({ evt: "pro_application_rollback_incomplete", step: r.step }));
+    return NextResponse.json({ error: r.error }, { status: r.status });
+  }
 
-  const notify = process.env.ADMIN_NOTIFICATION_EMAIL;
-  if (notify) await sendEmail(notify, `Nouvelle demande de compte pro : ${p.data.legal_name}`, `<p>${p.data.legal_name} (SIRET ${p.data.siret}) — ${p.data.contact_name}, ${p.data.contact_email}</p>`);
+  // la demande est enregistrée ; la notification interne est facultative et n'est jamais annoncée au demandeur
+  const to = notificationRecipient();
+  if (to) await sendEmail(to, `Nouvelle demande de compte pro : ${p.data.legal_name}`, `<p>${esc(p.data.legal_name)} (SIRET ${esc(p.data.siret)}) — ${esc(p.data.contact_name)}</p><p>À traiter dans l'administration (comptes professionnels).</p>`, undefined, { replyTo: p.data.contact_email }).catch(() => null);
   return NextResponse.json({ ok: true });
 }

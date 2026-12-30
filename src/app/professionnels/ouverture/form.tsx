@@ -9,18 +9,22 @@ const F = ({ label, name, type = "text", required = false, placeholder, pattern 
   </div>
 );
 
-export function ProForm() {
+export function ProForm({ available = true }: { available?: boolean }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [msg, setMsg] = useState("");
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!available) return;
     setState("sending");
-    const r = await fetch("/api/pro-application", { method: "POST", body: new FormData(e.currentTarget) });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok) setState("done");
-    else {
+    try {
+      const r = await fetch("/api/pro-application", { method: "POST", body: new FormData(e.currentTarget) });
+      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      // succès uniquement si le serveur confirme l'enregistrement complet
+      if (r.ok && j.ok === true) setState("done");
+      else { setState("error"); setMsg(j.error ?? "Envoi impossible. Votre demande n'a pas été enregistrée ; vous pouvez réessayer."); }
+    } catch {
       setState("error");
-      setMsg(j.error ?? "Envoi impossible.");
+      setMsg("Connexion impossible. Votre demande n'a pas été enregistrée ; vérifiez votre connexion et réessayez.");
     }
   };
   if (state === "done")
@@ -33,6 +37,8 @@ export function ProForm() {
     );
   return (
     <form onSubmit={onSubmit} className="mt-8 space-y-8">
+      {!available && <p role="status" className="rounded-xl bg-orange/10 px-4 py-3 text-sm text-orange-dark">Les demandes de compte professionnel ne sont pas encore ouvertes : la mise en service est en cours. Le formulaire est consultable mais l&apos;envoi est désactivé.</p>}
+      <fieldset disabled={!available} className="min-w-0 space-y-8">
       <fieldset className="card grid gap-4 p-6 sm:grid-cols-2">
         <legend className="px-2 font-display text-lg font-bold">Entreprise</legend>
         <F label="Raison sociale" name="legal_name" required />
@@ -80,8 +86,9 @@ export function ProForm() {
         </div>
       </fieldset>
       <label className="flex items-start gap-2 text-sm"><input type="checkbox" required className="mt-1 accent-orange" />J&apos;accepte que mes données soient traitées pour l&apos;étude de ma demande, conformément à la politique de confidentialité.</label>
-      {state === "error" && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{msg}</p>}
-      <button className="btn btn-orange" disabled={state === "sending"}>{state === "sending" && <Loader2 className="animate-spin" size={16} />}Envoyer ma demande</button>
+      </fieldset>
+      {state === "error" && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{msg}</p>}
+      <button className="btn btn-orange" disabled={state === "sending" || !available}>{state === "sending" && <Loader2 className="animate-spin" size={16} />}Envoyer ma demande</button>
     </form>
   );
 }
