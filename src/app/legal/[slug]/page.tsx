@@ -49,7 +49,7 @@ function MentionsLegales() {
     <div className="mt-8 space-y-6 leading-relaxed text-black/80">
       <section>
         <h2 className="text-xl font-bold">Éditeur du site</h2>
-        <p className="mt-2">Le site milimatiere.com est édité par Guillaume Cassisa, entrepreneur individuel (micro-entreprise), sous le nom commercial Milimatiere.</p>
+        <p className="mt-2">Le site milimatiere.com est édité par Guillaume Cassisa, sous le nom commercial Milimatiere.</p>
         <p>Mallemort (13370), Bouches-du-Rhône, France.</p>
         {c.siret && <p>SIRET : {c.siret}</p>}
         {c.vat && <p>N° de TVA intracommunautaire : {c.vat}</p>}
